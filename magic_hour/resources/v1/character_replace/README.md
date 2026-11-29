@@ -76,31 +76,7 @@ res = await client.v1.character_replace.generate(
 
 ### Character Replace <a name="create"></a>
 
-**What this API does**
-
-Create the same Character Replace you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
-
-**Good for**
-
-- Automation and batch processing
-- Adding character replace into apps, pipelines, or tools
-
-**How it works (3 steps)**
-
-1. Upload your inputs (video, image, or audio) with [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls) and copy the `file_path`.
-2. Send a request to create a character replace job with the basic fields.
-3. Check the job status until it's `complete`, then download the result from `downloads`.
-
-**Key options**
-
-- Inputs: usually a file, sometimes a YouTube link, depending on project type
-- Resolution: output size and plan requirements vary by workflow and model. Some workflows derive output size from the input video.
-- Extra fields: e.g. `face_swap_mode`, `start_seconds`/`end_seconds`, or a text prompt
-
-**Cost**\
-Credits are charged when the job is queued (`credits_charged` in the response). Tools billed per frame charge an estimate and settle to the frames that actually render once the job finishes; tools billed per second charge the final amount upfront. Failed jobs are refunded.
-
-For detailed examples, see the [product page](https://magichour.ai/products/character-replace).
+Recast a subject in existing footage or transfer its motion onto a reference character. Supply assets.video_file_path, assets.image_file_path and the selected start_seconds/end_seconds interval. style.mode replace substitutes the subject in the source scene; animate transfers the performance onto the reference image's character and composition. For face-only identity changes that retain the source body and clothing, use Face Swap Video instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for model-dependent duration, resolution, prompt direction and subject-selection controls. Review the intended subject, character likeness, action timing and scene continuity.
 
 **API Endpoint**: `POST /v1/character-replace`
 

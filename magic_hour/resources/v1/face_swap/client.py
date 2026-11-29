@@ -155,28 +155,7 @@ class FaceSwapClient:
         """
         Face Swap Video
 
-        **What this API does**
-
-        Create the same Face Swap you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
-
-        **Good for**
-        - Automation and batch processing
-        - Adding face swap into apps, pipelines, or tools
-
-        **How it works (3 steps)**
-        1) Upload your inputs (video, image, or audio) with [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls) and copy the `file_path`.
-        2) Send a request to create a face swap job with the basic fields.
-        3) Check the job status until it's `complete`, then download the result from `downloads`.
-
-        **Key options**
-        - Inputs: usually a file, sometimes a YouTube link, depending on project type
-        - Resolution: output size and plan requirements vary by workflow and model. Some workflows derive output size from the input video.
-        - Extra fields: e.g. `face_swap_mode`, `start_seconds`/`end_seconds`, or a text prompt
-
-        **Cost**
-        Credits are charged when the job is queued (`credits_charged` in the response). Tools billed per frame charge an estimate and settle to the frames that actually render once the job finishes; tools billed per second charge the final amount upfront. Failed jobs are refunded.
-
-        For detailed examples, see the [product page](https://magichour.ai/products/face-swap).
+        Replace facial identity in an existing video while retaining the source body, clothing, scene and performance. Supply assets.video_source, the matching video_file_path or youtube_url, and start_seconds/end_seconds. Use a replacement image for all-faces mode, or detected-face mappings for individual-faces mode. For whole-character recasting or motion transfer to a reference character, use Character Replace instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for face selection, version and plan constraints. Review identity, occlusions, temporal stability and whether other people remain unchanged.
 
         POST /v1/face-swap
 
@@ -378,28 +357,7 @@ class AsyncFaceSwapClient:
         """
         Face Swap Video
 
-        **What this API does**
-
-        Create the same Face Swap you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
-
-        **Good for**
-        - Automation and batch processing
-        - Adding face swap into apps, pipelines, or tools
-
-        **How it works (3 steps)**
-        1) Upload your inputs (video, image, or audio) with [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls) and copy the `file_path`.
-        2) Send a request to create a face swap job with the basic fields.
-        3) Check the job status until it's `complete`, then download the result from `downloads`.
-
-        **Key options**
-        - Inputs: usually a file, sometimes a YouTube link, depending on project type
-        - Resolution: output size and plan requirements vary by workflow and model. Some workflows derive output size from the input video.
-        - Extra fields: e.g. `face_swap_mode`, `start_seconds`/`end_seconds`, or a text prompt
-
-        **Cost**
-        Credits are charged when the job is queued (`credits_charged` in the response). Tools billed per frame charge an estimate and settle to the frames that actually render once the job finishes; tools billed per second charge the final amount upfront. Failed jobs are refunded.
-
-        For detailed examples, see the [product page](https://magichour.ai/products/face-swap).
+        Replace facial identity in an existing video while retaining the source body, clothing, scene and performance. Supply assets.video_source, the matching video_file_path or youtube_url, and start_seconds/end_seconds. Use a replacement image for all-faces mode, or detected-face mappings for individual-faces mode. For whole-character recasting or motion transfer to a reference character, use Character Replace instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for face selection, version and plan constraints. Review identity, occlusions, temporal stability and whether other people remain unchanged.
 
         POST /v1/face-swap
 
