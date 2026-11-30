@@ -1,6 +1,7 @@
 import typing
 
 from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.helpers.polling import validate_max_wait_seconds
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
@@ -86,6 +87,7 @@ class FaceSwapClient:
         )
         ```
         """
+        validate_max_wait_seconds(max_wait_seconds)
 
         file_client = FilesClient(base_client=self._base_client)
 
@@ -287,6 +289,7 @@ class AsyncFaceSwapClient:
         )
         ```
         """
+        validate_max_wait_seconds(max_wait_seconds)
 
         file_client = AsyncFilesClient(base_client=self._base_client)
 

@@ -63,8 +63,9 @@ class VideoProjectsClient:
                 when `wait_for_completion` is True. Must be a finite number greater than 0.
                 The budget starts when this method is called and uses a monotonic clock.
                 It bounds client-side polling only: it does not cancel the project on the
-                server, and per-request HTTP timeouts still apply separately. If omitted,
-                polling continues until the project is complete, errored or canceled.
+                server, and per-request HTTP timeouts still apply separately, so a status
+                request in flight can finish after the deadline. If omitted, polling
+                continues until the project is complete, errored or canceled.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
@@ -230,8 +231,9 @@ class AsyncVideoProjectsClient:
                 when `wait_for_completion` is True. Must be a finite number greater than 0.
                 The budget starts when this method is called and uses a monotonic clock.
                 It bounds client-side polling only: it does not cancel the project on the
-                server, and per-request HTTP timeouts still apply separately. If omitted,
-                polling continues until the project is complete, errored or canceled.
+                server, and per-request HTTP timeouts still apply separately, so a status
+                request in flight can finish after the deadline. If omitted, polling
+                continues until the project is complete, errored or canceled.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional

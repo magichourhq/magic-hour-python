@@ -171,11 +171,11 @@ download_urls = result.downloads
 
 By default, waiting on a video project polls until it is `complete`, `error` or `canceled`, with no overall time limit. Pass `max_wait_seconds` to `client.v1.video_projects.check_result()` or to any video `generate()` to cap how long the SDK keeps polling.
 
-- The budget starts when the call begins polling and uses a monotonic clock. Sleeps between polls are shortened so they never pass the deadline.
+- The budget starts when polling begins and uses a monotonic clock. In `generate()`, upload and project creation time is not counted. Sleeps between polls are shortened so they never pass the deadline.
 - When the budget runs out, the SDK raises `VideoProjectPollingTimeoutError`. It carries `project_id`, the last known `status`, `max_wait_seconds` and `last_response`.
 - The timeout only stops client-side polling. The project keeps running on the server, is not canceled, and has not failed. Resume by calling `check_result` with the same ID. Do not start a new generation because of this error.
-- Per-request HTTP timeouts are separate. `max_wait_seconds` limits the polling loop, not each request, so a request already in flight can finish after the deadline.
-- The value must be a finite number greater than 0. Omit it to keep the unbounded behavior.
+- Per-request HTTP timeouts are separate. `max_wait_seconds` limits the polling loop, not each request. A status request already in flight can finish after the deadline, subject to its own HTTP timeout, so the actual wait can exceed `max_wait_seconds` by up to one status request.
+- The value must be a finite number greater than 0. Invalid values raise before any upload, project creation or status request. Omit it to keep the unbounded behavior.
 
 ```python
 from magic_hour import Client, VideoProjectPollingTimeoutError

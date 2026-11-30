@@ -2,6 +2,7 @@ import typing
 import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.helpers.polling import validate_max_wait_seconds
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
@@ -65,6 +66,7 @@ class AiVideoUpscalerClient:
         )
         ```
         """
+        validate_max_wait_seconds(max_wait_seconds)
         file_client = FilesClient(base_client=self._base_client)
         uploaded_video = file_client.upload_file(file=assets["video_file_path"])
         create_response = self.create(
@@ -217,6 +219,7 @@ class AsyncAiVideoUpscalerClient:
         )
         ```
         """
+        validate_max_wait_seconds(max_wait_seconds)
         file_client = AsyncFilesClient(base_client=self._base_client)
         uploaded_video = await file_client.upload_file(file=assets["video_file_path"])
         create_response = await self.create(

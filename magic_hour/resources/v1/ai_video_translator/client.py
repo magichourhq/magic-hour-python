@@ -2,6 +2,7 @@ import typing
 import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.helpers.polling import validate_max_wait_seconds
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
@@ -105,6 +106,7 @@ class AiVideoTranslatorClient:
 
         ``assets["video_file_path"]`` accepts a local path, URL, or uploaded asset path.
         """
+        validate_max_wait_seconds(max_wait_seconds)
         uploaded_assets: params.V1AiVideoTranslatorCreateBodyAssets = {
             "video_file_path": FilesClient(base_client=self._base_client).upload_file(
                 file=assets["video_file_path"]
@@ -340,6 +342,7 @@ class AsyncAiVideoTranslatorClient:
 
         ``assets["video_file_path"]`` accepts a local path, URL, or uploaded asset path.
         """
+        validate_max_wait_seconds(max_wait_seconds)
         uploaded_assets: params.V1AiVideoTranslatorCreateBodyAssets = {
             "video_file_path": await AsyncFilesClient(
                 base_client=self._base_client
