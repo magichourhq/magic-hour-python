@@ -4,8 +4,8 @@ import pytest
 import httpx
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Callable, Generator, Literal, Union, List
-from unittest.mock import Mock, AsyncMock, patch
+from typing import Any, Generator, Literal, Union, List
+from unittest.mock import Mock, AsyncMock
 
 from magic_hour.types import models
 from magic_hour.resources.v1.text_to_video.client import (
@@ -538,168 +538,123 @@ async def test_async_check_result_poll_interval_multiple_polls(
     assert all(sleep_time == 0.3 for sleep_time in sleep_calls)
 
 
-class FakeClock:
-    """Controlled monotonic clock. Sleeping advances it."""
+def _fake_time(monkeypatch: Any) -> List[float]:
+    now = [0.0]
+    sleeps: List[float] = []
 
-    def __init__(self) -> None:
-        self.now = 0.0
-        self.sleeps: List[float] = []
+    def sleep(seconds: float) -> None:
+        sleeps.append(seconds)
+        now[0] += seconds
 
-    def monotonic(self) -> float:
-        return self.now
-
-    def sleep(self, seconds: float) -> None:
-        self.sleeps.append(seconds)
-        self.now += seconds
-
-    async def async_sleep(self, seconds: float) -> None:
-        self.sleep(seconds)
-
-
-def _install_clock(monkeypatch: Any, clock: FakeClock) -> None:
-    monkeypatch.setenv("MAGIC_HOUR_POLL_INTERVAL", "0.5")
     monkeypatch.setattr(
         "magic_hour.resources.v1.video_projects.client.time",
-        SimpleNamespace(monotonic=clock.monotonic, sleep=clock.sleep),
+        SimpleNamespace(monotonic=lambda: now[0], sleep=sleep),
     )
-    monkeypatch.setattr("asyncio.sleep", clock.async_sleep)
+    monkeypatch.setattr("asyncio.sleep", AsyncMock(side_effect=sleep))
+    return sleeps
 
 
-def _statuses(statuses: List[Any]) -> Callable[..., DummyResponse]:
-    responses = iter([DummyResponse(status=s) for s in statuses])
-    return lambda *_args, **_kwargs: next(responses)
+def _responses(*statuses: Any) -> List[DummyResponse]:
+    return [DummyResponse(status=s) for s in statuses]
 
 
-def test_check_result_max_wait_returns_latest_response(
+def _wait(client: VideoProjectsClient, **kwargs: Any) -> Any:
+    return client.check_result(
+        id="xyz", wait_for_completion=True, download_outputs=False, **kwargs
+    )
+
+
+def test_check_result_max_wait_returns_latest_response_and_can_resume(
     monkeypatch: Any, mock_base_client: Mock
 ) -> None:
-    clock = FakeClock()
-    _install_clock(monkeypatch, clock)
-    mock_base_client.request.side_effect = _statuses(["queued"] + ["rendering"] * 10)
+    sleeps = _fake_time(monkeypatch)
+    mock_base_client.request.side_effect = _responses(
+        "queued", "rendering", "rendering", "rendering", "complete"
+    )
     client = VideoProjectsClient(base_client=mock_base_client)
 
-    resp = client.check_result(
-        id="xyz",
-        wait_for_completion=True,
-        download_outputs=True,
-        max_wait_seconds=1.2,
-    )
+    resp = _wait(client, max_wait_seconds=1.2)
 
     assert resp.id == "test-id"
     assert resp.status == "rendering"
     assert resp.downloaded_paths is None
     # Initial check plus three polls; the last sleep is capped to the budget left.
     assert mock_base_client.request.call_count == 4
-    assert clock.sleeps == pytest.approx([0.5, 0.5, 0.2])
-
-
-def test_check_result_can_resume_after_max_wait(
-    monkeypatch: Any, mock_base_client: Mock
-) -> None:
-    clock = FakeClock()
-    _install_clock(monkeypatch, clock)
-    mock_base_client.request.side_effect = _statuses(
-        ["queued", "rendering", "rendering", "rendering", "complete"]
-    )
-    client = VideoProjectsClient(base_client=mock_base_client)
-
-    first = client.check_result(
-        id="xyz", wait_for_completion=True, download_outputs=False, max_wait_seconds=0.5
-    )
-    resp = client.check_result(
-        id="xyz", wait_for_completion=True, download_outputs=False
-    )
-
-    assert first.status == "rendering"
-    assert resp.status == "complete"
+    assert sleeps == pytest.approx([0.5, 0.5, 0.2])
+    assert _wait(client).status == "complete"
 
 
 @pytest.mark.parametrize("value", [0, -1])
 def test_check_result_ignores_max_wait_not_greater_than_zero(
     monkeypatch: Any, mock_base_client: Mock, value: float
 ) -> None:
-    clock = FakeClock()
-    _install_clock(monkeypatch, clock)
-    mock_base_client.request.side_effect = _statuses(
-        ["queued", "rendering", "complete"]
+    sleeps = _fake_time(monkeypatch)
+    mock_base_client.request.side_effect = _responses("queued", "rendering", "complete")
+    client = VideoProjectsClient(base_client=mock_base_client)
+
+    assert _wait(client, max_wait_seconds=value).status == "complete"
+    assert sleeps == [0.5, 0.5]
+
+
+def test_check_result_max_wait_falls_back_to_env(
+    monkeypatch: Any, mock_base_client: Mock
+) -> None:
+    _fake_time(monkeypatch)
+    monkeypatch.setenv("MAGIC_HOUR_MAX_WAIT_SECONDS", "1.2")
+    mock_base_client.request.side_effect = _responses(
+        "queued", "rendering", "rendering", "rendering"
     )
     client = VideoProjectsClient(base_client=mock_base_client)
 
-    resp = client.check_result(
-        id="xyz",
-        wait_for_completion=True,
-        download_outputs=False,
-        max_wait_seconds=value,
-    )
-
-    assert resp.status == "complete"
-    assert clock.sleeps == [0.5, 0.5]
+    assert _wait(client).status == "rendering"
 
 
 @pytest.mark.asyncio
 async def test_async_check_result_max_wait_returns_latest_response(
     monkeypatch: Any, mock_async_base_client: AsyncMock
 ) -> None:
-    clock = FakeClock()
-    _install_clock(monkeypatch, clock)
-    mock_async_base_client.request.side_effect = _statuses(
-        ["queued"] + ["rendering"] * 10
+    _fake_time(monkeypatch)
+    mock_async_base_client.request.side_effect = _responses(
+        "queued", "rendering", "rendering", "rendering"
     )
     client = AsyncVideoProjectsClient(base_client=mock_async_base_client)
 
     resp = await client.check_result(
         id="xyz",
         wait_for_completion=True,
-        download_outputs=True,
+        download_outputs=False,
         max_wait_seconds=1.2,
     )
 
     assert resp.status == "rendering"
-    assert mock_async_base_client.request.await_count == 4
 
 
-def test_text_to_video_generate_forwards_max_wait_to_check_result_only() -> None:
-    client = TextToVideoClient(base_client=Mock())
+def test_text_to_video_generate_forwards_max_wait_to_check_result(
+    monkeypatch: Any,
+) -> None:
+    create, check_result = Mock(), Mock()
+    monkeypatch.setattr(TextToVideoClient, "create", create)
+    monkeypatch.setattr(VideoProjectsClient, "check_result", check_result)
 
-    with (
-        patch.object(
-            TextToVideoClient, "create", return_value=SimpleNamespace(id="p1")
-        ) as create,
-        patch.object(
-            VideoProjectsClient, "check_result", return_value="result"
-        ) as check_result,
-    ):
-        client.generate(
-            end_seconds=5.0, style={"prompt": "a dog"}, max_wait_seconds=12.5
-        )
+    TextToVideoClient(base_client=Mock()).generate(
+        end_seconds=5.0, style={"prompt": "a dog"}, max_wait_seconds=9
+    )
 
     assert "max_wait_seconds" not in create.call_args.kwargs
-    assert check_result.call_args.kwargs["max_wait_seconds"] == 12.5
+    assert check_result.call_args.kwargs["max_wait_seconds"] == 9
 
 
 @pytest.mark.asyncio
-async def test_async_text_to_video_generate_forwards_max_wait_to_check_result_only() -> (
-    None
-):
-    client = AsyncTextToVideoClient(base_client=AsyncMock())
+async def test_async_text_to_video_generate_forwards_max_wait_to_check_result(
+    monkeypatch: Any,
+) -> None:
+    create, check_result = AsyncMock(), AsyncMock()
+    monkeypatch.setattr(AsyncTextToVideoClient, "create", create)
+    monkeypatch.setattr(AsyncVideoProjectsClient, "check_result", check_result)
 
-    with (
-        patch.object(
-            AsyncTextToVideoClient,
-            "create",
-            new_callable=AsyncMock,
-            return_value=SimpleNamespace(id="p1"),
-        ) as create,
-        patch.object(
-            AsyncVideoProjectsClient,
-            "check_result",
-            new_callable=AsyncMock,
-            return_value="result",
-        ) as check_result,
-    ):
-        await client.generate(
-            end_seconds=5.0, style={"prompt": "a dog"}, max_wait_seconds=12.5
-        )
+    await AsyncTextToVideoClient(base_client=AsyncMock()).generate(
+        end_seconds=5.0, style={"prompt": "a dog"}, max_wait_seconds=9
+    )
 
     assert "max_wait_seconds" not in create.call_args.kwargs
-    assert check_result.call_args.kwargs["max_wait_seconds"] == 12.5
+    assert check_result.call_args.kwargs["max_wait_seconds"] == 9

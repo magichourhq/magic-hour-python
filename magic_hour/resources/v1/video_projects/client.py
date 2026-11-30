@@ -56,16 +56,18 @@ class VideoProjectsClient:
             max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest
                 response is returned as is (not complete, no downloads). The project keeps
                 running, so `check_result` can be called again to resume. Values not greater
-                than 0 are ignored.
+                than 0 are ignored. Falls back to `MAGIC_HOUR_MAX_WAIT_SECONDS` when omitted.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
         """
+        if max_wait_seconds is None:
+            max_wait_seconds = float(os.getenv("MAGIC_HOUR_MAX_WAIT_SECONDS", "0"))
         # Values that are not greater than 0 mean no deadline
         deadline = (
             time.monotonic() + max_wait_seconds
-            if max_wait_seconds is not None and max_wait_seconds > 0
+            if max_wait_seconds > 0
             else float("inf")
         )
 
@@ -82,12 +84,7 @@ class VideoProjectsClient:
 
         while status not in ["complete", "error", "canceled"]:
             if time.monotonic() >= deadline:
-                logger.info(
-                    f"Video project {id} is still {status} after {max_wait_seconds} seconds. Stopping polling."
-                )
-                return V1VideoProjectsGetResponseWithDownloads(
-                    **api_response.model_dump()
-                )
+                break
             api_response = self.get(id=id)
             status = api_response.status
             time.sleep(min(poll_interval, max(0.0, deadline - time.monotonic())))
@@ -215,16 +212,18 @@ class AsyncVideoProjectsClient:
             max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest
                 response is returned as is (not complete, no downloads). The project keeps
                 running, so `check_result` can be called again to resume. Values not greater
-                than 0 are ignored.
+                than 0 are ignored. Falls back to `MAGIC_HOUR_MAX_WAIT_SECONDS` when omitted.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
         """
+        if max_wait_seconds is None:
+            max_wait_seconds = float(os.getenv("MAGIC_HOUR_MAX_WAIT_SECONDS", "0"))
         # Values that are not greater than 0 mean no deadline
         deadline = (
             time.monotonic() + max_wait_seconds
-            if max_wait_seconds is not None and max_wait_seconds > 0
+            if max_wait_seconds > 0
             else float("inf")
         )
 
@@ -241,12 +240,7 @@ class AsyncVideoProjectsClient:
 
         while status not in ["complete", "error", "canceled"]:
             if time.monotonic() >= deadline:
-                logger.info(
-                    f"Video project {id} is still {status} after {max_wait_seconds} seconds. Stopping polling."
-                )
-                return V1VideoProjectsGetResponseWithDownloads(
-                    **api_response.model_dump()
-                )
+                break
             api_response = await self.get(id=id)
             status = api_response.status
             await asyncio.sleep(
