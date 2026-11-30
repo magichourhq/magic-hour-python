@@ -101,7 +101,7 @@ The `generate()` function provides a complete end-to-end solution:
 - `wait_for_completion` (bool, default True): Whether to wait for the project to complete.
 - `download_outputs` (bool, default True): Whether to download the generated files
 - `download_directory` (str, optional): Directory to save downloaded files (defaults to current directory)
-- `max_wait_seconds` (float, optional, video only): Upper bound on how long to poll. See [Bounding Video Polling](#bounding-video-polling).
+- `max_wait_seconds` (float, optional): Upper bound on how long to poll. Currently supported by `client.v1.video_projects.check_result()` and `client.v1.text_to_video.generate()`. See [Bounding Video Polling](#bounding-video-polling).
 
 Downloads preserve existing files. If a filename is occupied, the SDK adds a numeric suffix, such as `output_1.png`. Use `downloaded_paths` for the saved filenames. Downloading a completed project again saves another copy.
 
@@ -169,7 +169,7 @@ download_urls = result.downloads
 
 ### Bounding Video Polling
 
-By default, waiting on a video project polls until it is `complete`, `error` or `canceled`, with no overall time limit. Pass `max_wait_seconds` to `client.v1.video_projects.check_result()` or to any video `generate()` to cap how long the SDK keeps polling.
+By default, waiting on a video project polls until it is `complete`, `error` or `canceled`, with no overall time limit. Pass `max_wait_seconds` to `client.v1.video_projects.check_result()` or to `client.v1.text_to_video.generate()` to cap how long the SDK keeps polling.
 
 - The budget starts when polling begins and uses a monotonic clock. In `generate()`, upload and project creation time is not counted. Sleeps between polls are shortened so they never pass the deadline.
 - When the budget runs out, the SDK raises `VideoProjectPollingTimeoutError`. It carries `project_id`, the last known `status`, `max_wait_seconds` and `last_response`.

@@ -2,7 +2,6 @@ import typing
 import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
-from magic_hour.helpers.polling import validate_max_wait_seconds
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
@@ -47,7 +46,6 @@ class AudioToVideoClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
-        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ):
         """
@@ -65,7 +63,6 @@ class AudioToVideoClient:
             wait_for_completion: Whether to wait for the video project to complete
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided, the outputs will be downloaded to the current working directory
-            max_wait_seconds: Optional upper bound, in seconds, on polling when `wait_for_completion` is True. Raises VideoProjectPollingTimeoutError when it runs out; the project keeps running and can be resumed with `client.v1.video_projects.check_result`.
             request_options: Additional options to customize the HTTP request
 
         Returns:
@@ -88,7 +85,6 @@ class AudioToVideoClient:
         )
         ```
         """
-        validate_max_wait_seconds(max_wait_seconds)
 
         file_client = FilesClient(base_client=self._base_client)
 
@@ -116,7 +112,6 @@ class AudioToVideoClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
-            max_wait_seconds=max_wait_seconds,
         )
 
         return response
@@ -245,7 +240,6 @@ class AsyncAudioToVideoClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
-        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ):
         """
@@ -263,7 +257,6 @@ class AsyncAudioToVideoClient:
             wait_for_completion: Whether to wait for the video project to complete
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided, the outputs will be downloaded to the current working directory
-            max_wait_seconds: Optional upper bound, in seconds, on polling when `wait_for_completion` is True. Raises VideoProjectPollingTimeoutError when it runs out; the project keeps running and can be resumed with `client.v1.video_projects.check_result`.
             request_options: Additional options to customize the HTTP request
 
         Returns:
@@ -286,7 +279,6 @@ class AsyncAudioToVideoClient:
         )
         ```
         """
-        validate_max_wait_seconds(max_wait_seconds)
 
         file_client = AsyncFilesClient(base_client=self._base_client)
 
@@ -316,7 +308,6 @@ class AsyncAudioToVideoClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
-            max_wait_seconds=max_wait_seconds,
         )
 
         return response

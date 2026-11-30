@@ -2,7 +2,6 @@ import typing
 import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
-from magic_hour.helpers.polling import validate_max_wait_seconds
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
@@ -49,7 +48,6 @@ class AiUgcAdClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
-        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
@@ -69,7 +67,6 @@ class AiUgcAdClient:
             wait_for_completion: Whether to wait for the video project to complete.
             download_outputs: Whether to download completed outputs.
             download_directory: Output directory, or the current directory if omitted.
-            max_wait_seconds: Optional polling budget in seconds. Raises VideoProjectPollingTimeoutError when it runs out; the project keeps running and can be resumed with `client.v1.video_projects.check_result`.
             request_options: Additional options to customize the create request.
 
         Returns:
@@ -84,7 +81,6 @@ class AiUgcAdClient:
         )
         ```
         """
-        validate_max_wait_seconds(max_wait_seconds)
         file_client = FilesClient(base_client=self._base_client)
         uploaded_image = file_client.upload_file(file=assets["image_file_path"])
         create_response = self.create(
@@ -104,7 +100,6 @@ class AiUgcAdClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
-            max_wait_seconds=max_wait_seconds,
         )
 
     def create(
@@ -217,7 +212,6 @@ class AsyncAiUgcAdClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
-        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
@@ -237,7 +231,6 @@ class AsyncAiUgcAdClient:
             wait_for_completion: Whether to wait for the video project to complete.
             download_outputs: Whether to download completed outputs.
             download_directory: Output directory, or the current directory if omitted.
-            max_wait_seconds: Optional polling budget in seconds. Raises VideoProjectPollingTimeoutError when it runs out; the project keeps running and can be resumed with `client.v1.video_projects.check_result`.
             request_options: Additional options to customize the create request.
 
         Returns:
@@ -252,7 +245,6 @@ class AsyncAiUgcAdClient:
         )
         ```
         """
-        validate_max_wait_seconds(max_wait_seconds)
         file_client = AsyncFilesClient(base_client=self._base_client)
         uploaded_image = await file_client.upload_file(file=assets["image_file_path"])
         create_response = await self.create(
@@ -272,7 +264,6 @@ class AsyncAiUgcAdClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
-            max_wait_seconds=max_wait_seconds,
         )
 
     async def create(

@@ -5,10 +5,14 @@ import httpx
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Callable, Generator, Literal, Union, List
-from unittest.mock import Mock, AsyncMock
+from unittest.mock import Mock, AsyncMock, patch
 
 from magic_hour import VideoProjectPollingTimeoutError
 from magic_hour.types import models
+from magic_hour.resources.v1.text_to_video.client import (
+    TextToVideoClient,
+    AsyncTextToVideoClient,
+)
 from magic_hour.resources.v1.video_projects.client import (
     VideoProjectsClient,
     AsyncVideoProjectsClient,
@@ -797,3 +801,50 @@ async def test_async_check_result_rejects_invalid_max_wait(
         )
 
     mock_async_base_client.request.assert_not_called()
+
+
+def test_text_to_video_generate_forwards_max_wait_to_check_result_only() -> None:
+    client = TextToVideoClient(base_client=Mock())
+
+    with (
+        patch.object(
+            TextToVideoClient, "create", return_value=SimpleNamespace(id="p1")
+        ) as create,
+        patch.object(
+            VideoProjectsClient, "check_result", return_value="result"
+        ) as check_result,
+    ):
+        client.generate(
+            end_seconds=5.0, style={"prompt": "a dog"}, max_wait_seconds=12.5
+        )
+
+    assert "max_wait_seconds" not in create.call_args.kwargs
+    assert check_result.call_args.kwargs["max_wait_seconds"] == 12.5
+
+
+@pytest.mark.asyncio
+async def test_async_text_to_video_generate_forwards_max_wait_to_check_result_only() -> (
+    None
+):
+    client = AsyncTextToVideoClient(base_client=AsyncMock())
+
+    with (
+        patch.object(
+            AsyncTextToVideoClient,
+            "create",
+            new_callable=AsyncMock,
+            return_value=SimpleNamespace(id="p1"),
+        ) as create,
+        patch.object(
+            AsyncVideoProjectsClient,
+            "check_result",
+            new_callable=AsyncMock,
+            return_value="result",
+        ) as check_result,
+    ):
+        await client.generate(
+            end_seconds=5.0, style={"prompt": "a dog"}, max_wait_seconds=12.5
+        )
+
+    assert "max_wait_seconds" not in create.call_args.kwargs
+    assert check_result.call_args.kwargs["max_wait_seconds"] == 12.5

@@ -2,7 +2,6 @@ import typing
 import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
-from magic_hour.helpers.polling import validate_max_wait_seconds
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
@@ -42,16 +41,14 @@ class AiVideoUpscalerClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
-        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
         Generate upscaled video with automatic upload, polling and downloads.
 
         Accepts the same parameters as create(), plus wait_for_completion,
-        download_outputs, download_directory and max_wait_seconds. These default
-        to waiting for completion, with no polling deadline, and downloading
-        outputs to the current directory.
+        download_outputs, and download_directory. These default to waiting
+        for completion and downloading outputs to the current directory.
         The source video may be a local path, URL, or existing api-assets path.
 
         Returns:
@@ -66,7 +63,6 @@ class AiVideoUpscalerClient:
         )
         ```
         """
-        validate_max_wait_seconds(max_wait_seconds)
         file_client = FilesClient(base_client=self._base_client)
         uploaded_video = file_client.upload_file(file=assets["video_file_path"])
         create_response = self.create(
@@ -85,7 +81,6 @@ class AiVideoUpscalerClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
-            max_wait_seconds=max_wait_seconds,
         )
 
     def create(
@@ -195,16 +190,14 @@ class AsyncAiVideoUpscalerClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
-        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
         Generate upscaled video with automatic upload, polling and downloads.
 
         Accepts the same parameters as create(), plus wait_for_completion,
-        download_outputs, download_directory and max_wait_seconds. These default
-        to waiting for completion, with no polling deadline, and downloading
-        outputs to the current directory.
+        download_outputs, and download_directory. These default to waiting
+        for completion and downloading outputs to the current directory.
         The source video may be a local path, URL, or existing api-assets path.
 
         Returns:
@@ -219,7 +212,6 @@ class AsyncAiVideoUpscalerClient:
         )
         ```
         """
-        validate_max_wait_seconds(max_wait_seconds)
         file_client = AsyncFilesClient(base_client=self._base_client)
         uploaded_video = await file_client.upload_file(file=assets["video_file_path"])
         create_response = await self.create(
@@ -238,7 +230,6 @@ class AsyncAiVideoUpscalerClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
-            max_wait_seconds=max_wait_seconds,
         )
 
     async def create(

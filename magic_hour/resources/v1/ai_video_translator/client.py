@@ -2,7 +2,6 @@ import typing
 import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
-from magic_hour.helpers.polling import validate_max_wait_seconds
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
@@ -99,14 +98,12 @@ class AiVideoTranslatorClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
-        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ):
         """Upload a video, create a translation job, and optionally wait and download.
 
         ``assets["video_file_path"]`` accepts a local path, URL, or uploaded asset path.
         """
-        validate_max_wait_seconds(max_wait_seconds)
         uploaded_assets: params.V1AiVideoTranslatorCreateBodyAssets = {
             "video_file_path": FilesClient(base_client=self._base_client).upload_file(
                 file=assets["video_file_path"]
@@ -127,7 +124,6 @@ class AiVideoTranslatorClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
-            max_wait_seconds=max_wait_seconds,
         )
 
     def create(
@@ -335,14 +331,12 @@ class AsyncAiVideoTranslatorClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
-        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ):
         """Upload a video, create a translation job, and optionally wait and download.
 
         ``assets["video_file_path"]`` accepts a local path, URL, or uploaded asset path.
         """
-        validate_max_wait_seconds(max_wait_seconds)
         uploaded_assets: params.V1AiVideoTranslatorCreateBodyAssets = {
             "video_file_path": await AsyncFilesClient(
                 base_client=self._base_client
@@ -365,7 +359,6 @@ class AsyncAiVideoTranslatorClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
-            max_wait_seconds=max_wait_seconds,
         )
 
     async def create(

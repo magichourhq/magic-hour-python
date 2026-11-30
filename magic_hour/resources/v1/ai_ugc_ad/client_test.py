@@ -17,7 +17,6 @@ class GenerateOptions(TypedDict, total=False):
     wait_for_completion: bool
     download_outputs: bool
     download_directory: str
-    max_wait_seconds: float
 
 
 @pytest.mark.parametrize("custom_options", [False, True])
@@ -32,7 +31,6 @@ def test_generate_uploads_image_and_returns_video_result(custom_options: bool) -
             wait_for_completion=False,
             download_outputs=False,
             download_directory="outputs",
-            max_wait_seconds=12.5,
         )
         if custom_options
         else {}
@@ -79,7 +77,6 @@ def test_generate_uploads_image_and_returns_video_result(custom_options: bool) -
         wait_for_completion=not custom_options,
         download_outputs=not custom_options,
         download_directory="outputs" if custom_options else None,
-        max_wait_seconds=12.5 if custom_options else None,
     )
 
 
@@ -98,7 +95,6 @@ async def test_async_generate_uploads_image_and_returns_video_result(
             wait_for_completion=False,
             download_outputs=False,
             download_directory="outputs",
-            max_wait_seconds=12.5,
         )
         if custom_options
         else {}
@@ -147,5 +143,4 @@ async def test_async_generate_uploads_image_and_returns_video_result(
         wait_for_completion=not custom_options,
         download_outputs=not custom_options,
         download_directory="outputs" if custom_options else None,
-        max_wait_seconds=12.5 if custom_options else None,
     )
