@@ -98,6 +98,7 @@ class AiVideoTranslatorClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ):
         """Upload a video, create a translation job, and optionally wait and download.
@@ -124,6 +125,7 @@ class AiVideoTranslatorClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
+            max_wait_seconds=max_wait_seconds,
         )
 
     def create(
@@ -331,6 +333,7 @@ class AsyncAiVideoTranslatorClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ):
         """Upload a video, create a translation job, and optionally wait and download.
@@ -359,6 +362,7 @@ class AsyncAiVideoTranslatorClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
+            max_wait_seconds=max_wait_seconds,
         )
 
     async def create(

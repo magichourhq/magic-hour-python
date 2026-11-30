@@ -77,6 +77,7 @@ def test_generate_uploads_image_and_returns_video_result(custom_options: bool) -
         wait_for_completion=not custom_options,
         download_outputs=not custom_options,
         download_directory="outputs" if custom_options else None,
+        max_wait_seconds=None,
     )
 
 
@@ -143,4 +144,5 @@ async def test_async_generate_uploads_image_and_returns_video_result(
         wait_for_completion=not custom_options,
         download_outputs=not custom_options,
         download_directory="outputs" if custom_options else None,
+        max_wait_seconds=None,
     )

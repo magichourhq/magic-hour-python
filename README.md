@@ -101,7 +101,7 @@ The `generate()` function provides a complete end-to-end solution:
 - `wait_for_completion` (bool, default True): Whether to wait for the project to complete.
 - `download_outputs` (bool, default True): Whether to download the generated files
 - `download_directory` (str, optional): Directory to save downloaded files (defaults to current directory)
-- `max_wait_seconds` (float, optional): Maximum seconds to keep polling. Currently supported by `client.v1.video_projects.check_result()` and `client.v1.text_to_video.generate()`. See [Bounding Video Polling](#bounding-video-polling).
+- `max_wait_seconds` (float, optional): Maximum seconds to keep polling. Supported by `client.v1.video_projects.check_result()` and every video `generate()`. See [Bounding Video Polling](#bounding-video-polling).
 
 Downloads preserve existing files. If a filename is occupied, the SDK adds a numeric suffix, such as `output_1.png`. Use `downloaded_paths` for the saved filenames. Downloading a completed project again saves another copy.
 
