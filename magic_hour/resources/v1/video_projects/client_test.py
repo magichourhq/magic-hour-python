@@ -539,11 +539,10 @@ async def test_async_check_result_poll_interval_multiple_polls(
 
 
 class FakeClock:
-    """Controlled monotonic clock. Sleeping and requests advance it."""
+    """Controlled monotonic clock. Sleeping advances it."""
 
-    def __init__(self, request_latency: float = 0.0) -> None:
+    def __init__(self) -> None:
         self.now = 0.0
-        self.request_latency = request_latency
         self.sleeps: List[float] = []
 
     def monotonic(self) -> float:
@@ -559,25 +558,16 @@ class FakeClock:
 
 def _install_clock(monkeypatch: Any, clock: FakeClock) -> None:
     monkeypatch.setenv("MAGIC_HOUR_POLL_INTERVAL", "0.5")
-    # Patch only the polling helper's clock. Replacing time.monotonic globally
-    # would also change the asyncio event loop's clock.
     monkeypatch.setattr(
-        "magic_hour.helpers.polling.time",
-        SimpleNamespace(monotonic=clock.monotonic),
+        "magic_hour.resources.v1.video_projects.client.time",
+        SimpleNamespace(monotonic=clock.monotonic, sleep=clock.sleep),
     )
-    monkeypatch.setattr("time.sleep", clock.sleep)
     monkeypatch.setattr("asyncio.sleep", clock.async_sleep)
 
 
-def _requests(clock: FakeClock, statuses: List[Any]) -> Callable[..., DummyResponse]:
-    """Mock side effect that advances the clock by the request latency."""
+def _statuses(statuses: List[Any]) -> Callable[..., DummyResponse]:
     responses = iter([DummyResponse(status=s) for s in statuses])
-
-    def side_effect(*_args: Any, **_kwargs: Any) -> DummyResponse:
-        clock.now += clock.request_latency
-        return next(responses)
-
-    return side_effect
+    return lambda *_args, **_kwargs: next(responses)
 
 
 def test_check_result_max_wait_returns_latest_response(
@@ -585,9 +575,7 @@ def test_check_result_max_wait_returns_latest_response(
 ) -> None:
     clock = FakeClock()
     _install_clock(monkeypatch, clock)
-    mock_base_client.request.side_effect = _requests(
-        clock, ["queued"] + ["rendering"] * 10
-    )
+    mock_base_client.request.side_effect = _statuses(["queued"] + ["rendering"] * 10)
     client = VideoProjectsClient(base_client=mock_base_client)
 
     resp = client.check_result(
@@ -610,8 +598,8 @@ def test_check_result_can_resume_after_max_wait(
 ) -> None:
     clock = FakeClock()
     _install_clock(monkeypatch, clock)
-    mock_base_client.request.side_effect = _requests(
-        clock, ["queued", "rendering", "rendering", "rendering", "complete"]
+    mock_base_client.request.side_effect = _statuses(
+        ["queued", "rendering", "rendering", "rendering", "complete"]
     )
     client = VideoProjectsClient(base_client=mock_base_client)
 
@@ -626,18 +614,26 @@ def test_check_result_can_resume_after_max_wait(
     assert resp.status == "complete"
 
 
-def test_check_result_rejects_invalid_max_wait(mock_base_client: Mock) -> None:
+@pytest.mark.parametrize("value", [0, -1])
+def test_check_result_ignores_max_wait_not_greater_than_zero(
+    monkeypatch: Any, mock_base_client: Mock, value: float
+) -> None:
+    clock = FakeClock()
+    _install_clock(monkeypatch, clock)
+    mock_base_client.request.side_effect = _statuses(
+        ["queued", "rendering", "complete"]
+    )
     client = VideoProjectsClient(base_client=mock_base_client)
 
-    with pytest.raises(ValueError, match="max_wait_seconds"):
-        client.check_result(
-            id="xyz",
-            wait_for_completion=True,
-            download_outputs=False,
-            max_wait_seconds=0,
-        )
+    resp = client.check_result(
+        id="xyz",
+        wait_for_completion=True,
+        download_outputs=False,
+        max_wait_seconds=value,
+    )
 
-    mock_base_client.request.assert_not_called()
+    assert resp.status == "complete"
+    assert clock.sleeps == [0.5, 0.5]
 
 
 @pytest.mark.asyncio
@@ -646,8 +642,8 @@ async def test_async_check_result_max_wait_returns_latest_response(
 ) -> None:
     clock = FakeClock()
     _install_clock(monkeypatch, clock)
-    mock_async_base_client.request.side_effect = _requests(
-        clock, ["queued"] + ["rendering"] * 10
+    mock_async_base_client.request.side_effect = _statuses(
+        ["queued"] + ["rendering"] * 10
     )
     client = AsyncVideoProjectsClient(base_client=mock_async_base_client)
 

@@ -2,7 +2,6 @@ import typing
 import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
-from magic_hour.helpers.polling import validate_max_wait_seconds
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
     VideoProjectsClient,
@@ -127,7 +126,6 @@ class TextToVideoClient:
         )
         ```
         """
-        validate_max_wait_seconds(max_wait_seconds)
 
         create_response = self.create(
             end_seconds=end_seconds,
@@ -514,7 +512,6 @@ class AsyncTextToVideoClient:
         )
         ```
         """
-        validate_max_wait_seconds(max_wait_seconds)
 
         create_response = await self.create(
             end_seconds=end_seconds,

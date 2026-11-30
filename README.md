@@ -169,7 +169,7 @@ download_urls = result.downloads
 
 ### Bounding Video Polling
 
-By default, polling continues until the project is `complete`, `error` or `canceled`. Pass `max_wait_seconds` to stop polling after that many seconds. The SDK then returns the latest response as is (for example `status="rendering"`), without downloads. The project is not canceled and keeps running, so do not create a new one. Call `client.v1.video_projects.check_result(id=...)` to resume. It bounds the polling loop only; per-request HTTP timeouts are separate. The value must be a finite number greater than 0.
+By default, polling continues until the project is `complete`, `error` or `canceled`. Pass `max_wait_seconds` to stop polling after that many seconds. The SDK then returns the latest response as is (for example `status="rendering"`), without downloads. The project is not canceled and keeps running, so do not create a new one. Call `client.v1.video_projects.check_result(id=...)` to resume. It bounds the polling loop only; per-request HTTP timeouts are separate. Values not greater than 0 are ignored.
 
 ```python
 from magic_hour import Client
