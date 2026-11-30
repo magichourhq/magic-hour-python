@@ -19,10 +19,7 @@ class V1FaceSwapPhotoCreateBodyAssetsFaceMappingsItem(typing_extensions.TypedDic
 
     original_face: typing_extensions.Required[str]
     """
-    The face detected from the image in `target_file_path`. The file name is in the format of `<face_frame>-<face_index>.png`. This value is corresponds to the response in the [face detection API](https://docs.magichour.ai/api-reference/files/get-face-detection-details).
-    
-    * The face_frame is the frame number of the face in the target image. For images, the frame number is always 0.
-    * The face_index is the index of the face in the target image, starting from 0 going left to right.
+    Use the exact face `path` returned by [Get face detection details](https://docs.magichour.ai/api-reference/files/get-face-detection-details) for the target image or video.
     """
 
 
