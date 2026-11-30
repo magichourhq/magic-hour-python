@@ -3,10 +3,13 @@
 import importlib
 import inspect
 import typing
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
+
+import magic_hour
 
 VIDEO_MODULES = [
     "ai_talking_photo",
@@ -26,7 +29,7 @@ VIDEO_MODULES = [
 ]
 
 
-class AnyAssets(dict):  # type: ignore[type-arg]
+class AnyAssets(dict):
     """Assets dict that yields a local path for any key the helper reads."""
 
     def __missing__(self, key: str) -> str:
@@ -49,7 +52,7 @@ def _client_classes(module_name: str) -> typing.Tuple[type, type]:
 
 def _required_kwargs(cls: type) -> typing.Dict[str, typing.Any]:
     kwargs: typing.Dict[str, typing.Any] = {}
-    for name, param in inspect.signature(cls.generate).parameters.items():  # type: ignore[attr-defined]
+    for name, param in inspect.signature(cls.generate).parameters.items():
         if name == "self" or param.default is not inspect.Parameter.empty:
             continue
         kwargs[name] = AnyAssets() if name == "assets" else Mock()
@@ -67,9 +70,7 @@ def test_generate_rejects_invalid_max_wait_before_upload_or_create(
 
     with (
         patch.object(sync_cls, "create") as create,
-        patch(
-            "magic_hour.resources.v1.files.client.FilesClient.upload_file"
-        ) as upload,
+        patch("magic_hour.resources.v1.files.client.FilesClient.upload_file") as upload,
         patch(
             "magic_hour.resources.v1.video_projects.client.VideoProjectsClient.check_result"
         ),
@@ -174,12 +175,10 @@ async def test_async_generate_forwards_max_wait_to_check_result_only(
 
 def test_video_module_list_is_complete() -> None:
     """Every helper that polls video projects must be covered above."""
-    import glob
-    import os
-
+    resources = Path(magic_hour.__file__).parent / "resources" / "v1"
     found = sorted(
-        os.path.basename(os.path.dirname(path))
-        for path in glob.glob("magic_hour/resources/v1/*/client.py")
-        if "VideoProjectsClient(base_client" in open(path).read()
+        path.parent.name
+        for path in resources.glob("*/client.py")
+        if "VideoProjectsClient(base_client" in path.read_text()
     )
     assert found == sorted(VIDEO_MODULES)

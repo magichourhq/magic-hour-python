@@ -3,7 +3,8 @@ import datetime
 import pytest
 import httpx
 from pathlib import Path
-from typing import Any, Generator, Literal, Union, List
+from types import SimpleNamespace
+from typing import Any, Callable, Generator, Literal, Union, List
 from unittest.mock import Mock, AsyncMock
 
 from magic_hour import VideoProjectPollingTimeoutError
@@ -534,11 +535,6 @@ async def test_async_check_result_poll_interval_multiple_polls(
     assert all(sleep_time == 0.3 for sleep_time in sleep_calls)
 
 
-# ---------------------------------------------------------------------------
-# max_wait_seconds polling deadline
-# ---------------------------------------------------------------------------
-
-
 class FakeClock:
     """Controlled monotonic clock. Sleeping and requests advance it."""
 
@@ -560,24 +556,25 @@ class FakeClock:
 
 def _install_clock(monkeypatch: Any, clock: FakeClock) -> None:
     monkeypatch.setenv("MAGIC_HOUR_POLL_INTERVAL", "0.5")
+    # Patch only the polling helper's clock. Replacing time.monotonic globally
+    # would also change the asyncio event loop's clock.
     monkeypatch.setattr(
-        "magic_hour.helpers.polling.time", Mock(monotonic=clock.monotonic)
+        "magic_hour.helpers.polling.time",
+        SimpleNamespace(monotonic=clock.monotonic),
     )
     monkeypatch.setattr("time.sleep", clock.sleep)
     monkeypatch.setattr("asyncio.sleep", clock.async_sleep)
 
 
-def _requests(
-    clock: FakeClock, statuses: List[str]
-) -> List[Union[DummyResponse, Any]]:
+def _requests(clock: FakeClock, statuses: List[Any]) -> Callable[..., DummyResponse]:
     """Mock side effect that advances the clock by the request latency."""
-    responses = iter([DummyResponse(status=s) for s in statuses])  # type: ignore[arg-type]
+    responses = iter([DummyResponse(status=s) for s in statuses])
 
     def side_effect(*_args: Any, **_kwargs: Any) -> DummyResponse:
         clock.now += clock.request_latency
         return next(responses)
 
-    return side_effect  # type: ignore[return-value]
+    return side_effect
 
 
 def test_check_result_max_wait_stops_polling_and_reports_project(
