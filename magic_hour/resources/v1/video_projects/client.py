@@ -7,7 +7,6 @@ import typing
 from magic_hour.helpers.download import download_files_async, download_files_sync
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.helpers.polling import (
-    VideoProjectPollingTimeoutError,
     polling_deadline,
     remaining_seconds,
     validate_max_wait_seconds,
@@ -59,18 +58,13 @@ class VideoProjectsClient:
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided,
                 the outputs will be downloaded to the current working directory
-            max_wait_seconds: Optional upper bound, in seconds, on polling when
-                `wait_for_completion` is True. It bounds client-side polling only: the
-                project is not canceled, and per-request HTTP timeouts apply separately.
-                If omitted, polling continues until the project reaches a terminal status.
+            max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest
+                response is returned as is (not complete, no downloads). The project keeps
+                running, so `check_result` can be called again to resume.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
-
-        Raises:
-            VideoProjectPollingTimeoutError: If `max_wait_seconds` runs out first. It carries
-                `project_id` and the last known `status`. Call `check_result` again to resume.
         """
         validate_max_wait_seconds(max_wait_seconds)
         deadline = polling_deadline(max_wait_seconds) if wait_for_completion else None
@@ -88,11 +82,11 @@ class VideoProjectsClient:
 
         while status not in ["complete", "error", "canceled"]:
             if deadline is not None and remaining_seconds(deadline) <= 0:
-                raise VideoProjectPollingTimeoutError(
-                    project_id=id,
-                    status=status,
-                    max_wait_seconds=typing.cast(float, max_wait_seconds),
-                    last_response=api_response,
+                logger.info(
+                    f"Video project {id} is still {status} after {max_wait_seconds} seconds. Stopping polling."
+                )
+                return V1VideoProjectsGetResponseWithDownloads(
+                    **api_response.model_dump()
                 )
             api_response = self.get(id=id)
             status = api_response.status
@@ -223,18 +217,13 @@ class AsyncVideoProjectsClient:
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided,
                 the outputs will be downloaded to the current working directory
-            max_wait_seconds: Optional upper bound, in seconds, on polling when
-                `wait_for_completion` is True. It bounds client-side polling only: the
-                project is not canceled, and per-request HTTP timeouts apply separately.
-                If omitted, polling continues until the project reaches a terminal status.
+            max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest
+                response is returned as is (not complete, no downloads). The project keeps
+                running, so `check_result` can be called again to resume.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
-
-        Raises:
-            VideoProjectPollingTimeoutError: If `max_wait_seconds` runs out first. It carries
-                `project_id` and the last known `status`. Call `check_result` again to resume.
         """
         validate_max_wait_seconds(max_wait_seconds)
         deadline = polling_deadline(max_wait_seconds) if wait_for_completion else None
@@ -252,11 +241,11 @@ class AsyncVideoProjectsClient:
 
         while status not in ["complete", "error", "canceled"]:
             if deadline is not None and remaining_seconds(deadline) <= 0:
-                raise VideoProjectPollingTimeoutError(
-                    project_id=id,
-                    status=status,
-                    max_wait_seconds=typing.cast(float, max_wait_seconds),
-                    last_response=api_response,
+                logger.info(
+                    f"Video project {id} is still {status} after {max_wait_seconds} seconds. Stopping polling."
+                )
+                return V1VideoProjectsGetResponseWithDownloads(
+                    **api_response.model_dump()
                 )
             api_response = await self.get(id=id)
             status = api_response.status

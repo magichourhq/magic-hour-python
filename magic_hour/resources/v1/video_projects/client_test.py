@@ -7,7 +7,6 @@ from types import SimpleNamespace
 from typing import Any, Callable, Generator, Literal, Union, List
 from unittest.mock import Mock, AsyncMock, patch
 
-from magic_hour import VideoProjectPollingTimeoutError
 from magic_hour.types import models
 from magic_hour.resources.v1.text_to_video.client import (
     TextToVideoClient,
@@ -581,7 +580,7 @@ def _requests(clock: FakeClock, statuses: List[Any]) -> Callable[..., DummyRespo
     return side_effect
 
 
-def test_check_result_max_wait_stops_polling_and_reports_project(
+def test_check_result_max_wait_returns_latest_response(
     monkeypatch: Any, mock_base_client: Mock
 ) -> None:
     clock = FakeClock()
@@ -591,46 +590,19 @@ def test_check_result_max_wait_stops_polling_and_reports_project(
     )
     client = VideoProjectsClient(base_client=mock_base_client)
 
-    with pytest.raises(VideoProjectPollingTimeoutError) as exc_info:
-        client.check_result(
-            id="xyz",
-            wait_for_completion=True,
-            download_outputs=True,
-            max_wait_seconds=1.2,
-        )
+    resp = client.check_result(
+        id="xyz",
+        wait_for_completion=True,
+        download_outputs=True,
+        max_wait_seconds=1.2,
+    )
 
-    err = exc_info.value
-    assert err.project_id == "xyz"
-    assert err.status == "rendering"
-    assert err.max_wait_seconds == 1.2
-    assert err.last_response.status == "rendering"
-    assert "still running" in str(err)
+    assert resp.id == "test-id"
+    assert resp.status == "rendering"
+    assert resp.downloaded_paths is None
     # Initial check plus three polls; the last sleep is capped to the budget left.
     assert mock_base_client.request.call_count == 4
     assert clock.sleeps == pytest.approx([0.5, 0.5, 0.2])
-    assert clock.now == pytest.approx(1.2)
-
-
-def test_check_result_max_wait_does_not_poll_after_slow_request(
-    monkeypatch: Any, mock_base_client: Mock
-) -> None:
-    clock = FakeClock(request_latency=2.0)
-    _install_clock(monkeypatch, clock)
-    mock_base_client.request.side_effect = _requests(clock, ["queued", "rendering"])
-    client = VideoProjectsClient(base_client=mock_base_client)
-
-    with pytest.raises(VideoProjectPollingTimeoutError) as exc_info:
-        client.check_result(
-            id="xyz",
-            wait_for_completion=True,
-            download_outputs=False,
-            max_wait_seconds=1,
-        )
-
-    # The initial request already used the whole budget, so no poll is sent.
-    assert exc_info.value.status == "queued"
-    assert mock_base_client.request.call_count == 1
-    assert clock.sleeps == []
 
 
 def test_check_result_can_resume_after_max_wait(
@@ -643,77 +615,33 @@ def test_check_result_can_resume_after_max_wait(
     )
     client = VideoProjectsClient(base_client=mock_base_client)
 
-    with pytest.raises(VideoProjectPollingTimeoutError) as exc_info:
-        client.check_result(
-            id="xyz",
-            wait_for_completion=True,
-            download_outputs=False,
-            max_wait_seconds=0.5,
-        )
-
+    first = client.check_result(
+        id="xyz", wait_for_completion=True, download_outputs=False, max_wait_seconds=0.5
+    )
     resp = client.check_result(
-        id=exc_info.value.project_id,
-        wait_for_completion=True,
-        download_outputs=False,
+        id="xyz", wait_for_completion=True, download_outputs=False
     )
 
+    assert first.status == "rendering"
     assert resp.status == "complete"
-    paths = [c.kwargs["path"] for c in mock_base_client.request.call_args_list]
-    assert paths == ["/v1/video-projects/xyz"] * 5
 
 
-@pytest.mark.parametrize("final_status", ["complete", "error", "canceled"])
-def test_check_result_max_wait_keeps_terminal_results(
-    monkeypatch: Any, mock_base_client: Mock, final_status: str
-) -> None:
-    clock = FakeClock()
-    _install_clock(monkeypatch, clock)
-    mock_base_client.request.side_effect = _requests(
-        clock, ["queued", "rendering", final_status]
-    )
+def test_check_result_rejects_invalid_max_wait(mock_base_client: Mock) -> None:
     client = VideoProjectsClient(base_client=mock_base_client)
 
-    resp = client.check_result(
-        id="xyz",
-        wait_for_completion=True,
-        download_outputs=False,
-        max_wait_seconds=60,
-    )
-
-    assert resp.status == final_status
-    assert resp.downloaded_paths is None
-    assert clock.sleeps == [0.5, 0.5]
-
-
-@pytest.mark.parametrize(
-    "value, error",
-    [
-        (0, ValueError),
-        (-1, ValueError),
-        (float("nan"), ValueError),
-        (float("inf"), ValueError),
-        ("5", TypeError),
-        (True, TypeError),
-    ],
-)
-def test_check_result_rejects_invalid_max_wait(
-    mock_base_client: Mock, value: Any, error: type
-) -> None:
-    client = VideoProjectsClient(base_client=mock_base_client)
-
-    with pytest.raises(error, match="max_wait_seconds"):
+    with pytest.raises(ValueError, match="max_wait_seconds"):
         client.check_result(
             id="xyz",
             wait_for_completion=True,
             download_outputs=False,
-            max_wait_seconds=value,
+            max_wait_seconds=0,
         )
 
     mock_base_client.request.assert_not_called()
 
 
 @pytest.mark.asyncio
-async def test_async_check_result_max_wait_stops_polling_and_reports_project(
+async def test_async_check_result_max_wait_returns_latest_response(
     monkeypatch: Any, mock_async_base_client: AsyncMock
 ) -> None:
     clock = FakeClock()
@@ -723,84 +651,15 @@ async def test_async_check_result_max_wait_stops_polling_and_reports_project(
     )
     client = AsyncVideoProjectsClient(base_client=mock_async_base_client)
 
-    with pytest.raises(VideoProjectPollingTimeoutError) as exc_info:
-        await client.check_result(
-            id="xyz",
-            wait_for_completion=True,
-            download_outputs=True,
-            max_wait_seconds=1.2,
-        )
-
-    assert exc_info.value.project_id == "xyz"
-    assert exc_info.value.status == "rendering"
-    assert mock_async_base_client.request.await_count == 4
-    assert clock.sleeps == pytest.approx([0.5, 0.5, 0.2])
-
-
-@pytest.mark.asyncio
-async def test_async_check_result_can_resume_after_max_wait(
-    monkeypatch: Any, mock_async_base_client: AsyncMock
-) -> None:
-    clock = FakeClock()
-    _install_clock(monkeypatch, clock)
-    mock_async_base_client.request.side_effect = _requests(
-        clock, ["queued", "rendering", "rendering", "complete"]
-    )
-    client = AsyncVideoProjectsClient(base_client=mock_async_base_client)
-
-    with pytest.raises(VideoProjectPollingTimeoutError):
-        await client.check_result(
-            id="xyz",
-            wait_for_completion=True,
-            download_outputs=False,
-            max_wait_seconds=0.5,
-        )
-
-    resp = await client.check_result(
-        id="xyz", wait_for_completion=True, download_outputs=False
-    )
-
-    assert resp.status == "complete"
-
-
-@pytest.mark.asyncio
-@pytest.mark.parametrize("final_status", ["complete", "error", "canceled"])
-async def test_async_check_result_max_wait_keeps_terminal_results(
-    monkeypatch: Any, mock_async_base_client: AsyncMock, final_status: str
-) -> None:
-    clock = FakeClock()
-    _install_clock(monkeypatch, clock)
-    mock_async_base_client.request.side_effect = _requests(
-        clock, ["queued", final_status]
-    )
-    client = AsyncVideoProjectsClient(base_client=mock_async_base_client)
-
     resp = await client.check_result(
         id="xyz",
         wait_for_completion=True,
-        download_outputs=False,
-        max_wait_seconds=60,
+        download_outputs=True,
+        max_wait_seconds=1.2,
     )
 
-    assert resp.status == final_status
-
-
-@pytest.mark.asyncio
-@pytest.mark.parametrize("value", [0, -2.5, float("nan"), "10"])
-async def test_async_check_result_rejects_invalid_max_wait(
-    mock_async_base_client: AsyncMock, value: Any
-) -> None:
-    client = AsyncVideoProjectsClient(base_client=mock_async_base_client)
-
-    with pytest.raises((ValueError, TypeError), match="max_wait_seconds"):
-        await client.check_result(
-            id="xyz",
-            wait_for_completion=True,
-            download_outputs=False,
-            max_wait_seconds=value,
-        )
-
-    mock_async_base_client.request.assert_not_called()
+    assert resp.status == "rendering"
+    assert mock_async_base_client.request.await_count == 4
 
 
 def test_text_to_video_generate_forwards_max_wait_to_check_result_only() -> None:

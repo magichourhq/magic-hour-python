@@ -108,7 +108,7 @@ class TextToVideoClient:
             wait_for_completion: Whether to wait for the video project to complete
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided, the outputs will be downloaded to the current working directory
-            max_wait_seconds: Optional upper bound, in seconds, on polling when `wait_for_completion` is True. Raises VideoProjectPollingTimeoutError when it runs out; the project keeps running and can be resumed with `client.v1.video_projects.check_result`.
+            max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest response is returned as is
             request_options: Additional options to customize the HTTP request
 
         Returns:
@@ -495,7 +495,7 @@ class AsyncTextToVideoClient:
             wait_for_completion: Whether to wait for the video project to complete
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided, the outputs will be downloaded to the current working directory
-            max_wait_seconds: Optional upper bound, in seconds, on polling when `wait_for_completion` is True. Raises VideoProjectPollingTimeoutError when it runs out; the project keeps running and can be resumed with `client.v1.video_projects.check_result`.
+            max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest response is returned as is
             request_options: Additional options to customize the HTTP request
 
         Returns:
