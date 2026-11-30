@@ -64,6 +64,7 @@ def test_generate_returns_audio_result(custom_options: bool) -> None:
         wait_for_completion=not custom_options,
         download_outputs=not custom_options,
         download_directory="outputs" if custom_options else None,
+        max_wait_seconds=None,
     )
 
 
@@ -118,4 +119,5 @@ async def test_async_generate_returns_audio_result(
         wait_for_completion=not custom_options,
         download_outputs=not custom_options,
         download_directory="outputs" if custom_options else None,
+        max_wait_seconds=None,
     )

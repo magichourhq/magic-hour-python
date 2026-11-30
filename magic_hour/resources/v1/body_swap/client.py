@@ -36,6 +36,7 @@ class BodySwapClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ):
         """
@@ -50,6 +51,7 @@ class BodySwapClient:
             wait_for_completion: Whether to wait for the image project to complete
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided, the outputs will be downloaded to the current working directory
+            max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest response is returned as is
             request_options: Additional options to customize the HTTP request
 
         Returns:
@@ -92,6 +94,7 @@ class BodySwapClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
+            max_wait_seconds=max_wait_seconds,
         )
 
         return response
@@ -167,6 +170,7 @@ class AsyncBodySwapClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ):
         """
@@ -181,6 +185,7 @@ class AsyncBodySwapClient:
             wait_for_completion: Whether to wait for the image project to complete
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided, the outputs will be downloaded to the current working directory
+            max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest response is returned as is
             request_options: Additional options to customize the HTTP request
 
         Returns:
@@ -225,6 +230,7 @@ class AsyncBodySwapClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
+            max_wait_seconds=max_wait_seconds,
         )
 
         return response
