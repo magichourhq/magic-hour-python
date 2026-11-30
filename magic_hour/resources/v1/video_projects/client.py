@@ -59,22 +59,18 @@ class VideoProjectsClient:
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided,
                 the outputs will be downloaded to the current working directory
-            max_wait_seconds: Optional upper bound, in seconds, on how long to keep polling
-                when `wait_for_completion` is True. Must be a finite number greater than 0.
-                The budget starts when this method is called and uses a monotonic clock.
-                It bounds client-side polling only: it does not cancel the project on the
-                server, and per-request HTTP timeouts still apply separately, so a status
-                request in flight can finish after the deadline. If omitted, polling
-                continues until the project is complete, errored or canceled.
+            max_wait_seconds: Optional upper bound, in seconds, on polling when
+                `wait_for_completion` is True. It bounds client-side polling only: the
+                project is not canceled, and per-request HTTP timeouts apply separately.
+                If omitted, polling continues until the project reaches a terminal status.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
 
         Raises:
-            VideoProjectPollingTimeoutError: If `max_wait_seconds` runs out before the
-                project reaches a terminal status. The error carries `project_id` and the
-                last known `status`. Call `check_result` again with the same ID to resume.
+            VideoProjectPollingTimeoutError: If `max_wait_seconds` runs out first. It carries
+                `project_id` and the last known `status`. Call `check_result` again to resume.
         """
         validate_max_wait_seconds(max_wait_seconds)
         deadline = polling_deadline(max_wait_seconds) if wait_for_completion else None
@@ -227,22 +223,18 @@ class AsyncVideoProjectsClient:
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided,
                 the outputs will be downloaded to the current working directory
-            max_wait_seconds: Optional upper bound, in seconds, on how long to keep polling
-                when `wait_for_completion` is True. Must be a finite number greater than 0.
-                The budget starts when this method is called and uses a monotonic clock.
-                It bounds client-side polling only: it does not cancel the project on the
-                server, and per-request HTTP timeouts still apply separately, so a status
-                request in flight can finish after the deadline. If omitted, polling
-                continues until the project is complete, errored or canceled.
+            max_wait_seconds: Optional upper bound, in seconds, on polling when
+                `wait_for_completion` is True. It bounds client-side polling only: the
+                project is not canceled, and per-request HTTP timeouts apply separately.
+                If omitted, polling continues until the project reaches a terminal status.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
 
         Raises:
-            VideoProjectPollingTimeoutError: If `max_wait_seconds` runs out before the
-                project reaches a terminal status. The error carries `project_id` and the
-                last known `status`. Call `check_result` again with the same ID to resume.
+            VideoProjectPollingTimeoutError: If `max_wait_seconds` runs out first. It carries
+                `project_id` and the last known `status`. Call `check_result` again to resume.
         """
         validate_max_wait_seconds(max_wait_seconds)
         deadline = polling_deadline(max_wait_seconds) if wait_for_completion else None

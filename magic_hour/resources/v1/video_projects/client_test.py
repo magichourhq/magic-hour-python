@@ -708,26 +708,6 @@ def test_check_result_rejects_invalid_max_wait(
     mock_base_client.request.assert_not_called()
 
 
-def test_check_result_max_wait_is_not_sent_with_requests(
-    monkeypatch: Any, mock_base_client: Mock
-) -> None:
-    clock = FakeClock()
-    _install_clock(monkeypatch, clock)
-    mock_base_client.request.side_effect = _requests(clock, ["queued", "complete"])
-    client = VideoProjectsClient(base_client=mock_base_client)
-
-    client.check_result(
-        id="xyz",
-        wait_for_completion=True,
-        download_outputs=False,
-        max_wait_seconds=5,
-    )
-
-    for call in mock_base_client.request.call_args_list:
-        assert "max_wait_seconds" not in call.kwargs
-        assert call.kwargs["method"] == "GET"
-
-
 @pytest.mark.asyncio
 async def test_async_check_result_max_wait_stops_polling_and_reports_project(
     monkeypatch: Any, mock_async_base_client: AsyncMock

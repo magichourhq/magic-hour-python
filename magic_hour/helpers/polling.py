@@ -35,7 +35,6 @@ class VideoProjectPollingTimeoutError(Exception):
 
 
 def validate_max_wait_seconds(max_wait_seconds: typing.Optional[float]) -> None:
-    """Reject anything other than None or a finite number greater than zero."""
     if max_wait_seconds is None:
         return
     if isinstance(max_wait_seconds, bool) or not isinstance(
@@ -53,7 +52,6 @@ def validate_max_wait_seconds(max_wait_seconds: typing.Optional[float]) -> None:
 def polling_deadline(
     max_wait_seconds: typing.Optional[float],
 ) -> typing.Optional[float]:
-    """Return a `time.monotonic()` deadline, or None when polling is unbounded."""
     if max_wait_seconds is None:
         return None
     return time.monotonic() + max_wait_seconds
