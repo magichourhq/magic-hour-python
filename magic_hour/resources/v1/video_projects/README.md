@@ -16,6 +16,9 @@ Poll the details API to check on the status of the rendering. Optionally can als
 | `wait_for_completion` |    ✗     | Whether to wait for the project to complete.                                                         | `True`           |
 | `download_outputs`    |    ✗     | Whether to download the generated files                                                              | `True`           |
 | `download_directory`  |    ✗     | Directory to save downloaded files (defaults to current directory)                                   | `"./outputs"`    |
+| `max_wait_seconds`    |    ✗     | Upper bound in seconds on polling when `wait_for_completion` is `True`. Omit for no limit.          | `300`            |
+
+If `max_wait_seconds` runs out before the project reaches `complete`, `error` or `canceled`, the SDK raises `VideoProjectPollingTimeoutError` with `project_id` and the last known `status`. The project keeps running on the server and was not canceled. Call `check_result` again with the same ID to resume. Per-request HTTP timeouts apply separately. See [Bounding Video Polling](../../../../README.md#bounding-video-polling).
 
 #### Synchronous Client
 

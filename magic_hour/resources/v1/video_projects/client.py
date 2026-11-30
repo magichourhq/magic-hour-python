@@ -6,6 +6,12 @@ import typing
 
 from magic_hour.helpers.download import download_files_async, download_files_sync
 from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.helpers.polling import (
+    VideoProjectPollingTimeoutError,
+    polling_deadline,
+    remaining_seconds,
+    validate_max_wait_seconds,
+)
 from magic_hour.types import models
 from make_api_request import (
     AsyncBaseClient,
@@ -39,6 +45,7 @@ class VideoProjectsClient:
         wait_for_completion: bool,
         download_outputs: bool,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
         Check the result of a video project with optional waiting and downloading.
@@ -52,11 +59,25 @@ class VideoProjectsClient:
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided,
                 the outputs will be downloaded to the current working directory
+            max_wait_seconds: Optional upper bound, in seconds, on how long to keep polling
+                when `wait_for_completion` is True. Must be a finite number greater than 0.
+                The budget starts when this method is called and uses a monotonic clock.
+                It bounds client-side polling only: it does not cancel the project on the
+                server, and per-request HTTP timeouts still apply separately. If omitted,
+                polling continues until the project is complete, errored or canceled.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
+
+        Raises:
+            VideoProjectPollingTimeoutError: If `max_wait_seconds` runs out before the
+                project reaches a terminal status. The error carries `project_id` and the
+                last known `status`. Call `check_result` again with the same ID to resume.
         """
+        validate_max_wait_seconds(max_wait_seconds)
+        deadline = polling_deadline(max_wait_seconds) if wait_for_completion else None
+
         api_response = self.get(id=id)
         if not wait_for_completion:
             response = V1VideoProjectsGetResponseWithDownloads(
@@ -69,9 +90,21 @@ class VideoProjectsClient:
         status = api_response.status
 
         while status not in ["complete", "error", "canceled"]:
+            if deadline is not None and remaining_seconds(deadline) <= 0:
+                raise VideoProjectPollingTimeoutError(
+                    project_id=id,
+                    status=status,
+                    max_wait_seconds=typing.cast(float, max_wait_seconds),
+                    last_response=api_response,
+                )
             api_response = self.get(id=id)
             status = api_response.status
-            time.sleep(poll_interval)
+            sleep_seconds = poll_interval
+            if deadline is not None:
+                sleep_seconds = min(
+                    poll_interval, max(0.0, remaining_seconds(deadline))
+                )
+            time.sleep(sleep_seconds)
 
         if api_response.status != "complete":
             log = logger.error if api_response.status == "error" else logger.info
@@ -179,6 +212,7 @@ class AsyncVideoProjectsClient:
         wait_for_completion: bool,
         download_outputs: bool,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
         Check the result of a video project with optional waiting and downloading.
@@ -192,11 +226,25 @@ class AsyncVideoProjectsClient:
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided,
                 the outputs will be downloaded to the current working directory
+            max_wait_seconds: Optional upper bound, in seconds, on how long to keep polling
+                when `wait_for_completion` is True. Must be a finite number greater than 0.
+                The budget starts when this method is called and uses a monotonic clock.
+                It bounds client-side polling only: it does not cancel the project on the
+                server, and per-request HTTP timeouts still apply separately. If omitted,
+                polling continues until the project is complete, errored or canceled.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
+
+        Raises:
+            VideoProjectPollingTimeoutError: If `max_wait_seconds` runs out before the
+                project reaches a terminal status. The error carries `project_id` and the
+                last known `status`. Call `check_result` again with the same ID to resume.
         """
+        validate_max_wait_seconds(max_wait_seconds)
+        deadline = polling_deadline(max_wait_seconds) if wait_for_completion else None
+
         api_response = await self.get(id=id)
         if not wait_for_completion:
             response = V1VideoProjectsGetResponseWithDownloads(
@@ -209,9 +257,21 @@ class AsyncVideoProjectsClient:
         status = api_response.status
 
         while status not in ["complete", "error", "canceled"]:
+            if deadline is not None and remaining_seconds(deadline) <= 0:
+                raise VideoProjectPollingTimeoutError(
+                    project_id=id,
+                    status=status,
+                    max_wait_seconds=typing.cast(float, max_wait_seconds),
+                    last_response=api_response,
+                )
             api_response = await self.get(id=id)
             status = api_response.status
-            await asyncio.sleep(poll_interval)
+            sleep_seconds = poll_interval
+            if deadline is not None:
+                sleep_seconds = min(
+                    poll_interval, max(0.0, remaining_seconds(deadline))
+                )
+            await asyncio.sleep(sleep_seconds)
 
         if api_response.status != "complete":
             log = logger.error if api_response.status == "error" else logger.info
