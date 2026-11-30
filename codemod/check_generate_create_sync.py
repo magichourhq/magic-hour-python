@@ -50,6 +50,7 @@ GENERATE_ONLY_PARAMS = {
     "wait_for_completion",
     "download_outputs",
     "download_directory",
+    "max_wait_seconds",
 }
 
 # The order these params should appear at the end of generate()
@@ -57,6 +58,7 @@ GENERATE_PARAMS_ORDER = [
     "wait_for_completion",
     "download_outputs",
     "download_directory",
+    "max_wait_seconds",
     "request_options",
 ]
 

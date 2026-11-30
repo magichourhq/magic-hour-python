@@ -16,6 +16,9 @@ Poll the details API to check on the status of the rendering. Optionally can als
 | `wait_for_completion` |    ✗     | Whether to wait for the project to complete.                                                         | `True`           |
 | `download_outputs`    |    ✗     | Whether to download the generated files                                                              | `True`           |
 | `download_directory`  |    ✗     | Directory to save downloaded files (defaults to current directory)                                   | `"./outputs"`    |
+| `max_wait_seconds`    |    ✗     | Maximum seconds to keep polling. When it elapses, the latest response is returned.                   | `300`            |
+
+See [Bounding Video Polling](../../../../README.md#bounding-video-polling) for what happens when it elapses.
 
 #### Synchronous Client
 

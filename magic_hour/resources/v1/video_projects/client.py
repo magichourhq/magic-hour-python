@@ -39,6 +39,7 @@ class VideoProjectsClient:
         wait_for_completion: bool,
         download_outputs: bool,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
         Check the result of a video project with optional waiting and downloading.
@@ -52,11 +53,24 @@ class VideoProjectsClient:
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided,
                 the outputs will be downloaded to the current working directory
+            max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest
+                response is returned as is (not complete, no downloads). The project keeps
+                running, so `check_result` can be called again to resume. Values not greater
+                than 0 are ignored. Falls back to `MAGIC_HOUR_MAX_WAIT_SECONDS` when omitted.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
         """
+        if max_wait_seconds is None:
+            max_wait_seconds = float(os.getenv("MAGIC_HOUR_MAX_WAIT_SECONDS", "0"))
+        # Values that are not greater than 0 mean no deadline
+        deadline = (
+            time.monotonic() + max_wait_seconds
+            if max_wait_seconds > 0
+            else float("inf")
+        )
+
         api_response = self.get(id=id)
         if not wait_for_completion:
             response = V1VideoProjectsGetResponseWithDownloads(
@@ -69,9 +83,11 @@ class VideoProjectsClient:
         status = api_response.status
 
         while status not in ["complete", "error", "canceled"]:
+            if time.monotonic() >= deadline:
+                break
             api_response = self.get(id=id)
             status = api_response.status
-            time.sleep(poll_interval)
+            time.sleep(min(poll_interval, max(0.0, deadline - time.monotonic())))
 
         if api_response.status != "complete":
             log = logger.error if api_response.status == "error" else logger.info
@@ -179,6 +195,7 @@ class AsyncVideoProjectsClient:
         wait_for_completion: bool,
         download_outputs: bool,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
         Check the result of a video project with optional waiting and downloading.
@@ -192,11 +209,24 @@ class AsyncVideoProjectsClient:
             download_outputs: Whether to download the outputs
             download_directory: The directory to download the outputs to. If not provided,
                 the outputs will be downloaded to the current working directory
+            max_wait_seconds: Maximum seconds to keep polling. When it elapses, the latest
+                response is returned as is (not complete, no downloads). The project keeps
+                running, so `check_result` can be called again to resume. Values not greater
+                than 0 are ignored. Falls back to `MAGIC_HOUR_MAX_WAIT_SECONDS` when omitted.
 
         Returns:
             V1VideoProjectsGetResponseWithDownloads: The video project response with optional
                 downloaded file paths included
         """
+        if max_wait_seconds is None:
+            max_wait_seconds = float(os.getenv("MAGIC_HOUR_MAX_WAIT_SECONDS", "0"))
+        # Values that are not greater than 0 mean no deadline
+        deadline = (
+            time.monotonic() + max_wait_seconds
+            if max_wait_seconds > 0
+            else float("inf")
+        )
+
         api_response = await self.get(id=id)
         if not wait_for_completion:
             response = V1VideoProjectsGetResponseWithDownloads(
@@ -209,9 +239,13 @@ class AsyncVideoProjectsClient:
         status = api_response.status
 
         while status not in ["complete", "error", "canceled"]:
+            if time.monotonic() >= deadline:
+                break
             api_response = await self.get(id=id)
             status = api_response.status
-            await asyncio.sleep(poll_interval)
+            await asyncio.sleep(
+                min(poll_interval, max(0.0, deadline - time.monotonic()))
+            )
 
         if api_response.status != "complete":
             log = logger.error if api_response.status == "error" else logger.info
