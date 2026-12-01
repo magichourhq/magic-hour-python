@@ -1,6 +1,5 @@
 import hashlib
 import hmac
-import json
 import time
 import typing
 
@@ -65,7 +64,4 @@ def parse_webhook_event(body: typing.Union[str, bytes]) -> WebhookEvent:
 
     Verify the request with `verify_webhook_signature` first.
     """
-    event = json.loads(body)
-    # The webhook reference leaves out these two deprecated project fields.
-    event["payload"] = {"download": None, "total_frame_cost": 0, **event["payload"]}
-    return _webhook_event.validate_python(event)
+    return _webhook_event.validate_json(body)
