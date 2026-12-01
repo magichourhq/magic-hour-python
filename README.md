@@ -214,7 +214,9 @@ client.v1.ai_image_generator.generate(
 
 ## Webhooks
 
-[Webhooks](https://docs.magichour.ai/integration/webhook) notify your server when a project starts, completes or fails. `verify_webhook_signature` checks that a request was signed with your webhook secret and that its timestamp is within 5 minutes of now (change the window with `tolerance_seconds`). `parse_webhook_event` returns the event with the same typed payload as `video_projects.get`, `image_projects.get` or `audio_projects.get`. It raises `pydantic.ValidationError` if the body is not a `video.*`, `image.*` or `audio.*` event known to this SDK version.
+[Webhooks](https://docs.magichour.ai/integration/webhook) notify your server when a project starts, completes or fails. `webhooks.construct_event` checks that a request was signed with your webhook secret and that its timestamp is within 5 minutes of now, then returns the event with the same typed payload as `video_projects.get`, `image_projects.get` or `audio_projects.get`.
+
+It raises `webhooks.WebhookVerificationError` if the signature or timestamp check fails, and `pydantic.ValidationError` if the body is not a `video.*`, `image.*` or `audio.*` event known to this SDK version. Pass `tolerance` to change the 5-minute window, in seconds.
 
 The signature covers the raw request body, so read the body as bytes or text instead of parsed JSON:
 
@@ -222,24 +224,23 @@ The signature covers the raw request body, so read the body as bytes or text ins
 import os
 
 from fastapi import FastAPI, HTTPException, Request
-from magic_hour import parse_webhook_event, verify_webhook_signature
+from magic_hour import webhooks
 
 app = FastAPI()
 
 
 @app.post("/webhook")
 async def webhook(request: Request):
-    body = await request.body()
-    verified = verify_webhook_signature(
-        body=body,
-        signature=request.headers.get("magic-hour-event-signature"),
-        timestamp=request.headers.get("magic-hour-event-timestamp"),
-        secret=os.environ["MAGIC_HOUR_WEBHOOK_SECRET"],
-    )
-    if not verified:
-        raise HTTPException(status_code=401)
+    try:
+        event = webhooks.construct_event(
+            await request.body(),
+            request.headers.get("magic-hour-event-signature"),
+            request.headers.get("magic-hour-event-timestamp"),
+            os.environ["MAGIC_HOUR_WEBHOOK_SECRET"],
+        )
+    except webhooks.WebhookVerificationError:
+        raise HTTPException(status_code=400)
 
-    event = parse_webhook_event(body)
     if event.type == "video.completed":
         print(event.payload.id, event.payload.downloads)
     return {"success": True}

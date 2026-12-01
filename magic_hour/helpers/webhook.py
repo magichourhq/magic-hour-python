@@ -29,42 +29,50 @@ WebhookEvent = typing.Union[VideoWebhookEvent, ImageWebhookEvent, AudioWebhookEv
 _webhook_event: pydantic.TypeAdapter[WebhookEvent] = pydantic.TypeAdapter(WebhookEvent)
 
 
-def verify_webhook_signature(
-    *,
-    body: typing.Union[str, bytes],
+class WebhookVerificationError(Exception):
+    """
+    A webhook request that was not signed with the webhook secret, or whose
+    timestamp is outside the tolerance.
+    """
+
+
+def construct_event(
+    payload: typing.Union[str, bytes],
     signature: typing.Optional[str],
     timestamp: typing.Optional[str],
     secret: str,
-    tolerance_seconds: float = 300,
-) -> bool:
+    tolerance: float = 300,
+) -> WebhookEvent:
     """
-    Check that a webhook request was sent by Magic Hour.
+    Verify a webhook request and return its typed event. The payload is the
+    same model that the matching `video_projects.get`, `image_projects.get` or
+    `audio_projects.get` returns.
 
     Pass the raw request body, before any JSON parsing, and the
     `magic-hour-event-signature` and `magic-hour-event-timestamp` headers.
+
+    Raises `WebhookVerificationError` if the signature does not match or the
+    timestamp is more than `tolerance` seconds from now. Raises
+    `pydantic.ValidationError` if the body is not a `video.*`, `image.*` or
+    `audio.*` event known to this SDK version.
     """
     if not signature or not timestamp:
-        return False
+        raise WebhookVerificationError(
+            "Missing the magic-hour-event-signature or magic-hour-event-timestamp header."
+        )
 
-    raw_body = body.encode() if isinstance(body, str) else body
+    raw_payload = payload.encode() if isinstance(payload, str) else payload
     expected = hmac.new(
-        secret.encode(), timestamp.encode() + b"." + raw_body, hashlib.sha256
+        secret.encode(), timestamp.encode() + b"." + raw_payload, hashlib.sha256
     ).hexdigest()
     if not hmac.compare_digest(expected.encode(), signature.encode()):
-        return False
+        raise WebhookVerificationError("The signature does not match the payload.")
 
-    return abs(time.time() - int(timestamp)) <= tolerance_seconds
+    try:
+        age = abs(time.time() - float(timestamp))
+    except ValueError:
+        age = float("inf")
+    if not age <= tolerance:
+        raise WebhookVerificationError("The timestamp is outside the tolerance.")
 
-
-def parse_webhook_event(body: typing.Union[str, bytes]) -> WebhookEvent:
-    """
-    Parse the raw body of a webhook request into a typed event. The payload is
-    the same model that the matching `video_projects.get`, `image_projects.get`
-    or `audio_projects.get` returns.
-
-    Verify the request with `verify_webhook_signature` first.
-
-    Raises `pydantic.ValidationError` if the body is not a `video.*`, `image.*`
-    or `audio.*` event known to this SDK version.
-    """
-    return _webhook_event.validate_json(body)
+    return _webhook_event.validate_json(raw_payload)

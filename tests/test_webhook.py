@@ -1,11 +1,13 @@
-"""Verify and parse webhook requests the way a handler receives them."""
+"""Construct webhook events the way a handler receives the request."""
 
 import hashlib
 import hmac
 import json
 import time
 
-from magic_hour import parse_webhook_event, verify_webhook_signature
+import pytest
+
+from magic_hour import webhooks
 
 SECRET = "whsec_test"
 BODY = json.dumps(
@@ -47,42 +49,34 @@ def sign(timestamp: str) -> str:
     ).hexdigest()
 
 
-def test_accepts_a_request_signed_with_the_webhook_secret() -> None:
+def test_returns_the_typed_event_of_a_request_signed_with_the_webhook_secret() -> None:
     timestamp = str(int(time.time()))
     signature = sign(timestamp)
 
-    for body in (BODY, BODY.encode()):
-        assert verify_webhook_signature(
-            body=body, signature=signature, timestamp=timestamp, secret=SECRET
-        )
+    for payload in (BODY, BODY.encode()):
+        event = webhooks.construct_event(payload, signature, timestamp, SECRET)
+
+        assert event.type == "video.completed"
+        assert event.payload.credits_charged == 450
+        assert event.payload.downloads[0].expires_at == "2024-01-02T00:00:00Z"
 
 
-def test_rejects_a_request_that_does_not_match_the_signature() -> None:
+def test_raises_for_a_request_that_does_not_match_the_signature() -> None:
     timestamp = str(int(time.time()))
     signature = sign(timestamp)
 
-    assert not verify_webhook_signature(
-        body=BODY + " ", signature=signature, timestamp=timestamp, secret=SECRET
-    )
-    assert not verify_webhook_signature(
-        body=BODY, signature=signature, timestamp=timestamp, secret="other"
-    )
-    assert not verify_webhook_signature(
-        body=BODY, signature=None, timestamp=timestamp, secret=SECRET
-    )
+    with pytest.raises(webhooks.WebhookVerificationError):
+        webhooks.construct_event(BODY + " ", signature, timestamp, SECRET)
+    with pytest.raises(webhooks.WebhookVerificationError):
+        webhooks.construct_event(BODY, signature, timestamp, "other")
+    with pytest.raises(webhooks.WebhookVerificationError):
+        webhooks.construct_event(BODY, None, timestamp, SECRET)
 
 
-def test_rejects_a_timestamp_outside_the_tolerance() -> None:
+def test_raises_for_a_timestamp_outside_the_tolerance() -> None:
     stale = str(int(time.time()) - 301)
 
-    assert not verify_webhook_signature(
-        body=BODY, signature=sign(stale), timestamp=stale, secret=SECRET
-    )
-
-
-def test_parses_the_event_with_a_typed_payload() -> None:
-    event = parse_webhook_event(BODY)
-
+    with pytest.raises(webhooks.WebhookVerificationError):
+        webhooks.construct_event(BODY, sign(stale), stale, SECRET)
+    event = webhooks.construct_event(BODY, sign(stale), stale, SECRET, tolerance=600)
     assert event.type == "video.completed"
-    assert event.payload.credits_charged == 450
-    assert event.payload.downloads[0].expires_at == "2024-01-02T00:00:00Z"
