@@ -63,5 +63,8 @@ def parse_webhook_event(body: typing.Union[str, bytes]) -> WebhookEvent:
     or `audio_projects.get` returns.
 
     Verify the request with `verify_webhook_signature` first.
+
+    Raises `pydantic.ValidationError` if the body is not a `video.*`, `image.*`
+    or `audio.*` event known to this SDK version.
     """
     return _webhook_event.validate_json(body)
