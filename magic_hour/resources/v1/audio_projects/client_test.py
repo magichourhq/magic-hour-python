@@ -3,6 +3,7 @@ import datetime
 import pytest
 import httpx
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, Generator, Literal, Union, List
 from unittest.mock import Mock, AsyncMock
 
@@ -524,3 +525,53 @@ async def test_async_check_result_poll_interval_multiple_polls(
     # Should have slept 3 times with custom interval (0.3)
     assert len(sleep_calls) == 3
     assert all(sleep_time == 0.3 for sleep_time in sleep_calls)
+
+
+def _fake_time(monkeypatch: Any) -> None:
+    now = [0.0]
+
+    def sleep(seconds: float) -> None:
+        now[0] += seconds
+
+    monkeypatch.setattr(
+        "magic_hour.resources.v1.audio_projects.client.time",
+        SimpleNamespace(monotonic=lambda: now[0], sleep=sleep),
+    )
+    monkeypatch.setattr("asyncio.sleep", AsyncMock(side_effect=sleep))
+
+
+def test_check_result_max_wait_returns_latest_response(
+    monkeypatch: Any, mock_base_client: Mock
+) -> None:
+    _fake_time(monkeypatch)
+    mock_base_client.request.side_effect = [
+        *[DummyResponse(status="rendering")] * 4,
+        DummyResponse(),
+    ]
+    client = AudioProjectsClient(base_client=mock_base_client)
+
+    resp = client.check_result(
+        id="xyz", wait_for_completion=True, download_outputs=False, max_wait_seconds=1.2
+    )
+
+    assert resp.status == "rendering"
+    assert mock_base_client.request.call_count == 4
+
+
+@pytest.mark.asyncio
+async def test_async_check_result_max_wait_returns_latest_response(
+    monkeypatch: Any, mock_async_base_client: AsyncMock
+) -> None:
+    _fake_time(monkeypatch)
+    mock_async_base_client.request.side_effect = [
+        *[DummyResponse(status="rendering")] * 4,
+        DummyResponse(),
+    ]
+    client = AsyncAudioProjectsClient(base_client=mock_async_base_client)
+
+    resp = await client.check_result(
+        id="xyz", wait_for_completion=True, download_outputs=False, max_wait_seconds=1.2
+    )
+
+    assert resp.status == "rendering"
+    assert mock_async_base_client.request.call_count == 4
