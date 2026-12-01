@@ -527,6 +527,7 @@ async def test_async_check_result_poll_interval_multiple_polls(
     assert len(sleep_calls) == 3
     assert all(sleep_time == 0.3 for sleep_time in sleep_calls)
 
+
 def _fake_time(monkeypatch: Any) -> None:
     now = [0.0]
 
