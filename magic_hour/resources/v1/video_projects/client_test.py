@@ -2,6 +2,7 @@ import asyncio
 import datetime
 import importlib
 import inspect
+import re
 import pytest
 import httpx
 from pathlib import Path
@@ -10,6 +11,14 @@ from typing import Any, Generator, Literal, Union, List
 from unittest.mock import Mock, AsyncMock
 
 from magic_hour.types import models
+from magic_hour.resources.v1.audio_projects.client import (
+    AsyncAudioProjectsClient,
+    AudioProjectsClient,
+)
+from magic_hour.resources.v1.image_projects.client import (
+    AsyncImageProjectsClient,
+    ImageProjectsClient,
+)
 from magic_hour.resources.v1.video_projects.client import (
     VideoProjectsClient,
     AsyncVideoProjectsClient,
@@ -631,7 +640,12 @@ VIDEO_MODULES = (
     "ai_talking_photo ai_ugc_ad ai_video_editor ai_video_translator "
     "ai_video_upscaler animation audio_to_video auto_subtitle_generator "
     "character_replace face_swap image_to_video lip_sync text_to_video "
-    "video_to_video"
+    "video_to_video "
+    "ai_clothes_changer ai_face_editor ai_gif_generator ai_headshot_generator "
+    "ai_image_editor ai_image_generator ai_image_upscaler ai_meme_generator "
+    "ai_music_generator ai_qr_code_generator ai_voice_cloner ai_voice_generator "
+    "body_swap face_swap_photo head_swap image_background_remover "
+    "photo_colorizer"
 ).split()
 UPLOAD = "magic_hour.resources.v1.files.client.{}FilesClient.upload_file"
 
@@ -667,7 +681,8 @@ def test_generate_forwards_max_wait_to_check_result(
     cls, _, kwargs = _generate_args(name)
     create, check_result = Mock(return_value=SimpleNamespace(id="p1")), Mock()
     monkeypatch.setattr(cls, "create", create)
-    monkeypatch.setattr(VideoProjectsClient, "check_result", check_result)
+    for client in (VideoProjectsClient, ImageProjectsClient, AudioProjectsClient):
+        monkeypatch.setattr(client, "check_result", check_result)
     monkeypatch.setattr(UPLOAD.format(""), Mock(return_value="api-assets/f"))
 
     cls(base_client=Mock()).generate(**kwargs, max_wait_seconds=9)
@@ -685,7 +700,12 @@ async def test_async_generate_forwards_max_wait_to_check_result(
     create = AsyncMock(return_value=SimpleNamespace(id="p1"))
     check_result = AsyncMock()
     monkeypatch.setattr(cls, "create", create)
-    monkeypatch.setattr(AsyncVideoProjectsClient, "check_result", check_result)
+    for client in (
+        AsyncVideoProjectsClient,
+        AsyncImageProjectsClient,
+        AsyncAudioProjectsClient,
+    ):
+        monkeypatch.setattr(client, "check_result", check_result)
     monkeypatch.setattr(UPLOAD.format("Async"), AsyncMock(return_value="api-assets/f"))
 
     await cls(base_client=AsyncMock()).generate(**kwargs, max_wait_seconds=9)
@@ -694,11 +714,11 @@ async def test_async_generate_forwards_max_wait_to_check_result(
     assert check_result.call_args.kwargs["max_wait_seconds"] == 9
 
 
-def test_video_modules_cover_every_video_helper() -> None:
+def test_modules_cover_every_polling_helper() -> None:
     root = Path(__file__).parents[1]
     found = [
         p.parent.name
         for p in sorted(root.glob("*/client.py"))
-        if "VideoProjectsClient(base_client" in p.read_text()
+        if re.search(r"(Video|Image|Audio)ProjectsClient\(base_client", p.read_text())
     ]
     assert found == sorted(VIDEO_MODULES)

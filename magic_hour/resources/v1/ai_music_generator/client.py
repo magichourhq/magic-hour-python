@@ -38,6 +38,7 @@ class AiMusicGeneratorClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> V1AudioProjectsGetResponseWithDownloads:
         """
@@ -73,6 +74,7 @@ class AiMusicGeneratorClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
+            max_wait_seconds=max_wait_seconds,
         )
 
     def create(
@@ -159,6 +161,7 @@ class AsyncAiMusicGeneratorClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> V1AudioProjectsGetResponseWithDownloads:
         """
@@ -194,6 +197,7 @@ class AsyncAiMusicGeneratorClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
+            max_wait_seconds=max_wait_seconds,
         )
 
     async def create(
