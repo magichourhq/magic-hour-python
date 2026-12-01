@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+import os
 import time
 import typing
 
@@ -40,7 +41,8 @@ def construct_event(
     payload: typing.Union[str, bytes],
     signature: typing.Optional[str],
     timestamp: typing.Optional[str],
-    secret: str,
+    *,
+    secret: typing.Optional[str] = None,
     tolerance: float = 300,
 ) -> WebhookEvent:
     """
@@ -50,12 +52,20 @@ def construct_event(
 
     Pass the raw request body, before any JSON parsing, and the
     `magic-hour-event-signature` and `magic-hour-event-timestamp` headers.
+    The webhook secret is read from the `MAGIC_HOUR_WEBHOOK_SECRET` environment
+    variable unless `secret` is set.
 
     Raises `WebhookVerificationError` if the signature does not match or the
-    timestamp is more than `tolerance` seconds from now. Raises
-    `pydantic.ValidationError` if the body is not a `video.*`, `image.*` or
-    `audio.*` event known to this SDK version.
+    timestamp is more than `tolerance` seconds from now. Raises `ValueError`
+    if there is no webhook secret, and `pydantic.ValidationError` if the body
+    is not a `video.*`, `image.*` or `audio.*` event known to this SDK version.
     """
+    if secret is None:
+        secret = os.getenv("MAGIC_HOUR_WEBHOOK_SECRET")
+    if not secret:
+        raise ValueError(
+            "Missing the webhook secret. Set MAGIC_HOUR_WEBHOOK_SECRET or pass `secret`."
+        )
     if not signature or not timestamp:
         raise WebhookVerificationError(
             "Missing the magic-hour-event-signature or magic-hour-event-timestamp header."

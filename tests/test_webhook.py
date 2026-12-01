@@ -54,11 +54,45 @@ def test_returns_the_typed_event_of_a_request_signed_with_the_webhook_secret() -
     signature = sign(timestamp)
 
     for payload in (BODY, BODY.encode()):
-        event = webhooks.construct_event(payload, signature, timestamp, SECRET)
+        event = webhooks.construct_event(payload, signature, timestamp, secret=SECRET)
 
         assert event.type == "video.completed"
         assert event.payload.credits_charged == 450
         assert event.payload.downloads[0].expires_at == "2024-01-02T00:00:00Z"
+
+
+def test_reads_the_secret_from_the_environment_unless_one_is_passed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    timestamp = str(int(time.time()))
+    signature = sign(timestamp)
+
+    monkeypatch.setenv("MAGIC_HOUR_WEBHOOK_SECRET", SECRET)
+    assert webhooks.construct_event(BODY, signature, timestamp).type == (
+        "video.completed"
+    )
+
+    monkeypatch.setenv("MAGIC_HOUR_WEBHOOK_SECRET", "other")
+    with pytest.raises(webhooks.WebhookVerificationError):
+        webhooks.construct_event(BODY, signature, timestamp)
+    event = webhooks.construct_event(BODY, signature, timestamp, secret=SECRET)
+    assert event.type == "video.completed"
+
+
+def test_raises_when_there_is_no_webhook_secret(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    timestamp = str(int(time.time()))
+    unsigned = hmac.new(b"", f"{timestamp}.{BODY}".encode(), hashlib.sha256).hexdigest()
+
+    monkeypatch.delenv("MAGIC_HOUR_WEBHOOK_SECRET", raising=False)
+    with pytest.raises(ValueError, match="Missing the webhook secret"):
+        webhooks.construct_event(BODY, unsigned, timestamp)
+    monkeypatch.setenv("MAGIC_HOUR_WEBHOOK_SECRET", "")
+    with pytest.raises(ValueError, match="Missing the webhook secret"):
+        webhooks.construct_event(BODY, unsigned, timestamp)
+    with pytest.raises(ValueError, match="Missing the webhook secret"):
+        webhooks.construct_event(BODY, unsigned, timestamp, secret="")
 
 
 def test_raises_for_a_request_that_does_not_match_the_signature() -> None:
@@ -66,17 +100,19 @@ def test_raises_for_a_request_that_does_not_match_the_signature() -> None:
     signature = sign(timestamp)
 
     with pytest.raises(webhooks.WebhookVerificationError):
-        webhooks.construct_event(BODY + " ", signature, timestamp, SECRET)
+        webhooks.construct_event(BODY + " ", signature, timestamp, secret=SECRET)
     with pytest.raises(webhooks.WebhookVerificationError):
-        webhooks.construct_event(BODY, signature, timestamp, "other")
+        webhooks.construct_event(BODY, signature, timestamp, secret="other")
     with pytest.raises(webhooks.WebhookVerificationError):
-        webhooks.construct_event(BODY, None, timestamp, SECRET)
+        webhooks.construct_event(BODY, None, timestamp, secret=SECRET)
 
 
 def test_raises_for_a_timestamp_outside_the_tolerance() -> None:
     stale = str(int(time.time()) - 301)
 
     with pytest.raises(webhooks.WebhookVerificationError):
-        webhooks.construct_event(BODY, sign(stale), stale, SECRET)
-    event = webhooks.construct_event(BODY, sign(stale), stale, SECRET, tolerance=600)
+        webhooks.construct_event(BODY, sign(stale), stale, secret=SECRET)
+    event = webhooks.construct_event(
+        BODY, sign(stale), stale, secret=SECRET, tolerance=600
+    )
     assert event.type == "video.completed"
