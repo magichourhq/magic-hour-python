@@ -37,10 +37,27 @@ class WebhookVerificationError(Exception):
     """
 
 
+class WebhookHeaders(typing_extensions.Protocol):
+    """
+    The headers of a webhook request: `request.headers` in FastAPI, Flask or
+    Django, or a plain `dict`.
+    """
+
+    def get(self, key: str, /) -> typing.Optional[str]: ...
+
+
+def _read_header(headers: WebhookHeaders, name: str) -> typing.Optional[str]:
+    value = headers.get(name)
+    if value is None and isinstance(headers, typing.Mapping):
+        for key, candidate in headers.items():
+            if isinstance(key, str) and key.lower() == name:
+                return str(candidate)
+    return value
+
+
 def construct_event(
     payload: typing.Union[str, bytes],
-    signature: typing.Optional[str],
-    timestamp: typing.Optional[str],
+    headers: WebhookHeaders,
     *,
     secret: typing.Optional[str] = None,
     tolerance: float = 300,
@@ -50,7 +67,8 @@ def construct_event(
     same model that the matching `video_projects.get`, `image_projects.get` or
     `audio_projects.get` returns.
 
-    Pass the raw request body, before any JSON parsing, and the
+    Pass the raw request body, before any JSON parsing, and the request
+    headers. The signature and timestamp are read from the
     `magic-hour-event-signature` and `magic-hour-event-timestamp` headers.
     The webhook secret is read from the `MAGIC_HOUR_WEBHOOK_SECRET` environment
     variable unless `secret` is set.
@@ -66,6 +84,8 @@ def construct_event(
         raise ValueError(
             "Missing the webhook secret. Set MAGIC_HOUR_WEBHOOK_SECRET or pass `secret`."
         )
+    signature = _read_header(headers, "magic-hour-event-signature")
+    timestamp = _read_header(headers, "magic-hour-event-timestamp")
     if not signature or not timestamp:
         raise WebhookVerificationError(
             "Missing the magic-hour-event-signature or magic-hour-event-timestamp header."

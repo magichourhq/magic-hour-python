@@ -216,6 +216,8 @@ client.v1.ai_image_generator.generate(
 
 [Webhooks](https://docs.magichour.ai/integration/webhook) notify your server when a project starts, completes or fails. `webhooks.construct_event` checks that a request was signed with your webhook secret and that its timestamp is within 5 minutes of now, then returns the event with the same typed payload as `video_projects.get`, `image_projects.get` or `audio_projects.get`.
 
+Pass it the raw request body and the request headers. It reads the signature and timestamp headers itself, from `request.headers` in FastAPI, Flask or Django, or from a plain `dict`.
+
 The webhook secret is read from the `MAGIC_HOUR_WEBHOOK_SECRET` environment variable. Pass `secret` to use another one, and `tolerance` to change the 5-minute window, in seconds.
 
 It raises `webhooks.WebhookVerificationError` if the signature or timestamp check fails, `ValueError` if there is no webhook secret, and `pydantic.ValidationError` if the body is not a `video.*`, `image.*` or `audio.*` event known to this SDK version.
@@ -232,11 +234,7 @@ app = FastAPI()
 @app.post("/webhook")
 async def webhook(request: Request):
     try:
-        event = webhooks.construct_event(
-            await request.body(),
-            request.headers.get("magic-hour-event-signature"),
-            request.headers.get("magic-hour-event-timestamp"),
-        )
+        event = webhooks.construct_event(await request.body(), request.headers)
     except webhooks.WebhookVerificationError:
         raise HTTPException(status_code=400)
 
