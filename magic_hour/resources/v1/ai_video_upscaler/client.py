@@ -41,13 +41,14 @@ class AiVideoUpscalerClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
         Generate upscaled video with automatic upload, polling and downloads.
 
         Accepts the same parameters as create(), plus wait_for_completion,
-        download_outputs, and download_directory. These default to waiting
+        download_outputs, download_directory, and max_wait_seconds. These default to waiting
         for completion and downloading outputs to the current directory.
         The source video may be a local path, URL, or existing api-assets path.
 
@@ -81,6 +82,7 @@ class AiVideoUpscalerClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
+            max_wait_seconds=max_wait_seconds,
         )
 
     def create(
@@ -190,13 +192,14 @@ class AsyncAiVideoUpscalerClient:
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
+        max_wait_seconds: typing.Optional[float] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> V1VideoProjectsGetResponseWithDownloads:
         """
         Generate upscaled video with automatic upload, polling and downloads.
 
         Accepts the same parameters as create(), plus wait_for_completion,
-        download_outputs, and download_directory. These default to waiting
+        download_outputs, download_directory, and max_wait_seconds. These default to waiting
         for completion and downloading outputs to the current directory.
         The source video may be a local path, URL, or existing api-assets path.
 
@@ -230,6 +233,7 @@ class AsyncAiVideoUpscalerClient:
             wait_for_completion=wait_for_completion,
             download_outputs=download_outputs,
             download_directory=download_directory,
+            max_wait_seconds=max_wait_seconds,
         )
 
     async def create(

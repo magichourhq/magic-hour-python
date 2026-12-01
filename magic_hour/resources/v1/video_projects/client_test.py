@@ -1,5 +1,7 @@
 import asyncio
 import datetime
+import importlib
+import inspect
 import pytest
 import httpx
 from pathlib import Path
@@ -8,10 +10,6 @@ from typing import Any, Generator, Literal, Union, List
 from unittest.mock import Mock, AsyncMock
 
 from magic_hour.types import models
-from magic_hour.resources.v1.text_to_video.client import (
-    TextToVideoClient,
-    AsyncTextToVideoClient,
-)
 from magic_hour.resources.v1.video_projects.client import (
     VideoProjectsClient,
     AsyncVideoProjectsClient,
@@ -629,32 +627,78 @@ async def test_async_check_result_max_wait_returns_latest_response(
     assert resp.status == "rendering"
 
 
-def test_text_to_video_generate_forwards_max_wait_to_check_result(
-    monkeypatch: Any,
-) -> None:
-    create, check_result = Mock(), Mock()
-    monkeypatch.setattr(TextToVideoClient, "create", create)
-    monkeypatch.setattr(VideoProjectsClient, "check_result", check_result)
+VIDEO_MODULES = (
+    "ai_talking_photo ai_ugc_ad ai_video_editor ai_video_translator "
+    "ai_video_upscaler animation audio_to_video auto_subtitle_generator "
+    "character_replace face_swap image_to_video lip_sync text_to_video "
+    "video_to_video"
+).split()
+UPLOAD = "magic_hour.resources.v1.files.client.{}FilesClient.upload_file"
 
-    TextToVideoClient(base_client=Mock()).generate(
-        end_seconds=5.0, style={"prompt": "a dog"}, max_wait_seconds=9
+
+class AnyAssets(dict):  # type: ignore[type-arg]
+    def __missing__(self, key: str) -> str:
+        return f"local/{key}"
+
+
+def _generate_args(name: str) -> Any:
+    module = importlib.import_module(f"magic_hour.resources.v1.{name}.client")
+    sync_cls, async_cls = sorted(
+        (
+            c
+            for _, c in inspect.getmembers(module, inspect.isclass)
+            if hasattr(c, "generate")
+        ),
+        key=lambda c: inspect.iscoroutinefunction(c.generate),
     )
+    params = inspect.signature(sync_cls.generate).parameters.values()
+    required = {
+        p.name: AnyAssets() if p.name == "assets" else Mock()
+        for p in params
+        if p.name != "self" and p.default is p.empty
+    }
+    return sync_cls, async_cls, required
+
+
+@pytest.mark.parametrize("name", VIDEO_MODULES)
+def test_generate_forwards_max_wait_to_check_result(
+    monkeypatch: Any, name: str
+) -> None:
+    cls, _, kwargs = _generate_args(name)
+    create, check_result = Mock(return_value=SimpleNamespace(id="p1")), Mock()
+    monkeypatch.setattr(cls, "create", create)
+    monkeypatch.setattr(VideoProjectsClient, "check_result", check_result)
+    monkeypatch.setattr(UPLOAD.format(""), Mock(return_value="api-assets/f"))
+
+    cls(base_client=Mock()).generate(**kwargs, max_wait_seconds=9)
 
     assert "max_wait_seconds" not in create.call_args.kwargs
     assert check_result.call_args.kwargs["max_wait_seconds"] == 9
 
 
 @pytest.mark.asyncio
-async def test_async_text_to_video_generate_forwards_max_wait_to_check_result(
-    monkeypatch: Any,
+@pytest.mark.parametrize("name", VIDEO_MODULES)
+async def test_async_generate_forwards_max_wait_to_check_result(
+    monkeypatch: Any, name: str
 ) -> None:
-    create, check_result = AsyncMock(), AsyncMock()
-    monkeypatch.setattr(AsyncTextToVideoClient, "create", create)
+    _, cls, kwargs = _generate_args(name)
+    create = AsyncMock(return_value=SimpleNamespace(id="p1"))
+    check_result = AsyncMock()
+    monkeypatch.setattr(cls, "create", create)
     monkeypatch.setattr(AsyncVideoProjectsClient, "check_result", check_result)
+    monkeypatch.setattr(UPLOAD.format("Async"), AsyncMock(return_value="api-assets/f"))
 
-    await AsyncTextToVideoClient(base_client=AsyncMock()).generate(
-        end_seconds=5.0, style={"prompt": "a dog"}, max_wait_seconds=9
-    )
+    await cls(base_client=AsyncMock()).generate(**kwargs, max_wait_seconds=9)
 
     assert "max_wait_seconds" not in create.call_args.kwargs
     assert check_result.call_args.kwargs["max_wait_seconds"] == 9
+
+
+def test_video_modules_cover_every_video_helper() -> None:
+    root = Path(__file__).parents[1]
+    found = [
+        p.parent.name
+        for p in sorted(root.glob("*/client.py"))
+        if "VideoProjectsClient(base_client" in p.read_text()
+    ]
+    assert found == sorted(VIDEO_MODULES)
