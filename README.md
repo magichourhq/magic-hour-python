@@ -212,6 +212,39 @@ client.v1.ai_image_generator.generate(
 )
 ```
 
+## Webhooks
+
+[Webhooks](https://docs.magichour.ai/integration/webhook) notify your server when a project starts, completes or fails. `verify_webhook_signature` checks that a request was signed with your webhook secret and that its timestamp is within 5 minutes of now (change the window with `tolerance_seconds`). `parse_webhook_event` returns the event with the same typed payload as `video_projects.get`, `image_projects.get` or `audio_projects.get`.
+
+The signature covers the raw request body, so read the body as bytes or text instead of parsed JSON:
+
+```python
+import os
+
+from fastapi import FastAPI, HTTPException, Request
+from magic_hour import parse_webhook_event, verify_webhook_signature
+
+app = FastAPI()
+
+
+@app.post("/webhook")
+async def webhook(request: Request):
+    body = await request.body()
+    verified = verify_webhook_signature(
+        body=body,
+        signature=request.headers.get("magic-hour-event-signature"),
+        timestamp=request.headers.get("magic-hour-event-timestamp"),
+        secret=os.environ["MAGIC_HOUR_WEBHOOK_SECRET"],
+    )
+    if not verified:
+        raise HTTPException(status_code=401)
+
+    event = parse_webhook_event(body)
+    if event.type == "video.completed":
+        print(event.payload.id, event.payload.downloads)
+    return {"success": True}
+```
+
 ## Module Documentation and Snippets
 
 ### [v1.account](magic_hour/resources/v1/account/README.md)
