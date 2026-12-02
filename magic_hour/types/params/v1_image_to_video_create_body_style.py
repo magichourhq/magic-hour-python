@@ -27,11 +27,11 @@ class V1ImageToVideoCreateBodyStyle(typing_extensions.TypedDict):
     * **`kling-4.0`**: 10000 characters.
     * **`ltx-2.5`**: 4000 characters.
     * **`minimax-h3`**: 20000 characters.
-    * **`seedance-1.5`**: 4000 characters.
-    * **`seedance-2.0`**: 4000 characters.
-    * **`seedance-2.0-fast`**: 4000 characters.
-    * **`seedance-2.0-mini`**: 4000 characters.
-    * **`seedance-2.5`**: 4000 characters.
+    * **`seedance-1.5`**: 10000 characters.
+    * **`seedance-2.0`**: 10000 characters.
+    * **`seedance-2.0-fast`**: 10000 characters.
+    * **`seedance-2.0-mini`**: 10000 characters.
+    * **`seedance-2.5`**: 10000 characters.
     * **`veo3.1`**: 2500 characters.
     * **`veo3.1-lite`**: 2500 characters.
     * **`wan-2.2`**: 10000 characters.
