@@ -176,28 +176,15 @@ class AiVideoEditorClient:
         """
         AI Video Editor
 
-        **What this API does**
+        Edit an existing video with a text prompt.
 
-        Create the same Video Editor you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
+        1. Set `assets.video_file_path` to a direct video URL or the `file_path` from [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+        2. Describe the edit in `style.prompt` and select the clip with `start_seconds` and `end_seconds`. The start time defaults to 0.
+        3. Use the returned `id` to [check the project](https://docs.magichour.ai/api-reference/video-projects/get-video-details) until its status is `complete`, then get the result from `downloads`.
 
-        **Good for**
-        - Automation and batch processing
-        - Adding video editor into apps, pipelines, or tools
+        Credits are charged when the job is queued (`credits_charged` in the response). Failed jobs are refunded.
 
-        **How it works (3 steps)**
-        1) Upload your inputs (video, image, or audio) with [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls) and copy the `file_path`.
-        2) Send a request to create a video editor job with the basic fields.
-        3) Check the job status until it's `complete`, then download the result from `downloads`.
-
-        **Key options**
-        - Inputs: usually a file, sometimes a YouTube link, depending on project type
-        - Resolution: output size and plan requirements vary by workflow and model. Some workflows derive output size from the input video.
-        - Extra fields: e.g. `face_swap_mode`, `start_seconds`/`end_seconds`, or a text prompt
-
-        **Cost**
-        Credits are charged when the job is queued (`credits_charged` in the response). Tools billed per frame charge an estimate and settle to the frames that actually render once the job finishes; tools billed per second charge the final amount upfront. Failed jobs are refunded.
-
-        For detailed examples, see the [product page](https://magichour.ai/products/ai-video-editor).
+        See the [AI Video Editor](https://magichour.ai/products/ai-video-editor) for examples.
 
         POST /v1/ai-video-editor
 
@@ -417,28 +404,15 @@ class AsyncAiVideoEditorClient:
         """
         AI Video Editor
 
-        **What this API does**
+        Edit an existing video with a text prompt.
 
-        Create the same Video Editor you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
+        1. Set `assets.video_file_path` to a direct video URL or the `file_path` from [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+        2. Describe the edit in `style.prompt` and select the clip with `start_seconds` and `end_seconds`. The start time defaults to 0.
+        3. Use the returned `id` to [check the project](https://docs.magichour.ai/api-reference/video-projects/get-video-details) until its status is `complete`, then get the result from `downloads`.
 
-        **Good for**
-        - Automation and batch processing
-        - Adding video editor into apps, pipelines, or tools
+        Credits are charged when the job is queued (`credits_charged` in the response). Failed jobs are refunded.
 
-        **How it works (3 steps)**
-        1) Upload your inputs (video, image, or audio) with [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls) and copy the `file_path`.
-        2) Send a request to create a video editor job with the basic fields.
-        3) Check the job status until it's `complete`, then download the result from `downloads`.
-
-        **Key options**
-        - Inputs: usually a file, sometimes a YouTube link, depending on project type
-        - Resolution: output size and plan requirements vary by workflow and model. Some workflows derive output size from the input video.
-        - Extra fields: e.g. `face_swap_mode`, `start_seconds`/`end_seconds`, or a text prompt
-
-        **Cost**
-        Credits are charged when the job is queued (`credits_charged` in the response). Tools billed per frame charge an estimate and settle to the frames that actually render once the job finishes; tools billed per second charge the final amount upfront. Failed jobs are refunded.
-
-        For detailed examples, see the [product page](https://magichour.ai/products/ai-video-editor).
+        See the [AI Video Editor](https://magichour.ai/products/ai-video-editor) for examples.
 
         POST /v1/ai-video-editor
 

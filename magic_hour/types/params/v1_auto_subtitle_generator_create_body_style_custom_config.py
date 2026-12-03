@@ -21,7 +21,7 @@ class V1AutoSubtitleGeneratorCreateBodyStyleCustomConfig(typing_extensions.Typed
 
     font_style: typing_extensions.NotRequired[str]
     """
-    Font style (e.g., normal, italic, bold)
+    Use a style the selected Google Font offers. If it only offers Regular, set font_style to regular.
     """
 
     highlighted_text_color: typing_extensions.NotRequired[str]
