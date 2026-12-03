@@ -99,7 +99,7 @@ The `generate()` function provides a complete end-to-end solution:
 **Additional Parameters:**
 
 - `wait_for_completion` (bool, default True): Whether to wait for the project to complete.
-- `download_outputs` (bool, default True): Whether to download the generated files
+- `download_outputs` (bool, default True): Save completed files locally when `wait_for_completion` is true.
 - `download_directory` (str, optional): Directory to save downloaded files (defaults to current directory)
 - `max_wait_seconds` (float, optional): Maximum seconds to keep polling. See [Bounding Polling](#bounding-polling).
 
