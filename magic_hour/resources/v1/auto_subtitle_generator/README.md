@@ -66,7 +66,7 @@ res = await client.v1.auto_subtitle_generator.generate(
 
 ### Auto Subtitle Generator <a name="create"></a>
 
-Automatically generate subtitles for your video in multiple languages.
+Generate an MP4 with burned-in captions in the video’s spoken language. Use the returned project ID with [Get video details](https://docs.magichour.ai/api-reference/video-projects/get-video-details). When the status is `complete`, download the video from `downloads[].url`. The API offers no SRT or VTT export.
 
 **API Endpoint**: `POST /v1/auto-subtitle-generator`
 
