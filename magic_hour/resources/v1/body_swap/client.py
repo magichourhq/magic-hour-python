@@ -119,7 +119,7 @@ class BodySwapClient:
         Args:
             name: Give your image a custom name for easy identification.
             assets: Person image and scene image for body swap
-            resolution: Output resolution. Determines credits charged for the run.
+            resolution: Output resolution. On Free, use 640px. Resolution determines the credits charged.
             request_options: Additional options to customize the HTTP request
 
         Returns:
@@ -255,7 +255,7 @@ class AsyncBodySwapClient:
         Args:
             name: Give your image a custom name for easy identification.
             assets: Person image and scene image for body swap
-            resolution: Output resolution. Determines credits charged for the run.
+            resolution: Output resolution. On Free, use 640px. Resolution determines the credits charged.
             request_options: Additional options to customize the HTTP request
 
         Returns:
