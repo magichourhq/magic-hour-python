@@ -132,5 +132,5 @@ res = await client.v1.image_projects.get(id="cuid-example")
 ##### Example
 
 ```python
-{"created_at": "1970-01-01T00:00:00", "credits_charged": 5, "downloads": [{"expires_at": "2024-10-19T05:16:19.027Z", "url": "https://videos.magichour.ai/id/output.png"}], "enabled": True, "error": {"code": "no_source_face", "message": "Please use an image with a detectable face"}, "id": "cuid-example", "image_count": 1, "name": "Example Name", "status": "complete", "total_frame_cost": 123, "type_": "AI_IMAGE"}
+{"created_at": "1970-01-01T00:00:00", "credits_charged": 5, "downloads": [{"expires_at": "2099-01-01T00:00:00.000Z", "url": "https://d28dkohlqf5vwj.cloudfront.net/api-assets/playground/image-perfume.png"}], "enabled": True, "error": {"code": "no_source_face", "message": "Please use an image with a detectable face"}, "id": "cuid-example", "image_count": 1, "name": "Example Name", "status": "complete", "total_frame_cost": 123, "type_": "AI_IMAGE"}
 ```
