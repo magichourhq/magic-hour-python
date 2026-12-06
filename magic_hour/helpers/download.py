@@ -23,6 +23,7 @@ def _compute_download_path(
 
 def _save_download(content: bytes, download_path: str) -> str:
     path = Path(download_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     candidate = download_path
     suffix = 0
     while True:

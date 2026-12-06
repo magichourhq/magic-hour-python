@@ -100,7 +100,7 @@ The `generate()` function provides a complete end-to-end solution:
 
 - `wait_for_completion` (bool, default True): Whether to wait for the project to complete.
 - `download_outputs` (bool, default True): Save completed files locally when `wait_for_completion` is true.
-- `download_directory` (str, optional): Directory to save downloaded files (defaults to current directory)
+- `download_directory` (str, optional): Directory to save downloaded files (defaults to current directory). Missing directories are created automatically.
 - `max_wait_seconds` (float, optional): Maximum seconds to keep polling. See [Bounding Polling](#bounding-polling).
 
 Downloads preserve existing files. If a filename is occupied, the SDK adds a numeric suffix, such as `output_1.png`. Use `downloaded_paths` for the saved filenames. Downloading a completed project again saves another copy.
