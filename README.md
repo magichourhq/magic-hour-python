@@ -446,6 +446,7 @@ async def webhook(request: Request):
 - [check-result](magic_hour/resources/v1/video_projects/README.md#check-result) - Check results
 - [delete](magic_hour/resources/v1/video_projects/README.md#delete) - Delete video
 - [get](magic_hour/resources/v1/video_projects/README.md#get) - Get video details
+- [list](magic_hour/resources/v1/video_projects/README.md#list) - List video projects
 
 ### [v1.video_to_video](magic_hour/resources/v1/video_to_video/README.md)
 

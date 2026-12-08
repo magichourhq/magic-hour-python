@@ -16,7 +16,7 @@ class V1TextToVideoCreateBodyStyle(typing_extensions.TypedDict):
     * **`kling-2.6`**: 2500 characters.
     * **`kling-3.0`**: 2500 characters.
     * **`kling-4.0`**: 10000 characters.
-    * **`ltx-2.5`**: 4000 characters.
+    * **`ltx-2.5`**: 10000 characters.
     * **`minimax-h3`**: 20000 characters.
     * **`seedance-1.5`**: 10000 characters.
     * **`seedance-2.0`**: 10000 characters.

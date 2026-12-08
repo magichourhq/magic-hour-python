@@ -100,7 +100,7 @@ class V1AiVoiceGeneratorCreateBodyStyle(typing_extensions.TypedDict):
 
     prompt: typing_extensions.Required[str]
     """
-    Text used to generate speech. The character limit is 5000 characters.
+    Text used to generate speech. The character limit is 10000 characters.
     """
 
     speed: typing_extensions.NotRequired[float]
