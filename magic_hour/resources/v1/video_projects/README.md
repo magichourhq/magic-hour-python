@@ -84,6 +84,52 @@ client = AsyncClient(token=getenv("API_TOKEN"))
 res = await client.v1.video_projects.delete(id="cuid-example")
 ```
 
+### List video projects <a name="list"></a>
+
+Returns the authenticated account's video projects, newest first. Deleted videos are not included. Filter by status, for example `complete` for finished videos. To get download URLs, pass a project's `id` to Get video details. To fetch the next page, pass the response's next_cursor as cursor.
+
+**API Endpoint**: `GET /v1/video-projects`
+
+#### Parameters
+
+| Parameter | Required | Description                                                        | Example      |
+| --------- | :------: | ------------------------------------------------------------------ | ------------ |
+| `cursor`  |    ✗     | Opaque pagination cursor from the previous response's next_cursor. | `"string"`   |
+| `limit`   |    ✗     | Maximum number of videos to return. Defaults to 20.                | `20`         |
+| `status`  |    ✗     | Only return videos with this status.                               | `"complete"` |
+
+#### Synchronous Client
+
+```python
+from magic_hour import Client
+from os import getenv
+
+client = Client(token=getenv("API_TOKEN"))
+res = client.v1.video_projects.list(limit=20, status="complete")
+```
+
+#### Asynchronous Client
+
+```python
+from magic_hour import AsyncClient
+from os import getenv
+
+client = AsyncClient(token=getenv("API_TOKEN"))
+res = await client.v1.video_projects.list(limit=20, status="complete")
+```
+
+#### Response
+
+##### Type
+
+[V1VideoProjectsListResponse](/magic_hour/types/models/v1_video_projects_list_response.py)
+
+##### Example
+
+```python
+{"items": [{"created_at": "1970-01-01T00:00:00", "id": "cuid-example", "name": "Example Name", "status": "complete", "type_": "FACE_SWAP"}], "next_cursor": "string"}
+```
+
 ### Get video details <a name="get"></a>
 
 Check the progress of a video project. The `downloads` field is populated after a successful render.

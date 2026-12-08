@@ -78,6 +78,10 @@ from .v1_video_projects_get_response_downloads_item import (
     V1VideoProjectsGetResponseDownloadsItem,
 )
 from .v1_video_projects_get_response_error import V1VideoProjectsGetResponseError
+from .v1_video_projects_list_response import V1VideoProjectsListResponse
+from .v1_video_projects_list_response_items_item import (
+    V1VideoProjectsListResponseItemsItem,
+)
 from .v1_video_to_video_create_response import V1VideoToVideoCreateResponse
 from .v1_voices_list_response import V1VoicesListResponse
 from .v1_voices_list_response_voices_item import V1VoicesListResponseVoicesItem
@@ -142,6 +146,8 @@ __all__ = [
     "V1VideoProjectsGetResponseDownload",
     "V1VideoProjectsGetResponseDownloadsItem",
     "V1VideoProjectsGetResponseError",
+    "V1VideoProjectsListResponse",
+    "V1VideoProjectsListResponseItemsItem",
     "V1VideoToVideoCreateResponse",
     "V1VoicesListResponse",
     "V1VoicesListResponseVoicesItem",

@@ -27,7 +27,7 @@ class V1CharacterReplaceCreateBodyStyle(typing_extensions.TypedDict):
 
     prompt: typing_extensions.NotRequired[str]
     """
-    Optional direction. Supported by kling-3.0, kling-4.0, minimax-h3. For MiniMax H3 in replace mode, ignored and not saved when `selection_mode` is `point`; applies only to automatic person selection.
+    Optional direction. Supported by kling-3.0, kling-4.0, minimax-h3. Maximum length in characters: `kling-3.0` 2,090 in replace mode and 2,500 in animate mode; `kling-4.0` 10,000; `minimax-h3` 2,000. Longer prompts are rejected with 422 before the project is created. For MiniMax H3 in replace mode, ignored and not saved when `selection_mode` is `point`; applies only to automatic person selection.
     """
 
     selection_mode: typing_extensions.NotRequired[

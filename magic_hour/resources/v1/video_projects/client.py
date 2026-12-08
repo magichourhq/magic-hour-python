@@ -3,15 +3,20 @@ import os
 import pydantic
 import time
 import typing
+import typing_extensions
 
 from magic_hour.helpers.download import download_files_async, download_files_sync
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.types import models
 from make_api_request import (
     AsyncBaseClient,
+    QueryParams,
     RequestOptions,
     SyncBaseClient,
     default_request_options,
+    encode_query_param,
+    to_encodable,
+    type_utils,
 )
 
 
@@ -142,6 +147,89 @@ class VideoProjectsClient:
             path=f"/v1/video-projects/{id}",
             auth_names=["bearerAuth"],
             cast_to=type(None),
+            request_options=request_options or default_request_options(),
+        )
+
+    def list(
+        self,
+        *,
+        cursor: typing.Union[
+            typing.Optional[str], type_utils.NotGiven
+        ] = type_utils.NOT_GIVEN,
+        limit: typing.Union[
+            typing.Optional[int], type_utils.NotGiven
+        ] = type_utils.NOT_GIVEN,
+        status: typing.Union[
+            typing.Optional[
+                typing_extensions.Literal[
+                    "canceled", "complete", "draft", "error", "queued", "rendering"
+                ]
+            ],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> models.V1VideoProjectsListResponse:
+        """
+        List video projects
+
+        Returns the authenticated account's video projects, newest first. Deleted videos are not included. Filter by status, for example `complete` for finished videos. To get download URLs, pass a project's `id` to Get video details. To fetch the next page, pass the response's next_cursor as cursor.
+
+        GET /v1/video-projects
+
+        Args:
+            cursor: Opaque pagination cursor from the previous response's next_cursor.
+            limit: Maximum number of videos to return. Defaults to 20.
+            status: Only return videos with this status.
+            request_options: Additional options to customize the HTTP request
+
+        Returns:
+            200
+
+        Raises:
+            ApiError: A custom exception class that provides additional context
+                for API errors, including the HTTP status code and response body.
+
+        Examples:
+        ```py
+        client.v1.video_projects.list(limit=20, status="complete")
+        ```
+        """
+        _query: QueryParams = {}
+        if not isinstance(cursor, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "cursor",
+                to_encodable(item=cursor, dump_with=str),
+                style="form",
+                explode=True,
+            )
+        if not isinstance(limit, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "limit",
+                to_encodable(item=limit, dump_with=int),
+                style="form",
+                explode=True,
+            )
+        if not isinstance(status, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "status",
+                to_encodable(
+                    item=status,
+                    dump_with=typing_extensions.Literal[
+                        "canceled", "complete", "draft", "error", "queued", "rendering"
+                    ],
+                ),
+                style="form",
+                explode=True,
+            )
+        return self._base_client.request(
+            method="GET",
+            path="/v1/video-projects",
+            auth_names=["bearerAuth"],
+            query_params=_query,
+            cast_to=models.V1VideoProjectsListResponse,
             request_options=request_options or default_request_options(),
         )
 
@@ -303,6 +391,89 @@ class AsyncVideoProjectsClient:
             path=f"/v1/video-projects/{id}",
             auth_names=["bearerAuth"],
             cast_to=type(None),
+            request_options=request_options or default_request_options(),
+        )
+
+    async def list(
+        self,
+        *,
+        cursor: typing.Union[
+            typing.Optional[str], type_utils.NotGiven
+        ] = type_utils.NOT_GIVEN,
+        limit: typing.Union[
+            typing.Optional[int], type_utils.NotGiven
+        ] = type_utils.NOT_GIVEN,
+        status: typing.Union[
+            typing.Optional[
+                typing_extensions.Literal[
+                    "canceled", "complete", "draft", "error", "queued", "rendering"
+                ]
+            ],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> models.V1VideoProjectsListResponse:
+        """
+        List video projects
+
+        Returns the authenticated account's video projects, newest first. Deleted videos are not included. Filter by status, for example `complete` for finished videos. To get download URLs, pass a project's `id` to Get video details. To fetch the next page, pass the response's next_cursor as cursor.
+
+        GET /v1/video-projects
+
+        Args:
+            cursor: Opaque pagination cursor from the previous response's next_cursor.
+            limit: Maximum number of videos to return. Defaults to 20.
+            status: Only return videos with this status.
+            request_options: Additional options to customize the HTTP request
+
+        Returns:
+            200
+
+        Raises:
+            ApiError: A custom exception class that provides additional context
+                for API errors, including the HTTP status code and response body.
+
+        Examples:
+        ```py
+        await client.v1.video_projects.list(limit=20, status="complete")
+        ```
+        """
+        _query: QueryParams = {}
+        if not isinstance(cursor, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "cursor",
+                to_encodable(item=cursor, dump_with=str),
+                style="form",
+                explode=True,
+            )
+        if not isinstance(limit, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "limit",
+                to_encodable(item=limit, dump_with=int),
+                style="form",
+                explode=True,
+            )
+        if not isinstance(status, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "status",
+                to_encodable(
+                    item=status,
+                    dump_with=typing_extensions.Literal[
+                        "canceled", "complete", "draft", "error", "queued", "rendering"
+                    ],
+                ),
+                style="form",
+                explode=True,
+            )
+        return await self._base_client.request(
+            method="GET",
+            path="/v1/video-projects",
+            auth_names=["bearerAuth"],
+            query_params=_query,
+            cast_to=models.V1VideoProjectsListResponse,
             request_options=request_options or default_request_options(),
         )
 
