@@ -636,6 +636,49 @@ async def test_async_check_result_max_wait_returns_latest_response(
     assert resp.status == "rendering"
 
 
+@pytest.mark.parametrize("wait", [False, True])
+@pytest.mark.parametrize("value", ["", "abc"])
+def test_check_result_ignores_invalid_max_wait_env(
+    monkeypatch: Any, mock_base_client: Mock, value: str, wait: bool
+) -> None:
+    _fake_time(monkeypatch)
+    monkeypatch.setenv("MAGIC_HOUR_MAX_WAIT_SECONDS", value)
+    mock_base_client.request.side_effect = [
+        DummyResponse(status="queued"),
+        DummyResponse(status="complete"),
+    ]
+    client = VideoProjectsClient(base_client=mock_base_client)
+
+    resp = client.check_result(
+        id="xyz", wait_for_completion=wait, download_outputs=False
+    )
+
+    assert resp.id == "test-id"
+    assert resp.status == ("complete" if wait else "queued")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("wait", [False, True])
+@pytest.mark.parametrize("value", ["", "abc"])
+async def test_async_check_result_ignores_invalid_max_wait_env(
+    monkeypatch: Any, mock_async_base_client: AsyncMock, value: str, wait: bool
+) -> None:
+    _fake_time(monkeypatch)
+    monkeypatch.setenv("MAGIC_HOUR_MAX_WAIT_SECONDS", value)
+    mock_async_base_client.request.side_effect = [
+        DummyResponse(status="queued"),
+        DummyResponse(status="complete"),
+    ]
+    client = AsyncVideoProjectsClient(base_client=mock_async_base_client)
+
+    resp = await client.check_result(
+        id="xyz", wait_for_completion=wait, download_outputs=False
+    )
+
+    assert resp.id == "test-id"
+    assert resp.status == ("complete" if wait else "queued")
+
+
 VIDEO_MODULES = (
     "ai_talking_photo ai_ugc_ad ai_video_editor ai_video_translator "
     "ai_video_upscaler animation audio_to_video auto_subtitle_generator "

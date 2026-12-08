@@ -63,7 +63,10 @@ class AudioProjectsClient:
                 downloaded file paths included
         """
         if max_wait_seconds is None:
-            max_wait_seconds = float(os.getenv("MAGIC_HOUR_MAX_WAIT_SECONDS", "0"))
+            try:
+                max_wait_seconds = float(os.getenv("MAGIC_HOUR_MAX_WAIT_SECONDS", "0"))
+            except ValueError:
+                max_wait_seconds = 0
         # Values that are not greater than 0 mean no deadline
         deadline = (
             time.monotonic() + max_wait_seconds
@@ -219,7 +222,10 @@ class AsyncAudioProjectsClient:
                 downloaded file paths included
         """
         if max_wait_seconds is None:
-            max_wait_seconds = float(os.getenv("MAGIC_HOUR_MAX_WAIT_SECONDS", "0"))
+            try:
+                max_wait_seconds = float(os.getenv("MAGIC_HOUR_MAX_WAIT_SECONDS", "0"))
+            except ValueError:
+                max_wait_seconds = 0
         # Values that are not greater than 0 mean no deadline
         deadline = (
             time.monotonic() + max_wait_seconds
