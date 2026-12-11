@@ -102,7 +102,7 @@ class AiQrCodeGeneratorClient:
 
         Args:
             name: Give your image a custom name for easy identification.
-            content: The content of the QR code.
+            content: The content of the QR code, up to 1273 UTF-8 bytes.
             style: V1AiQrCodeGeneratorCreateBodyStyle
             request_options: Additional options to customize the HTTP request
 
@@ -219,7 +219,7 @@ class AsyncAiQrCodeGeneratorClient:
 
         Args:
             name: Give your image a custom name for easy identification.
-            content: The content of the QR code.
+            content: The content of the QR code, up to 1273 UTF-8 bytes.
             style: V1AiQrCodeGeneratorCreateBodyStyle
             request_options: Additional options to customize the HTTP request
 

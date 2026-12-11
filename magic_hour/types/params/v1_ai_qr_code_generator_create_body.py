@@ -15,7 +15,7 @@ class V1AiQrCodeGeneratorCreateBody(typing_extensions.TypedDict):
 
     content: typing_extensions.Required[str]
     """
-    The content of the QR code.
+    The content of the QR code, up to 1273 UTF-8 bytes.
     """
 
     name: typing_extensions.NotRequired[str]
