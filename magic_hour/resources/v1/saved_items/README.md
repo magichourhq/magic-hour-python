@@ -45,5 +45,5 @@ res = await client.v1.saved_items.list(limit=20, type_="character")
 ##### Example
 
 ```python
-{"items": [{"assets": [{"file_path": "saved-items/user-id/item-id/image.png", "is_primary": True, "media_kind": "IMAGE", "url": "http://www.example.com", "url_expires_at": "2026-09-17T00:00:00.000Z"}], "id": "cuid-example", "name": "Alex", "type_": "character"}], "next_cursor": "string"}
+{"items": [{"assets": [{"file_path": "saved-items/user-id/item-id/image.png", "is_primary": True, "media_kind": "IMAGE", "url": "http://www.example.com", "url_expires_at": "2026-09-17T00:00:00.000Z"}], "file_path": "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg", "id": "cuid-example", "name": "Alex", "type_": "character"}], "next_cursor": "string"}
 ```

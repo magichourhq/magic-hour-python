@@ -72,6 +72,7 @@ from .v1_saved_items_list_response_items_item_assets_item import (
     V1SavedItemsListResponseItemsItemAssetsItem,
 )
 from .v1_text_to_video_create_response import V1TextToVideoCreateResponse
+from .v1_video_import_create_response import V1VideoImportCreateResponse
 from .v1_video_projects_get_response import V1VideoProjectsGetResponse
 from .v1_video_projects_get_response_download import V1VideoProjectsGetResponseDownload
 from .v1_video_projects_get_response_downloads_item import (
@@ -142,6 +143,7 @@ __all__ = [
     "V1SavedItemsListResponseItemsItem",
     "V1SavedItemsListResponseItemsItemAssetsItem",
     "V1TextToVideoCreateResponse",
+    "V1VideoImportCreateResponse",
     "V1VideoProjectsGetResponse",
     "V1VideoProjectsGetResponseDownload",
     "V1VideoProjectsGetResponseDownloadsItem",

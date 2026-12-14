@@ -381,6 +381,14 @@ from .v1_text_to_video_create_body_style import (
     V1TextToVideoCreateBodyStyle,
     _SerializerV1TextToVideoCreateBodyStyle,
 )
+from .v1_video_import_create_body import (
+    V1VideoImportCreateBody,
+    _SerializerV1VideoImportCreateBody,
+)
+from .v1_video_import_create_body_assets import (
+    V1VideoImportCreateBodyAssets,
+    _SerializerV1VideoImportCreateBodyAssets,
+)
 from .v1_video_to_video_create_body import (
     V1VideoToVideoCreateBody,
     _SerializerV1VideoToVideoCreateBody,
@@ -508,6 +516,8 @@ __all__ = [
     "V1TextToVideoCreateBody",
     "V1TextToVideoCreateBodyReferencesItem",
     "V1TextToVideoCreateBodyStyle",
+    "V1VideoImportCreateBody",
+    "V1VideoImportCreateBodyAssets",
     "V1VideoToVideoCreateBody",
     "V1VideoToVideoCreateBodyAssets",
     "V1VideoToVideoCreateBodyStyle",
@@ -597,6 +607,8 @@ __all__ = [
     "_SerializerV1TextToVideoCreateBody",
     "_SerializerV1TextToVideoCreateBodyReferencesItem",
     "_SerializerV1TextToVideoCreateBodyStyle",
+    "_SerializerV1VideoImportCreateBody",
+    "_SerializerV1VideoImportCreateBodyAssets",
     "_SerializerV1VideoToVideoCreateBody",
     "_SerializerV1VideoToVideoCreateBodyAssets",
     "_SerializerV1VideoToVideoCreateBodyStyle",

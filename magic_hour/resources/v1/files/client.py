@@ -52,9 +52,9 @@ def is_already_uploaded(value: str) -> bool:
         value: The string to check
 
     Returns:
-        True if the string starts with "api-assets/", False otherwise
+        True if the string starts with "api-assets/" or "saved-items/", False otherwise
     """
-    return value.startswith("api-assets/")
+    return value.startswith(("api-assets/", "saved-items/"))
 
 
 def _get_file_type_and_extension(file_path: str):
@@ -204,7 +204,7 @@ class FilesClient:
             file: The file to upload. Can be:
                 - **str**: Path to a local file (e.g., "/path/to/image.jpg")
                 - **str**: URL of the file to upload, this will be skipped and the URL will be returned as is
-                - **str**: if the string begins with "api-assets", the file will be assumed to be a blob path and already uploaded to Magic Hour's storage
+                - **str**: if the string begins with "api-assets/" or "saved-items/", the file will be assumed to be a blob path and already uploaded to Magic Hour's storage
                 - **pathlib.Path**: Path object to a local file
                 - **typing.BinaryIO or io.IOBase**: File-like object (must have a 'name' attribute)
 
@@ -259,9 +259,7 @@ class FilesClient:
             logger.debug(f"Input is a URL, skipping upload: {file}")
             return file
         elif isinstance(file, str) and is_already_uploaded(file):
-            logger.debug(
-                f"Input is already uploaded (api-assets/), skipping upload: {file}"
-            )
+            logger.debug(f"Input is already uploaded, skipping upload: {file}")
             return file
 
         file_path, file_to_upload, file_type, extension = _process_file_input(file)
@@ -329,7 +327,7 @@ class AsyncFilesClient:
             file: The file to upload. Can be:
                 - **str**: Path to a local file (e.g., "/path/to/image.jpg")
                 - **str**: URL of the file to upload, this will be skipped and the URL will be returned as is
-                - **str**: if the string begins with "api-assets", the file will be assumed to be a blob path and already uploaded to Magic Hour's storage
+                - **str**: if the string begins with "api-assets/" or "saved-items/", the file will be assumed to be a blob path and already uploaded to Magic Hour's storage
                 - **pathlib.Path**: Path object to a local file
                 - **typing.BinaryIO or io.IOBase**: File-like object (must have a 'name' attribute)
 
@@ -373,9 +371,7 @@ class AsyncFilesClient:
             logger.debug(f"Input is a URL, skipping upload: {file}")
             return file
         elif isinstance(file, str) and is_already_uploaded(file):
-            logger.debug(
-                f"Input is already uploaded (api-assets/), skipping upload: {file}"
-            )
+            logger.debug(f"Input is already uploaded, skipping upload: {file}")
             return file
 
         file_path, file_to_upload, file_type, extension = _process_file_input(file)

@@ -29,7 +29,10 @@ def test_create_200_success_all_params() -> None:
     response = client.v1.ai_image_editor.create(
         assets={
             "image_file_path": "string",
-            "image_file_paths": ["api-assets/id/1234.png", "api-assets/id/1235.png"],
+            "image_file_paths": [
+                "api-assets/id/1234.png",
+                "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+            ],
         },
         style={"model": "Nano Banana", "prompt": "Give me sunglasses"},
         aspect_ratio="1:1",
@@ -72,7 +75,10 @@ async def test_await_create_200_success_all_params() -> None:
     response = await client.v1.ai_image_editor.create(
         assets={
             "image_file_path": "string",
-            "image_file_paths": ["api-assets/id/1234.png", "api-assets/id/1235.png"],
+            "image_file_paths": [
+                "api-assets/id/1234.png",
+                "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+            ],
         },
         style={"model": "Nano Banana", "prompt": "Give me sunglasses"},
         aspect_ratio="1:1",

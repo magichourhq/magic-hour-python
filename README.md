@@ -441,6 +441,10 @@ async def webhook(request: Request):
 - [create](magic_hour/resources/v1/text_to_video/README.md#create) - Text-to-Video
 - [generate](magic_hour/resources/v1/text_to_video/README.md#generate) - Text To Video Generate Workflow
 
+### [v1.video_import](magic_hour/resources/v1/video_import/README.md)
+
+- [create](magic_hour/resources/v1/video_import/README.md#create) - Import Video
+
 ### [v1.video_projects](magic_hour/resources/v1/video_projects/README.md)
 
 - [check-result](magic_hour/resources/v1/video_projects/README.md#check-result) - Check results

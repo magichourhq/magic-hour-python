@@ -116,6 +116,10 @@ from magic_hour.resources.v1.text_to_video import (
     AsyncTextToVideoClient,
     TextToVideoClient,
 )
+from magic_hour.resources.v1.video_import import (
+    AsyncVideoImportClient,
+    VideoImportClient,
+)
 from magic_hour.resources.v1.video_projects import (
     AsyncVideoProjectsClient,
     VideoProjectsClient,
@@ -182,6 +186,7 @@ class V1Client:
         self.ai_video_upscaler = AiVideoUpscalerClient(base_client=self._base_client)
         self.voices = VoicesClient(base_client=self._base_client)
         self.estimate = EstimateClient(base_client=self._base_client)
+        self.video_import = VideoImportClient(base_client=self._base_client)
 
 
 class AsyncV1Client:
@@ -254,3 +259,4 @@ class AsyncV1Client:
         )
         self.voices = AsyncVoicesClient(base_client=self._base_client)
         self.estimate = AsyncEstimateClient(base_client=self._base_client)
+        self.video_import = AsyncVideoImportClient(base_client=self._base_client)
