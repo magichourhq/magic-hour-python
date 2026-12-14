@@ -444,7 +444,6 @@ async def webhook(request: Request):
 ### [v1.video_import](magic_hour/resources/v1/video_import/README.md)
 
 - [create](magic_hour/resources/v1/video_import/README.md#create) - Import Video
-- [generate](magic_hour/resources/v1/video_import/README.md#generate) - Video Import Generate Workflow
 
 ### [v1.video_projects](magic_hour/resources/v1/video_projects/README.md)
 

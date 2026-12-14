@@ -683,7 +683,7 @@ VIDEO_MODULES = (
     "ai_talking_photo ai_ugc_ad ai_video_editor ai_video_translator "
     "ai_video_upscaler animation audio_to_video auto_subtitle_generator "
     "character_replace face_swap image_to_video lip_sync text_to_video "
-    "video_import video_to_video "
+    "video_to_video "
     "ai_clothes_changer ai_face_editor ai_gif_generator ai_headshot_generator "
     "ai_image_editor ai_image_generator ai_image_upscaler ai_meme_generator "
     "ai_music_generator ai_qr_code_generator ai_voice_cloner ai_voice_generator "
