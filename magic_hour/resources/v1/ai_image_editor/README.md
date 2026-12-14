@@ -32,7 +32,12 @@ from os import getenv
 
 client = Client(token=getenv("API_TOKEN"))
 res = client.v1.ai_image_editor.generate(
-    assets={"image_file_paths": ["api-assets/id/1234.png", "api-assets/id/1235.png"]},
+    assets={
+        "image_file_paths": [
+            "api-assets/id/1234.png",
+            "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+        ]
+    },
     style={"prompt": "Give me sunglasses"},
     aspect_ratio="1:1",
     image_count=1.0,
@@ -53,7 +58,12 @@ from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
 res = await client.v1.ai_image_editor.generate(
-    assets={"image_file_paths": ["api-assets/id/1234.png", "api-assets/id/1235.png"]},
+    assets={
+        "image_file_paths": [
+            "api-assets/id/1234.png",
+            "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+        ]
+    },
     style={"prompt": "Give me sunglasses"},
     aspect_ratio="1:1",
     image_count=1.0,

@@ -389,6 +389,7 @@ from .v1_video_import_create_body_assets import (
     V1VideoImportCreateBodyAssets,
     _SerializerV1VideoImportCreateBodyAssets,
 )
+from .v1_video_import_generate_body_assets import V1VideoImportGenerateBodyAssets
 from .v1_video_to_video_create_body import (
     V1VideoToVideoCreateBody,
     _SerializerV1VideoToVideoCreateBody,
@@ -518,6 +519,7 @@ __all__ = [
     "V1TextToVideoCreateBodyStyle",
     "V1VideoImportCreateBody",
     "V1VideoImportCreateBodyAssets",
+    "V1VideoImportGenerateBodyAssets",
     "V1VideoToVideoCreateBody",
     "V1VideoToVideoCreateBodyAssets",
     "V1VideoToVideoCreateBodyStyle",
