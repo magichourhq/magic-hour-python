@@ -20,7 +20,7 @@ class V1AiImageEditorCreateBodyAssets(typing_extensions.TypedDict):
 
     image_file_paths: typing_extensions.NotRequired[typing.List[str]]
     """
-    The image(s) used in the edit, maximum of 10 images. This value is either
+    Up to 10 images, including up to 5 saved references depending on the model. From `GET /v1/saved-items`, use `file_path` for a collage or a single image. Mention a single image by @name to use it as a reference. Otherwise it stays a plain photo. This value is either
     - a direct URL to the file. The URL path must end in a supported file extension.
     - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
     

@@ -20,6 +20,10 @@ class V1SavedItemsListResponseItemsItem(pydantic.BaseModel):
     assets: typing.List[V1SavedItemsListResponseItemsItemAssetsItem] = pydantic.Field(
         alias="assets",
     )
+    file_path: typing.Optional[str] = pydantic.Field(alias="file_path", default=None)
+    """
+    Pass this path in the Image Editor's `assets.image_file_paths`. Collages are saved references. For a single image, include the saved item's @name in the prompt to use it as a reference, or omit the mention to edit it as a photo.
+    """
     id: str = pydantic.Field(
         alias="id",
     )

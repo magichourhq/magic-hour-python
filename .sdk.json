@@ -1,5 +1,5 @@
 {
-  "id": "930661dc-08f3-4cad-b75a-a45a8abcee87",
+  "id": "c470a33e-de4c-4260-b478-0d95ab085714",
   "tracked_paths": [
     {
       "editable": true,
@@ -539,6 +539,18 @@
     },
     {
       "editable": true,
+      "path": "magic_hour/resources/v1/video_import/README.md"
+    },
+    {
+      "editable": true,
+      "path": "magic_hour/resources/v1/video_import/__init__.py"
+    },
+    {
+      "editable": true,
+      "path": "magic_hour/resources/v1/video_import/client.py"
+    },
+    {
+      "editable": true,
       "path": "magic_hour/resources/v1/video_projects/README.md"
     },
     {
@@ -792,6 +804,10 @@
     {
       "editable": false,
       "path": "magic_hour/types/models/v1_text_to_video_create_response.py"
+    },
+    {
+      "editable": false,
+      "path": "magic_hour/types/models/v1_video_import_create_response.py"
     },
     {
       "editable": false,
@@ -1175,6 +1191,14 @@
     },
     {
       "editable": false,
+      "path": "magic_hour/types/params/v1_video_import_create_body.py"
+    },
+    {
+      "editable": false,
+      "path": "magic_hour/types/params/v1_video_import_create_body_assets.py"
+    },
+    {
+      "editable": false,
       "path": "magic_hour/types/params/v1_video_to_video_create_body.py"
     },
     {
@@ -1348,6 +1372,10 @@
     {
       "editable": false,
       "path": "tests/test_v1_text_to_video_client.py"
+    },
+    {
+      "editable": false,
+      "path": "tests/test_v1_video_import_client.py"
     },
     {
       "editable": false,
