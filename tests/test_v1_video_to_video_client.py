@@ -45,7 +45,7 @@ def test_create_200_success_all_params() -> None:
         fps=30.0,
         fps_resolution="HALF",
         height=704,
-        name="My Video To Video video",
+        name="My Video to Video video",
         width=1024,
     )
     try:
@@ -98,7 +98,7 @@ async def test_await_create_200_success_all_params() -> None:
         fps=30.0,
         fps_resolution="HALF",
         height=704,
-        name="My Video To Video video",
+        name="My Video to Video video",
         width=1024,
     )
     try:

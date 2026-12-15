@@ -72,7 +72,7 @@ Create an AI GIF. Each GIF costs 50 credits.
 | --------------- | :------: | ---------------------------------------------------- | ------------------------------------------- |
 | `style`         |    ✓     |                                                      | `{"prompt": "Cute dancing cat, pixel art"}` |
 | `└─ prompt`     |    ✓     | The prompt used for the GIF.                         | `"Cute dancing cat, pixel art"`             |
-| `name`          |    ✗     | Give your gif a custom name for easy identification. | `"My Ai Gif gif"`                           |
+| `name`          |    ✗     | Give your gif a custom name for easy identification. | `"My AI GIF gif"`                           |
 | `output_format` |    ✗     | The output file format for the generated animation.  | `"gif"`                                     |
 
 #### Synchronous Client
@@ -84,7 +84,7 @@ from os import getenv
 client = Client(token=getenv("API_TOKEN"))
 res = client.v1.ai_gif_generator.create(
     style={"prompt": "Cute dancing cat, pixel art"},
-    name="My Ai Gif gif",
+    name="My AI GIF gif",
     output_format="gif",
 )
 ```
@@ -98,7 +98,7 @@ from os import getenv
 client = AsyncClient(token=getenv("API_TOKEN"))
 res = await client.v1.ai_gif_generator.create(
     style={"prompt": "Cute dancing cat, pixel art"},
-    name="My Ai Gif gif",
+    name="My AI GIF gif",
     output_format="gif",
 )
 ```

@@ -64,8 +64,8 @@ class ImageClient:
         Args:
             image_count: The `image_count` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Defaults to 1.
             mode: The `style.mode` of the create request. Used by `ai-image-upscaler`. One of `preserve`, `balanced`, `creative`. Defaults to `balanced`.
-            model: The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`.
-            resolution: The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`.
+            model: The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Omit it or pass `default` to price the model the create request uses for your plan.
+            resolution: The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
             scale_factor: The `scale_factor` of the create request. Used by `ai-image-upscaler`. One of `2`, `4`.
             tool: The create endpoint to price, named by its path. For example `ai-image-editor` for `POST /v1/ai-image-editor`.
             request_options: Additional options to customize the HTTP request
@@ -213,8 +213,8 @@ class AsyncImageClient:
         Args:
             image_count: The `image_count` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Defaults to 1.
             mode: The `style.mode` of the create request. Used by `ai-image-upscaler`. One of `preserve`, `balanced`, `creative`. Defaults to `balanced`.
-            model: The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`.
-            resolution: The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`.
+            model: The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Omit it or pass `default` to price the model the create request uses for your plan.
+            resolution: The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
             scale_factor: The `scale_factor` of the create request. Used by `ai-image-upscaler`. One of `2`, `4`.
             tool: The create endpoint to price, named by its path. For example `ai-image-editor` for `POST /v1/ai-image-editor`.
             request_options: Additional options to customize the HTTP request

@@ -118,7 +118,7 @@ class AiQrCodeGeneratorClient:
         client.v1.ai_qr_code_generator.create(
             content="https://magichour.ai",
             style={"art_style": "Watercolor"},
-            name="My Qr Code image",
+            name="My QR Code image",
         )
         ```
         """
@@ -235,7 +235,7 @@ class AsyncAiQrCodeGeneratorClient:
         await client.v1.ai_qr_code_generator.create(
             content="https://magichour.ai",
             style={"art_style": "Watercolor"},
-            name="My Qr Code image",
+            name="My QR Code image",
         )
         ```
         """

@@ -35,7 +35,7 @@ def test_create_200_success_all_params() -> None:
         audio=True,
         height=123,
         model="ltx-2.5",
-        name="My Image To Video video",
+        name="My Image to Video video",
         resolution="480p",
         style={
             "high_quality": True,
@@ -84,7 +84,7 @@ async def test_await_create_200_success_all_params() -> None:
         audio=True,
         height=123,
         model="ltx-2.5",
-        name="My Image To Video video",
+        name="My Image to Video video",
         resolution="480p",
         style={
             "high_quality": True,

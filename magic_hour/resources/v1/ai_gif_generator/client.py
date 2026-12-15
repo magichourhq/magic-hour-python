@@ -126,7 +126,7 @@ class AiGifGeneratorClient:
         ```py
         client.v1.ai_gif_generator.create(
             style={"prompt": "Cute dancing cat, pixel art"},
-            name="My Ai Gif gif",
+            name="My AI GIF gif",
             output_format="gif",
         )
         ```
@@ -251,7 +251,7 @@ class AsyncAiGifGeneratorClient:
         ```py
         await client.v1.ai_gif_generator.create(
             style={"prompt": "Cute dancing cat, pixel art"},
-            name="My Ai Gif gif",
+            name="My AI GIF gif",
             output_format="gif",
         )
         ```

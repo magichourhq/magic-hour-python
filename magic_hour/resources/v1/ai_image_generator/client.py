@@ -332,7 +332,7 @@ class AiImageGeneratorClient:
             style={"prompt": "Cool image", "tool": "ai-anime-generator"},
             aspect_ratio="1:1",
             model="z-image-turbo",
-            name="My Ai Image image",
+            name="My AI Image image",
             resolution="640px",
         )
         ```
@@ -670,7 +670,7 @@ class AsyncAiImageGeneratorClient:
             style={"prompt": "Cool image", "tool": "ai-anime-generator"},
             aspect_ratio="1:1",
             model="z-image-turbo",
-            name="My Ai Image image",
+            name="My AI Image image",
             resolution="640px",
         )
         ```

@@ -129,7 +129,7 @@ class AiHeadshotGeneratorClient:
         ```py
         client.v1.ai_headshot_generator.create(
             assets={"image_file_path": "api-assets/id/1234.png"},
-            name="My Ai Headshot image",
+            name="My AI Headshot image",
         )
         ```
         """
@@ -256,7 +256,7 @@ class AsyncAiHeadshotGeneratorClient:
         ```py
         await client.v1.ai_headshot_generator.create(
             assets={"image_file_path": "api-assets/id/1234.png"},
-            name="My Ai Headshot image",
+            name="My AI Headshot image",
         )
         ```
         """

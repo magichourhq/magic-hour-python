@@ -144,7 +144,7 @@ class AudioToVideoClient:
 
         **What this API does**
 
-        Create the same Audio To Video you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
+        Create the same Audio to Video you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
 
         **Good for**
         - Automation and batch processing
@@ -191,7 +191,7 @@ class AudioToVideoClient:
                 "image_file_path": "api-assets/id/1234.png",
             },
             end_seconds=5.0,
-            name="My Audio To Video video",
+            name="My Audio to Video video",
             resolution="480p",
             start_seconds=0.0,
         )
@@ -343,7 +343,7 @@ class AsyncAudioToVideoClient:
 
         **What this API does**
 
-        Create the same Audio To Video you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
+        Create the same Audio to Video you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
 
         **Good for**
         - Automation and batch processing
@@ -390,7 +390,7 @@ class AsyncAudioToVideoClient:
                 "image_file_path": "api-assets/id/1234.png",
             },
             end_seconds=5.0,
-            name="My Audio To Video video",
+            name="My Audio to Video video",
             resolution="480p",
             start_seconds=0.0,
         )
