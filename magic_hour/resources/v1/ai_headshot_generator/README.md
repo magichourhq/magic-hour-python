@@ -68,7 +68,7 @@ Create a 4:5 AI headshot. Each headshot costs 50 credits.
 | -------------------- | :------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `assets`             |    ✓     | Provide the assets for headshot photo                                                                                                                                                                                                                                                                                                                                                                                                                               | `{"image_file_path": "api-assets/id/1234.png"}`                                          |
 | `└─ image_file_path` |    ✓     | The image used to generate the headshot. This image must contain one detectable face. This value is either - a direct URL to the file. The URL path must end in a supported file extension. - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls). See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details. | `"api-assets/id/1234.png"`                                                               |
-| `name`               |    ✗     | Give your image a custom name for easy identification.                                                                                                                                                                                                                                                                                                                                                                                                              | `"My Ai Headshot image"`                                                                 |
+| `name`               |    ✗     | Give your image a custom name for easy identification.                                                                                                                                                                                                                                                                                                                                                                                                              | `"My AI Headshot image"`                                                                 |
 | `style`              |    ✗     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `{"prompt": "Professional studio headshot with soft lighting and a neutral background"}` |
 | `└─ prompt`          |    ✗     | Prompt used to guide the style of your headshot. We recommend omitting the prompt unless you want to customize your headshot. You can visit [AI headshot generator](https://magichour.ai/create/ai-headshot-generator) to view an example of a good prompt used for our 'Professional' style.                                                                                                                                                                       | `"Professional studio headshot with soft lighting and a neutral background"`             |
 
@@ -80,7 +80,7 @@ from os import getenv
 
 client = Client(token=getenv("API_TOKEN"))
 res = client.v1.ai_headshot_generator.create(
-    assets={"image_file_path": "api-assets/id/1234.png"}, name="My Ai Headshot image"
+    assets={"image_file_path": "api-assets/id/1234.png"}, name="My AI Headshot image"
 )
 ```
 
@@ -92,7 +92,7 @@ from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
 res = await client.v1.ai_headshot_generator.create(
-    assets={"image_file_path": "api-assets/id/1234.png"}, name="My Ai Headshot image"
+    assets={"image_file_path": "api-assets/id/1234.png"}, name="My AI Headshot image"
 )
 ```
 

@@ -35,7 +35,7 @@ def test_create_200_success_all_params() -> None:
         },
         aspect_ratio="1:1",
         model="z-image-turbo",
-        name="My Ai Image image",
+        name="My AI Image image",
         orientation="landscape",
         resolution="640px",
     )
@@ -79,7 +79,7 @@ async def test_await_create_200_success_all_params() -> None:
         },
         aspect_ratio="1:1",
         model="z-image-turbo",
-        name="My Ai Image image",
+        name="My AI Image image",
         orientation="landscape",
         resolution="640px",
     )

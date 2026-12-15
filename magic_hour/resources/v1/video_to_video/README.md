@@ -88,7 +88,7 @@ res = await client.v1.video_to_video.generate(
 
 **What this API does**
 
-Create the same Video To Video you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
+Create the same Video to Video you can make in the browser, but programmatically, so you can automate it, run it at scale, or connect it to your own app or workflow.
 
 **Good for**
 
@@ -142,7 +142,7 @@ V3 supports up to 1,200 output frames for square videos and 800 otherwise.
 | `fps`                   |    ✗     | Source video FPS for v3 frame limits and estimated credits. Defaults to 30; final charges settle to rendered frames.                                                                                                                                                                                                                                                                                                                 | `30.0`                                                                                                                                             |
 | `fps_resolution`        |    ✗     | Determines whether the resulting video will have the same frame per second as the original video, or half. * `FULL` - the result video will have the same FPS as the input video * `HALF` - the result video will have half the FPS as the input video                                                                                                                                                                               | `"HALF"`                                                                                                                                           |
 | `height`                |    ✗     | Source video height in integer pixels. Required and positive for v3; ignored for v1/v2.                                                                                                                                                                                                                                                                                                                                              | `704`                                                                                                                                              |
-| `name`                  |    ✗     | Give your video a custom name for easy identification.                                                                                                                                                                                                                                                                                                                                                                               | `"My Video To Video video"`                                                                                                                        |
+| `name`                  |    ✗     | Give your video a custom name for easy identification.                                                                                                                                                                                                                                                                                                                                                                               | `"My Video to Video video"`                                                                                                                        |
 | `width`                 |    ✗     | Source video width in integer pixels. Required and positive for v3; ignored for v1/v2.                                                                                                                                                                                                                                                                                                                                               | `1024`                                                                                                                                             |
 
 #### Synchronous Client
@@ -166,7 +166,7 @@ res = client.v1.video_to_video.create(
     fps=30.0,
     fps_resolution="HALF",
     height=704,
-    name="My Video To Video video",
+    name="My Video to Video video",
     width=1024,
 )
 ```
@@ -192,7 +192,7 @@ res = await client.v1.video_to_video.create(
     fps=30.0,
     fps_resolution="HALF",
     height=704,
-    name="My Video To Video video",
+    name="My Video to Video video",
     width=1024,
 )
 ```

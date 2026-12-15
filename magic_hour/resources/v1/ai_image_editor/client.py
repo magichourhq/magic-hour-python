@@ -337,7 +337,7 @@ class AiImageEditorClient:
             aspect_ratio="1:1",
             image_count=1.0,
             model="flux-2-klein",
-            name="My Ai Image Editor image",
+            name="My AI Image Editor image",
             resolution="640px",
         )
         ```
@@ -682,7 +682,7 @@ class AsyncAiImageEditorClient:
             aspect_ratio="1:1",
             image_count=1.0,
             model="flux-2-klein",
-            name="My Ai Image Editor image",
+            name="My AI Image Editor image",
             resolution="640px",
         )
         ```
