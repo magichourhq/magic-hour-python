@@ -46,6 +46,10 @@ class LipSyncClient:
         width: typing.Union[
             typing.Optional[int], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
@@ -117,6 +121,7 @@ class LipSyncClient:
             name=name,
             style=style,
             width=width,
+            resolution=resolution,
             request_options=request_options,
         )
         logger.info(f"Lip Sync response: {create_response}")
@@ -254,6 +259,10 @@ class AsyncLipSyncClient:
         style: typing.Union[
             typing.Optional[params.V1LipSyncCreateBodyStyle], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
@@ -326,6 +335,7 @@ class AsyncLipSyncClient:
             name=name,
             width=width,
             style=style,
+            resolution=resolution,
             request_options=request_options,
         )
         logger.info(f"Lip Sync response: {create_response}")

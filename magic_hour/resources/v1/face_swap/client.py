@@ -43,6 +43,10 @@ class FaceSwapClient:
         width: typing.Union[
             typing.Optional[int], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
@@ -121,6 +125,7 @@ class FaceSwapClient:
             name=name,
             style=style,
             width=width,
+            resolution=resolution,
             request_options=request_options,
         )
         logger.info(f"Face Swap response: {create_response}")
@@ -251,6 +256,10 @@ class AsyncFaceSwapClient:
         width: typing.Union[
             typing.Optional[int], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
@@ -333,6 +342,7 @@ class AsyncFaceSwapClient:
             name=name,
             style=style,
             width=width,
+            resolution=resolution,
             request_options=request_options,
         )
         logger.info(f"Face Swap response: {create_response}")

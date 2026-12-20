@@ -35,6 +35,10 @@ class HeadSwapClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1k", "2k", "640px"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
@@ -87,6 +91,7 @@ class HeadSwapClient:
             assets=assets,
             max_resolution=max_resolution,
             name=name,
+            resolution=resolution,
             request_options=request_options,
         )
         logger.info(f"Head Swap response: {create_response}")
@@ -184,6 +189,10 @@ class AsyncHeadSwapClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1k", "2k", "640px"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
@@ -236,6 +245,7 @@ class AsyncHeadSwapClient:
             assets=assets,
             max_resolution=max_resolution,
             name=name,
+            resolution=resolution,
             request_options=request_options,
         )
         logger.info(f"Head Swap response: {create_response}")

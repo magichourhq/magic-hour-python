@@ -32,6 +32,10 @@ class FaceSwapPhotoClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1k", "2k", "4k", "640px"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
@@ -92,7 +96,10 @@ class FaceSwapPhotoClient:
                     )
 
         create_response = self.create(
-            assets=assets, name=name, request_options=request_options
+            assets=assets,
+            name=name,
+            resolution=resolution,
+            request_options=request_options,
         )
         logger.info(f"Face Swap Photo response: {create_response}")
 
@@ -178,6 +185,10 @@ class AsyncFaceSwapPhotoClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1k", "2k", "4k", "640px"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
         download_directory: typing.Optional[str] = None,
@@ -242,7 +253,10 @@ class AsyncFaceSwapPhotoClient:
                     )
 
         create_response = await self.create(
-            assets=assets, name=name, request_options=request_options
+            assets=assets,
+            name=name,
+            resolution=resolution,
+            request_options=request_options,
         )
         logger.info(f"Face Swap Photo response: {create_response}")
 
