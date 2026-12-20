@@ -33,22 +33,18 @@ class V1FaceSwapCreateBodyAssets(typing_extensions.TypedDict):
     """
     The path of the input image with the face to be swapped.  The value is required if `face_swap_mode` is `all-faces`.
     
-    This value is either
-    - a direct URL to the file. The URL path must end in a supported file extension.
-    - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+    Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
     
-    See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-    
+    - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+    - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
     """
 
     video_file_path: typing_extensions.NotRequired[str]
     """
-    Your video file. Required if `video_source` is `file`. This value is either
-    - a direct URL to the file. The URL path must end in a supported file extension.
-    - `file_path` field from the response of the [upload urls API](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls).
+    Your video file. Required if `video_source` is `file`. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files).
     
-    See the [file upload guide](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls#input-file) for details.
-    
+    - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters.
+    - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.
     """
 
     video_source: typing_extensions.Required[

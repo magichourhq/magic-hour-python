@@ -23,6 +23,13 @@ class V1FaceSwapPhotoCreateBody(typing_extensions.TypedDict):
     Give your image a custom name for easy identification.
     """
 
+    resolution: typing_extensions.NotRequired[
+        typing_extensions.Literal["1k", "2k", "4k", "640px"]
+    ]
+    """
+    1k and higher require a paid account. Omit this field to keep the default resolution limit and flat rate.
+    """
+
 
 class _SerializerV1FaceSwapPhotoCreateBody(pydantic.BaseModel):
     """
@@ -38,3 +45,6 @@ class _SerializerV1FaceSwapPhotoCreateBody(pydantic.BaseModel):
         alias="assets",
     )
     name: typing.Optional[str] = pydantic.Field(alias="name", default=None)
+    resolution: typing.Optional[
+        typing_extensions.Literal["1k", "2k", "4k", "640px"]
+    ] = pydantic.Field(alias="resolution", default=None)

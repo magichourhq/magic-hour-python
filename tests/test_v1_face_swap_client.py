@@ -44,6 +44,7 @@ def test_create_200_success_all_params() -> None:
         start_seconds=0.0,
         height=123,
         name="My Face Swap video",
+        resolution="480p",
         style={"version": "default"},
         width=123,
     )
@@ -94,6 +95,7 @@ async def test_await_create_200_success_all_params() -> None:
         start_seconds=0.0,
         height=123,
         name="My Face Swap video",
+        resolution="480p",
         style={"version": "default"},
         width=123,
     )

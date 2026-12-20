@@ -1,4 +1,5 @@
 import typing
+import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
@@ -41,6 +42,10 @@ class FaceSwapClient:
         ] = type_utils.NOT_GIVEN,
         width: typing.Union[
             typing.Optional[int], type_utils.NotGiven
+        ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
         ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
@@ -120,6 +125,7 @@ class FaceSwapClient:
             name=name,
             style=style,
             width=width,
+            resolution=resolution,
             request_options=request_options,
         )
         logger.info(f"Face Swap response: {create_response}")
@@ -147,6 +153,10 @@ class FaceSwapClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         style: typing.Union[
             typing.Optional[params.V1FaceSwapCreateBodyStyle], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
@@ -167,6 +177,7 @@ class FaceSwapClient:
 
         This field is retained only for backward compatibility and will be removed in a future release.
             name: Give your video a custom name for easy identification.
+            resolution: Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
             style: Style of the face swap video.
             width: `width` is deprecated and no longer influences the output video's resolution.
 
@@ -195,6 +206,7 @@ class FaceSwapClient:
             end_seconds=5.0,
             start_seconds=0.0,
             name="My Face Swap video",
+            resolution="480p",
             style={"version": "default"},
         )
         ```
@@ -203,6 +215,7 @@ class FaceSwapClient:
             item={
                 "height": height,
                 "name": name,
+                "resolution": resolution,
                 "style": style,
                 "width": width,
                 "assets": assets,
@@ -242,6 +255,10 @@ class AsyncFaceSwapClient:
         ] = type_utils.NOT_GIVEN,
         width: typing.Union[
             typing.Optional[int], type_utils.NotGiven
+        ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
         ] = type_utils.NOT_GIVEN,
         wait_for_completion: bool = True,
         download_outputs: bool = True,
@@ -325,6 +342,7 @@ class AsyncFaceSwapClient:
             name=name,
             style=style,
             width=width,
+            resolution=resolution,
             request_options=request_options,
         )
         logger.info(f"Face Swap response: {create_response}")
@@ -352,6 +370,10 @@ class AsyncFaceSwapClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         style: typing.Union[
             typing.Optional[params.V1FaceSwapCreateBodyStyle], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
@@ -372,6 +394,7 @@ class AsyncFaceSwapClient:
 
         This field is retained only for backward compatibility and will be removed in a future release.
             name: Give your video a custom name for easy identification.
+            resolution: Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
             style: Style of the face swap video.
             width: `width` is deprecated and no longer influences the output video's resolution.
 
@@ -400,6 +423,7 @@ class AsyncFaceSwapClient:
             end_seconds=5.0,
             start_seconds=0.0,
             name="My Face Swap video",
+            resolution="480p",
             style={"version": "default"},
         )
         ```
@@ -408,6 +432,7 @@ class AsyncFaceSwapClient:
             item={
                 "height": height,
                 "name": name,
+                "resolution": resolution,
                 "style": style,
                 "width": width,
                 "assets": assets,

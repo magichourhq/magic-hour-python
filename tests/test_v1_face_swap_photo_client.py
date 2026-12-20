@@ -39,6 +39,7 @@ def test_create_200_success_all_params() -> None:
             "target_file_path": "api-assets/id/1234.png",
         },
         name="My Face Swap image",
+        resolution="1k",
     )
     try:
         pydantic.TypeAdapter(models.V1FaceSwapPhotoCreateResponse).validate_python(
@@ -84,6 +85,7 @@ async def test_await_create_200_success_all_params() -> None:
             "target_file_path": "api-assets/id/1234.png",
         },
         name="My Face Swap image",
+        resolution="1k",
     )
     try:
         pydantic.TypeAdapter(models.V1FaceSwapPhotoCreateResponse).validate_python(

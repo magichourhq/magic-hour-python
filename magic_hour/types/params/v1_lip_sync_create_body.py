@@ -36,12 +36,19 @@ class V1LipSyncCreateBody(typing_extensions.TypedDict):
 
     max_fps_limit: typing_extensions.NotRequired[float]
     """
-    Defines the maximum FPS (frames per second) for the output video. If the input video's FPS is lower than this limit, the output video will retain the input FPS. This is useful for reducing unnecessary frame usage in scenarios where high FPS is not required.
+    Caps the output frame rate. This does not change the price.
     """
 
     name: typing_extensions.NotRequired[str]
     """
     Give your video a custom name for easy identification.
+    """
+
+    resolution: typing_extensions.NotRequired[
+        typing_extensions.Literal["1080p", "480p", "4k", "720p"]
+    ]
+    """
+    Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
     """
 
     start_seconds: typing_extensions.Required[float]
@@ -83,6 +90,9 @@ class _SerializerV1LipSyncCreateBody(pydantic.BaseModel):
         alias="max_fps_limit", default=None
     )
     name: typing.Optional[str] = pydantic.Field(alias="name", default=None)
+    resolution: typing.Optional[
+        typing_extensions.Literal["1080p", "480p", "4k", "720p"]
+    ] = pydantic.Field(alias="resolution", default=None)
     start_seconds: float = pydantic.Field(
         alias="start_seconds",
     )

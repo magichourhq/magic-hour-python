@@ -32,7 +32,7 @@ class V1AiVideoTranslatorCreateBody(typing_extensions.TypedDict):
         typing_extensions.Literal["1080p", "480p", "720p"]
     ]
     """
-    Output video resolution. Defaults to 480p. 720p and 1080p require a paid plan.
+    Output video resolution. Defaults to 480p. 720p and 1080p require a paid account.
     """
 
     start_seconds: typing_extensions.NotRequired[float]
