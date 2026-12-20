@@ -1,4 +1,5 @@
 import typing
+import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
@@ -146,6 +147,10 @@ class LipSyncClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         style: typing.Union[
             typing.Optional[params.V1LipSyncCreateBodyStyle], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
@@ -165,8 +170,9 @@ class LipSyncClient:
             height: `height` is deprecated and no longer influences the output video's resolution.
 
         This field is retained only for backward compatibility and will be removed in a future release.
-            max_fps_limit: Defines the maximum FPS (frames per second) for the output video. If the input video's FPS is lower than this limit, the output video will retain the input FPS. This is useful for reducing unnecessary frame usage in scenarios where high FPS is not required.
+            max_fps_limit: Caps the output frame rate. This does not change the price.
             name: Give your video a custom name for easy identification.
+            resolution: Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
             style: Attributes used to dictate the style of the output
             width: `width` is deprecated and no longer influences the output video's resolution.
 
@@ -195,6 +201,7 @@ class LipSyncClient:
             start_seconds=0.0,
             max_fps_limit=12.0,
             name="My Lip Sync video",
+            resolution="480p",
         )
         ```
         """
@@ -203,6 +210,7 @@ class LipSyncClient:
                 "height": height,
                 "max_fps_limit": max_fps_limit,
                 "name": name,
+                "resolution": resolution,
                 "style": style,
                 "width": width,
                 "assets": assets,
@@ -348,6 +356,10 @@ class AsyncLipSyncClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1080p", "480p", "4k", "720p"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         style: typing.Union[
             typing.Optional[params.V1LipSyncCreateBodyStyle], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
@@ -367,8 +379,9 @@ class AsyncLipSyncClient:
             height: `height` is deprecated and no longer influences the output video's resolution.
 
         This field is retained only for backward compatibility and will be removed in a future release.
-            max_fps_limit: Defines the maximum FPS (frames per second) for the output video. If the input video's FPS is lower than this limit, the output video will retain the input FPS. This is useful for reducing unnecessary frame usage in scenarios where high FPS is not required.
+            max_fps_limit: Caps the output frame rate. This does not change the price.
             name: Give your video a custom name for easy identification.
+            resolution: Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
             style: Attributes used to dictate the style of the output
             width: `width` is deprecated and no longer influences the output video's resolution.
 
@@ -397,6 +410,7 @@ class AsyncLipSyncClient:
             start_seconds=0.0,
             max_fps_limit=12.0,
             name="My Lip Sync video",
+            resolution="480p",
         )
         ```
         """
@@ -405,6 +419,7 @@ class AsyncLipSyncClient:
                 "height": height,
                 "max_fps_limit": max_fps_limit,
                 "name": name,
+                "resolution": resolution,
                 "style": style,
                 "width": width,
                 "assets": assets,

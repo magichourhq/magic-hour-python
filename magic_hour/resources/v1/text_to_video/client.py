@@ -278,7 +278,7 @@ class TextToVideoClient:
 
             model: The AI model to use for video generation.
 
-        * `default`: automatically selects a model based on subscription tier, resolution and duration.
+        * `default`: selects a model based on your account's model access, resolution, and duration. A qualifying credit pack purchase or a successful Auto Reload gives a Free account Creator-level model access.
         * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
         * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
         * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
@@ -318,8 +318,8 @@ class TextToVideoClient:
         * **`seedance-2.5`**: Supports images, videos, audio. Up to 50 references. Maximum 30 images, 10 videos and 10 audio references. The worker trims video references to 30 seconds combined and audio references to 30 seconds combined. Audio references require an image or video reference.
         * **`veo3.1`**: Supports images. Up to 3 references. Requires `end_seconds` of 8.
         * **`wan-3.0`**: Supports images, videos, audio. Up to 10 references.
-            resolution: Controls the output video resolution. With no resolution or legacy quality override, Free requests use `480p` when `model` is omitted or set to `default`. Other requests default to `720p`.
-        When you choose a specific model on Free, pass `480p` explicitly for a model that supports it.
+            resolution: If you omit the resolution and legacy quality settings, the API uses `720p` or the model's fallback. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
+        If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
 
         * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
         * **`happywan`**: Supports 480p, 720p, 1080p.
@@ -339,7 +339,7 @@ class TextToVideoClient:
         * **`wan-2.2`**: Supports 480p, 720p, 1080p.
         * **`wan-3.0`**: Supports 480p, 720p, 1080p.
 
-            end_seconds: The total duration of the output video in seconds. Supported durations depend on the chosen model:
+            end_seconds: Output duration in seconds. On Free, choose up to 10 seconds unless you've bought a qualifying credit pack or completed an Auto Reload. The selected model must also support the duration.
 
         * **`gemini-omni-1.2`**: any integer from 3 to 15
         * **`happywan`**: any integer from 2 to 45
@@ -664,7 +664,7 @@ class AsyncTextToVideoClient:
 
             model: The AI model to use for video generation.
 
-        * `default`: automatically selects a model based on subscription tier, resolution and duration.
+        * `default`: selects a model based on your account's model access, resolution, and duration. A qualifying credit pack purchase or a successful Auto Reload gives a Free account Creator-level model access.
         * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
         * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
         * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
@@ -704,8 +704,8 @@ class AsyncTextToVideoClient:
         * **`seedance-2.5`**: Supports images, videos, audio. Up to 50 references. Maximum 30 images, 10 videos and 10 audio references. The worker trims video references to 30 seconds combined and audio references to 30 seconds combined. Audio references require an image or video reference.
         * **`veo3.1`**: Supports images. Up to 3 references. Requires `end_seconds` of 8.
         * **`wan-3.0`**: Supports images, videos, audio. Up to 10 references.
-            resolution: Controls the output video resolution. With no resolution or legacy quality override, Free requests use `480p` when `model` is omitted or set to `default`. Other requests default to `720p`.
-        When you choose a specific model on Free, pass `480p` explicitly for a model that supports it.
+            resolution: If you omit the resolution and legacy quality settings, the API uses `720p` or the model's fallback. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
+        If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
 
         * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
         * **`happywan`**: Supports 480p, 720p, 1080p.
@@ -725,7 +725,7 @@ class AsyncTextToVideoClient:
         * **`wan-2.2`**: Supports 480p, 720p, 1080p.
         * **`wan-3.0`**: Supports 480p, 720p, 1080p.
 
-            end_seconds: The total duration of the output video in seconds. Supported durations depend on the chosen model:
+            end_seconds: Output duration in seconds. On Free, choose up to 10 seconds unless you've bought a qualifying credit pack or completed an Auto Reload. The selected model must also support the duration.
 
         * **`gemini-omni-1.2`**: any integer from 3 to 15
         * **`happywan`**: any integer from 2 to 45

@@ -1,4 +1,5 @@
 import typing
+import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
@@ -113,17 +114,22 @@ class FaceSwapPhotoClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1k", "2k", "4k", "640px"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> models.V1FaceSwapPhotoCreateResponse:
         """
         Face Swap Photo
 
-        Create a face swap photo. Each photo costs 10 credits. The height/width of the output image depends on your subscription. Please refer to our [pricing](https://magichour.ai/pricing) page for more details
+        Create a face swap photo. Photos start at 10 credits. Cost depends on the selected resolution.
 
         POST /v1/face-swap-photo
 
         Args:
             name: Give your image a custom name for easy identification.
+            resolution: 1k and higher require a paid account. Omit this field to keep the default resolution limit and flat rate.
             assets: Provide the assets for face swap photo
             request_options: Additional options to customize the HTTP request
 
@@ -143,11 +149,12 @@ class FaceSwapPhotoClient:
                 "target_file_path": "api-assets/id/1234.png",
             },
             name="My Face Swap image",
+            resolution="1k",
         )
         ```
         """
         _json = to_encodable(
-            item={"name": name, "assets": assets},
+            item={"name": name, "resolution": resolution, "assets": assets},
             dump_with=params._SerializerV1FaceSwapPhotoCreateBody,
         )
         return self._base_client.request(
@@ -257,17 +264,22 @@ class AsyncFaceSwapPhotoClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1k", "2k", "4k", "640px"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> models.V1FaceSwapPhotoCreateResponse:
         """
         Face Swap Photo
 
-        Create a face swap photo. Each photo costs 10 credits. The height/width of the output image depends on your subscription. Please refer to our [pricing](https://magichour.ai/pricing) page for more details
+        Create a face swap photo. Photos start at 10 credits. Cost depends on the selected resolution.
 
         POST /v1/face-swap-photo
 
         Args:
             name: Give your image a custom name for easy identification.
+            resolution: 1k and higher require a paid account. Omit this field to keep the default resolution limit and flat rate.
             assets: Provide the assets for face swap photo
             request_options: Additional options to customize the HTTP request
 
@@ -287,11 +299,12 @@ class AsyncFaceSwapPhotoClient:
                 "target_file_path": "api-assets/id/1234.png",
             },
             name="My Face Swap image",
+            resolution="1k",
         )
         ```
         """
         _json = to_encodable(
-            item={"name": name, "assets": assets},
+            item={"name": name, "resolution": resolution, "assets": assets},
             dump_with=params._SerializerV1FaceSwapPhotoCreateBody,
         )
         return await self._base_client.request(

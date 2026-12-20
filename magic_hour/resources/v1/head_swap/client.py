@@ -1,4 +1,5 @@
 import typing
+import typing_extensions
 
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
@@ -111,18 +112,23 @@ class HeadSwapClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1k", "2k", "640px"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> models.V1HeadSwapCreateResponse:
         """
         Head Swap
 
-        Swap a head onto a body image. Each image costs 10 credits. Output resolution depends on your subscription; you may set `max_resolution` lower than your plan maximum if desired.
+        Swap a head onto a body image. Images start at 10 credits. Cost depends on the selected resolution.
 
         POST /v1/head-swap
 
         Args:
-            max_resolution: Constrains the larger dimension (height or width) of the output. Omit to use the maximum allowed for your plan (capped at 2048px). Values above your plan maximum are clamped down to your plan's maximum.
+            max_resolution: Deprecated: use `resolution`. Still accepted as a larger-dimension cap, limited by your plan (up to 2048px). Ignored when `resolution` is provided.
             name: Give your image a custom name for easy identification.
+            resolution: 1k and 2k require a paid account. This setting overrides `max_resolution`.
             assets: Provide the body and head images for head swap
             request_options: Additional options to customize the HTTP request
 
@@ -140,13 +146,18 @@ class HeadSwapClient:
                 "body_file_path": "api-assets/id/1234.png",
                 "head_file_path": "api-assets/id/5678.png",
             },
-            max_resolution=512,
             name="My Head Swap image",
+            resolution="1k",
         )
         ```
         """
         _json = to_encodable(
-            item={"max_resolution": max_resolution, "name": name, "assets": assets},
+            item={
+                "max_resolution": max_resolution,
+                "name": name,
+                "resolution": resolution,
+                "assets": assets,
+            },
             dump_with=params._SerializerV1HeadSwapCreateBody,
         )
         return self._base_client.request(
@@ -250,18 +261,23 @@ class AsyncHeadSwapClient:
         name: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        resolution: typing.Union[
+            typing.Optional[typing_extensions.Literal["1k", "2k", "640px"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> models.V1HeadSwapCreateResponse:
         """
         Head Swap
 
-        Swap a head onto a body image. Each image costs 10 credits. Output resolution depends on your subscription; you may set `max_resolution` lower than your plan maximum if desired.
+        Swap a head onto a body image. Images start at 10 credits. Cost depends on the selected resolution.
 
         POST /v1/head-swap
 
         Args:
-            max_resolution: Constrains the larger dimension (height or width) of the output. Omit to use the maximum allowed for your plan (capped at 2048px). Values above your plan maximum are clamped down to your plan's maximum.
+            max_resolution: Deprecated: use `resolution`. Still accepted as a larger-dimension cap, limited by your plan (up to 2048px). Ignored when `resolution` is provided.
             name: Give your image a custom name for easy identification.
+            resolution: 1k and 2k require a paid account. This setting overrides `max_resolution`.
             assets: Provide the body and head images for head swap
             request_options: Additional options to customize the HTTP request
 
@@ -279,13 +295,18 @@ class AsyncHeadSwapClient:
                 "body_file_path": "api-assets/id/1234.png",
                 "head_file_path": "api-assets/id/5678.png",
             },
-            max_resolution=512,
             name="My Head Swap image",
+            resolution="1k",
         )
         ```
         """
         _json = to_encodable(
-            item={"max_resolution": max_resolution, "name": name, "assets": assets},
+            item={
+                "max_resolution": max_resolution,
+                "name": name,
+                "resolution": resolution,
+                "assets": assets,
+            },
             dump_with=params._SerializerV1HeadSwapCreateBody,
         )
         return await self._base_client.request(

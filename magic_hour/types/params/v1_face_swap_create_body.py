@@ -39,6 +39,13 @@ class V1FaceSwapCreateBody(typing_extensions.TypedDict):
     Give your video a custom name for easy identification.
     """
 
+    resolution: typing_extensions.NotRequired[
+        typing_extensions.Literal["1080p", "480p", "4k", "720p"]
+    ]
+    """
+    Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+    """
+
     start_seconds: typing_extensions.Required[float]
     """
     Start time of your clip (seconds). Must be ≥ 0.
@@ -75,6 +82,9 @@ class _SerializerV1FaceSwapCreateBody(pydantic.BaseModel):
     )
     height: typing.Optional[int] = pydantic.Field(alias="height", default=None)
     name: typing.Optional[str] = pydantic.Field(alias="name", default=None)
+    resolution: typing.Optional[
+        typing_extensions.Literal["1080p", "480p", "4k", "720p"]
+    ] = pydantic.Field(alias="resolution", default=None)
     start_seconds: float = pydantic.Field(
         alias="start_seconds",
     )

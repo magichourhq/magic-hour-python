@@ -31,8 +31,9 @@ def test_create_200_success_all_params() -> None:
             "body_file_path": "api-assets/id/1234.png",
             "head_file_path": "api-assets/id/5678.png",
         },
-        max_resolution=512,
+        max_resolution=123,
         name="My Head Swap image",
+        resolution="1k",
     )
     try:
         pydantic.TypeAdapter(models.V1HeadSwapCreateResponse).validate_python(response)
@@ -68,8 +69,9 @@ async def test_await_create_200_success_all_params() -> None:
             "body_file_path": "api-assets/id/1234.png",
             "head_file_path": "api-assets/id/5678.png",
         },
-        max_resolution=512,
+        max_resolution=123,
         name="My Head Swap image",
+        resolution="1k",
     )
     try:
         pydantic.TypeAdapter(models.V1HeadSwapCreateResponse).validate_python(response)

@@ -209,7 +209,7 @@ class AiVideoTranslatorClient:
 
         Args:
             name: Give your video a custom name for easy identification.
-            resolution: Output video resolution. Defaults to 480p. 720p and 1080p require a paid plan.
+            resolution: Output video resolution. Defaults to 480p. 720p and 1080p require a paid account.
             start_seconds: Start time of your clip (seconds). Must be ≥ 0.
             assets: Source video for the translation job.
             end_seconds: End time of your clip (seconds). Must be greater than start_seconds. The clip must be 1-30 seconds long.
@@ -446,7 +446,7 @@ class AsyncAiVideoTranslatorClient:
 
         Args:
             name: Give your video a custom name for easy identification.
-            resolution: Output video resolution. Defaults to 480p. 720p and 1080p require a paid plan.
+            resolution: Output video resolution. Defaults to 480p. 720p and 1080p require a paid account.
             start_seconds: Start time of your clip (seconds). Must be ≥ 0.
             assets: Source video for the translation job.
             end_seconds: End time of your clip (seconds). Must be greater than start_seconds. The clip must be 1-30 seconds long.

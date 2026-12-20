@@ -132,7 +132,7 @@ class AiVideoUpscalerClient:
             start_seconds: Start time of your clip (seconds). Must be ≥ 0.
             assets: Source video for the upscale job.
             end_seconds: End time of your clip (seconds). Must be greater than start_seconds.
-            resolution: Output resolution. `720p` and `1080p` set the output's short side, `2k` and `4k` its long side; the aspect ratio is kept. Requires a paid plan.
+            resolution: Requires a paid account. `720p` and `1080p` set the shorter side of the output. `2k` and `4k` set the longer side. The aspect ratio stays the same.
             request_options: Additional options to customize the HTTP request
 
         Returns:
@@ -283,7 +283,7 @@ class AsyncAiVideoUpscalerClient:
             start_seconds: Start time of your clip (seconds). Must be ≥ 0.
             assets: Source video for the upscale job.
             end_seconds: End time of your clip (seconds). Must be greater than start_seconds.
-            resolution: Output resolution. `720p` and `1080p` set the output's short side, `2k` and `4k` its long side; the aspect ratio is kept. Requires a paid plan.
+            resolution: Requires a paid account. `720p` and `1080p` set the shorter side of the output. `2k` and `4k` set the longer side. The aspect ratio stays the same.
             request_options: Additional options to customize the HTTP request
 
         Returns:

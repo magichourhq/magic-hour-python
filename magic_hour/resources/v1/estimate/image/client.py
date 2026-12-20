@@ -57,7 +57,7 @@ class ImageClient:
         """
         Estimate image credits
 
-        Get the credits an image create request charges. Pass `tool`, then the fields below that the tool's create request uses, with the same values. Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
+        Get the credits an image create request charges. Pass `tool` and match the settings you plan to use for creation. For `body-swap`, `resolution` is required. For `ai-image-upscaler`, `scale_factor` is required. Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
 
         GET /v1/estimate/image
 
@@ -65,7 +65,7 @@ class ImageClient:
             image_count: The `image_count` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Defaults to 1.
             mode: The `style.mode` of the create request. Used by `ai-image-upscaler`. One of `preserve`, `balanced`, `creative`. Defaults to `balanced`.
             model: The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Omit it or pass `default` to price the model the create request uses for your plan.
-            resolution: The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
+            resolution: The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`, `head-swap`, `face-swap-photo`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
             scale_factor: The `scale_factor` of the create request. Used by `ai-image-upscaler`. One of `2`, `4`.
             tool: The create endpoint to price, named by its path. For example `ai-image-editor` for `POST /v1/ai-image-editor`.
             request_options: Additional options to customize the HTTP request
@@ -206,7 +206,7 @@ class AsyncImageClient:
         """
         Estimate image credits
 
-        Get the credits an image create request charges. Pass `tool`, then the fields below that the tool's create request uses, with the same values. Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
+        Get the credits an image create request charges. Pass `tool` and match the settings you plan to use for creation. For `body-swap`, `resolution` is required. For `ai-image-upscaler`, `scale_factor` is required. Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
 
         GET /v1/estimate/image
 
@@ -214,7 +214,7 @@ class AsyncImageClient:
             image_count: The `image_count` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Defaults to 1.
             mode: The `style.mode` of the create request. Used by `ai-image-upscaler`. One of `preserve`, `balanced`, `creative`. Defaults to `balanced`.
             model: The `model` of the create request. Used by `ai-image-generator`, `ai-image-editor`. Omit it or pass `default` to price the model the create request uses for your plan.
-            resolution: The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
+            resolution: The `resolution` of the create request. Used by `ai-image-generator`, `ai-image-editor`, `body-swap`, `head-swap`, `face-swap-photo`. One of `640px`, `1k`, `2k`, `4k`. `ai-image-generator` and `ai-image-editor` default to the resolution the create request uses for your model and plan.
             scale_factor: The `scale_factor` of the create request. Used by `ai-image-upscaler`. One of `2`, `4`.
             tool: The create endpoint to price, named by its path. For example `ai-image-editor` for `POST /v1/ai-image-editor`.
             request_options: Additional options to customize the HTTP request

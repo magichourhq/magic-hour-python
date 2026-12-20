@@ -32,7 +32,7 @@ class V1AiVideoUpscalerCreateBody(typing_extensions.TypedDict):
         typing_extensions.Literal["1080p", "2k", "4k", "720p"]
     ]
     """
-    Output resolution. `720p` and `1080p` set the output's short side, `2k` and `4k` its long side; the aspect ratio is kept. Requires a paid plan.
+    Requires a paid account. `720p` and `1080p` set the shorter side of the output. `2k` and `4k` set the longer side. The aspect ratio stays the same.
     """
 
     start_seconds: typing_extensions.NotRequired[float]

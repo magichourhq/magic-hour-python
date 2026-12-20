@@ -38,6 +38,7 @@ def test_create_200_success_all_params() -> None:
         height=123,
         max_fps_limit=12.0,
         name="My Lip Sync video",
+        resolution="480p",
         style={"generation_mode": "lite"},
         width=123,
     )
@@ -82,6 +83,7 @@ async def test_await_create_200_success_all_params() -> None:
         height=123,
         max_fps_limit=12.0,
         name="My Lip Sync video",
+        resolution="480p",
         style={"generation_mode": "lite"},
         width=123,
     )
