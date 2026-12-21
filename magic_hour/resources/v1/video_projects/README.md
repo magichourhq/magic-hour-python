@@ -54,7 +54,7 @@ res = await client.v1.video_projects.check_result(
 
 ### Delete video <a name="delete"></a>
 
-Permanently delete the rendered video. This action is not reversible, please be sure before deleting.
+Delete the video project. This can’t be undone. A 204 confirms project deletion only. For completed projects, Magic Hour also attempts to remove output files.
 
 **API Endpoint**: `DELETE /v1/video-projects/{id}`
 

@@ -10,6 +10,7 @@ from .v1_image_to_video_create_body_style import (
     V1ImageToVideoCreateBodyStyle,
     _SerializerV1ImageToVideoCreateBodyStyle,
 )
+from magic_hour.types import models
 
 
 class V1ImageToVideoCreateBody(typing_extensions.TypedDict):
@@ -145,7 +146,7 @@ class V1ImageToVideoCreateBody(typing_extensions.TypedDict):
         typing_extensions.Literal["1080p", "360p", "480p", "4k", "720p"]
     ]
     """
-    If you omit the resolution and legacy quality settings, the API uses `720p` or the model's fallback. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
+    If you omit the resolution and legacy quality settings, the API uses `720p` for models that support it and the lowest supported resolution for other models. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
     If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
     
     * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
