@@ -5,10 +5,7 @@ import time
 import typing
 import typing_extensions
 
-from magic_hour.helpers.download import download_files_async, download_files_sync
-from magic_hour.helpers.logger import get_sdk_logger
-from magic_hour.types import models
-from make_api_request import (
+from magic_hour.core import (
     AsyncBaseClient,
     QueryParams,
     RequestOptions,
@@ -18,6 +15,9 @@ from make_api_request import (
     to_encodable,
     type_utils,
 )
+from magic_hour.helpers.download import download_files_async, download_files_sync
+from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.types import models
 
 
 logger = get_sdk_logger(__name__)

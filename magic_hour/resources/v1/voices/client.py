@@ -1,7 +1,6 @@
 import typing
 
-from magic_hour.types import models
-from make_api_request import (
+from magic_hour.core import (
     AsyncBaseClient,
     QueryParams,
     RequestOptions,
@@ -11,6 +10,7 @@ from make_api_request import (
     to_encodable,
     type_utils,
 )
+from magic_hour.types import models
 
 
 class VoicesClient:

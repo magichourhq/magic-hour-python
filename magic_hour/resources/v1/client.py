@@ -1,3 +1,4 @@
+from magic_hour.core import AsyncBaseClient, SyncBaseClient
 from magic_hour.resources.v1.account import AccountClient, AsyncAccountClient
 from magic_hour.resources.v1.ai_clothes_changer import (
     AiClothesChangerClient,
@@ -129,7 +130,6 @@ from magic_hour.resources.v1.video_to_video import (
     VideoToVideoClient,
 )
 from magic_hour.resources.v1.voices import AsyncVoicesClient, VoicesClient
-from make_api_request import AsyncBaseClient, SyncBaseClient
 
 
 class V1Client:
