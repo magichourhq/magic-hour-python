@@ -8,7 +8,7 @@ import typing_extensions
 from magic_hour.helpers.download import download_files_async, download_files_sync
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.types import models
-from make_api_request import (
+from magic_hour.core import (
     AsyncBaseClient,
     QueryParams,
     RequestOptions,

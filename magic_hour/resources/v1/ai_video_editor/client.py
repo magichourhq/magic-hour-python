@@ -8,7 +8,7 @@ from magic_hour.resources.v1.video_projects.client import (
     VideoProjectsClient,
 )
 from magic_hour.types import models, params
-from make_api_request import (
+from magic_hour.core import (
     AsyncBaseClient,
     RequestOptions,
     SyncBaseClient,

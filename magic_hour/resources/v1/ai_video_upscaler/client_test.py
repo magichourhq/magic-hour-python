@@ -2,7 +2,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
-from make_api_request import RequestOptions
+from magic_hour.core import RequestOptions
 from typing_extensions import TypedDict
 
 from magic_hour.types import params

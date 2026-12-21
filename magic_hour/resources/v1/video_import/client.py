@@ -1,7 +1,7 @@
 import typing
 
 from magic_hour.types import models, params
-from make_api_request import (
+from magic_hour.core import (
     AsyncBaseClient,
     RequestOptions,
     SyncBaseClient,

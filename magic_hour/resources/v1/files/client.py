@@ -14,7 +14,7 @@ from magic_hour.resources.v1.files.upload_urls import (
 from magic_hour.types.params.v1_files_upload_urls_create_body_items_item import (
     V1FilesUploadUrlsCreateBodyItemsItem,
 )
-from make_api_request import AsyncBaseClient, SyncBaseClient
+from magic_hour.core import AsyncBaseClient, SyncBaseClient
 from pathlib import Path
 from urllib.parse import urlparse
 

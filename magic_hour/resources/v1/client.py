@@ -129,7 +129,7 @@ from magic_hour.resources.v1.video_to_video import (
     VideoToVideoClient,
 )
 from magic_hour.resources.v1.voices import AsyncVoicesClient, VoicesClient
-from make_api_request import AsyncBaseClient, SyncBaseClient
+from magic_hour.core import AsyncBaseClient, SyncBaseClient
 
 
 class V1Client:

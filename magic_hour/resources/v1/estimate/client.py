@@ -1,7 +1,7 @@
 from magic_hour.resources.v1.estimate.audio import AsyncAudioClient, AudioClient
 from magic_hour.resources.v1.estimate.image import AsyncImageClient, ImageClient
 from magic_hour.resources.v1.estimate.video import AsyncVideoClient, VideoClient
-from make_api_request import AsyncBaseClient, SyncBaseClient
+from magic_hour.core import AsyncBaseClient, SyncBaseClient
 
 
 class EstimateClient:

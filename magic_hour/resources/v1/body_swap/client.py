@@ -8,7 +8,7 @@ from magic_hour.resources.v1.image_projects.client import (
     ImageProjectsClient,
 )
 from magic_hour.types import models, params
-from make_api_request import (
+from magic_hour.core import (
     AsyncBaseClient,
     RequestOptions,
     SyncBaseClient,

@@ -2,7 +2,7 @@ import typing
 
 from magic_hour.resources.v1.account.checkout import AsyncCheckoutClient, CheckoutClient
 from magic_hour.types import models
-from make_api_request import (
+from magic_hour.core import (
     AsyncBaseClient,
     RequestOptions,
     SyncBaseClient,

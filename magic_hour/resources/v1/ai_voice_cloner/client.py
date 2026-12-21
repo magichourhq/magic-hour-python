@@ -7,7 +7,7 @@ from magic_hour.resources.v1.audio_projects.client import (
 )
 from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.types import models, params
-from make_api_request import (
+from magic_hour.core import (
     AsyncBaseClient,
     RequestOptions,
     SyncBaseClient,
