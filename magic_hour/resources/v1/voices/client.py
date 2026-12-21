@@ -1,6 +1,5 @@
 import typing
 
-from magic_hour.types import models
 from magic_hour.core import (
     AsyncBaseClient,
     QueryParams,
@@ -11,6 +10,7 @@ from magic_hour.core import (
     to_encodable,
     type_utils,
 )
+from magic_hour.types import models
 
 
 class VoicesClient:

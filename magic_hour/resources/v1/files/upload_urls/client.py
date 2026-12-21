@@ -1,6 +1,5 @@
 import typing
 
-from magic_hour.types import models, params
 from magic_hour.core import (
     AsyncBaseClient,
     RequestOptions,
@@ -8,6 +7,7 @@ from magic_hour.core import (
     default_request_options,
     to_encodable,
 )
+from magic_hour.types import models, params
 
 
 class UploadUrlsClient:

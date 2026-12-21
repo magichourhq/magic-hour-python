@@ -1,12 +1,6 @@
 import typing
 import typing_extensions
 
-from magic_hour.helpers.logger import get_sdk_logger
-from magic_hour.resources.v1.image_projects.client import (
-    AsyncImageProjectsClient,
-    ImageProjectsClient,
-)
-from magic_hour.types import models, params
 from magic_hour.core import (
     AsyncBaseClient,
     RequestOptions,
@@ -15,6 +9,12 @@ from magic_hour.core import (
     to_encodable,
     type_utils,
 )
+from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.resources.v1.image_projects.client import (
+    AsyncImageProjectsClient,
+    ImageProjectsClient,
+)
+from magic_hour.types import models, params
 
 
 logger = get_sdk_logger(__name__)
