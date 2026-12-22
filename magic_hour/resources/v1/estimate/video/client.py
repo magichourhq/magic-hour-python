@@ -40,6 +40,10 @@ class VideoClient:
         has_video_reference: typing.Union[
             typing.Optional[bool], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        mode: typing.Union[
+            typing.Optional[typing_extensions.Literal["animate", "replace"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         model: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
@@ -61,6 +65,7 @@ class VideoClient:
         Args:
             audio: The `audio` of the create request. Used by `image-to-video`, `text-to-video`. Defaults to `false`.
             has_video_reference: Whether any of the create request's `references` is a video. Used by `text-to-video`. Defaults to `false`.
+            mode: The `style.mode` of the create request. Used by `character-replace`. Defaults to `replace`.
             model: The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration. For `ai-video-editor`, omit the model or pass `default` to price the plan default.
             resolution: The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`, `face-swap`. `image-to-video`, `text-to-video` and `ai-video-editor` default to the resolution the create request uses for your model and plan. `ai-video-translator` and `face-swap` default to `480p`.
             start_seconds: The `start_seconds` of the create request, for tools whose create request has it. Defaults to 0.
@@ -127,6 +132,16 @@ class VideoClient:
                 style="form",
                 explode=True,
             )
+        if not isinstance(mode, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "mode",
+                to_encodable(
+                    item=mode, dump_with=typing_extensions.Literal["animate", "replace"]
+                ),
+                style="form",
+                explode=True,
+            )
         if not isinstance(model, type_utils.NotGiven):
             encode_query_param(
                 _query,
@@ -187,6 +202,10 @@ class AsyncVideoClient:
         has_video_reference: typing.Union[
             typing.Optional[bool], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        mode: typing.Union[
+            typing.Optional[typing_extensions.Literal["animate", "replace"]],
+            type_utils.NotGiven,
+        ] = type_utils.NOT_GIVEN,
         model: typing.Union[
             typing.Optional[str], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
@@ -208,6 +227,7 @@ class AsyncVideoClient:
         Args:
             audio: The `audio` of the create request. Used by `image-to-video`, `text-to-video`. Defaults to `false`.
             has_video_reference: Whether any of the create request's `references` is a video. Used by `text-to-video`. Defaults to `false`.
+            mode: The `style.mode` of the create request. Used by `character-replace`. Defaults to `replace`.
             model: The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration. For `ai-video-editor`, omit the model or pass `default` to price the plan default.
             resolution: The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`, `face-swap`. `image-to-video`, `text-to-video` and `ai-video-editor` default to the resolution the create request uses for your model and plan. `ai-video-translator` and `face-swap` default to `480p`.
             start_seconds: The `start_seconds` of the create request, for tools whose create request has it. Defaults to 0.
@@ -271,6 +291,16 @@ class AsyncVideoClient:
                 _query,
                 "has_video_reference",
                 to_encodable(item=has_video_reference, dump_with=bool),
+                style="form",
+                explode=True,
+            )
+        if not isinstance(mode, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "mode",
+                to_encodable(
+                    item=mode, dump_with=typing_extensions.Literal["animate", "replace"]
+                ),
                 style="form",
                 explode=True,
             )

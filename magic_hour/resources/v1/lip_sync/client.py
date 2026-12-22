@@ -177,7 +177,7 @@ class LipSyncClient:
         This field is retained only for backward compatibility and will be removed in a future release.
             max_fps_limit: Caps the output frame rate. This does not change the price.
             name: Give your video a custom name for easy identification.
-            resolution: Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+            resolution: Defaults to 480p. 720p and higher require a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Each started second is billed at the selected resolution. The source video limits output resolution.
             style: Attributes used to dictate the style of the output
             width: `width` is deprecated and no longer influences the output video's resolution.
 
@@ -391,7 +391,7 @@ class AsyncLipSyncClient:
         This field is retained only for backward compatibility and will be removed in a future release.
             max_fps_limit: Caps the output frame rate. This does not change the price.
             name: Give your video a custom name for easy identification.
-            resolution: Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+            resolution: Defaults to 480p. 720p and higher require a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Each started second is billed at the selected resolution. The source video limits output resolution.
             style: Attributes used to dictate the style of the output
             width: `width` is deprecated and no longer influences the output video's resolution.
 
