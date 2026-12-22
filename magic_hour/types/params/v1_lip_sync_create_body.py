@@ -48,7 +48,7 @@ class V1LipSyncCreateBody(typing_extensions.TypedDict):
         typing_extensions.Literal["1080p", "480p", "4k", "720p"]
     ]
     """
-    Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+    Defaults to 480p. 720p and higher require a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Each started second is billed at the selected resolution. The source video limits output resolution.
     """
 
     start_seconds: typing_extensions.Required[float]
