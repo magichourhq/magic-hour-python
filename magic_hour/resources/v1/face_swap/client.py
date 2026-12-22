@@ -177,7 +177,7 @@ class FaceSwapClient:
 
         This field is retained only for backward compatibility and will be removed in a future release.
             name: Give your video a custom name for easy identification.
-            resolution: Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+            resolution: Defaults to 480p. 720p and higher require a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Each started second is billed at the selected resolution. The source video limits output resolution.
             style: Style of the face swap video.
             width: `width` is deprecated and no longer influences the output video's resolution.
 
@@ -394,7 +394,7 @@ class AsyncFaceSwapClient:
 
         This field is retained only for backward compatibility and will be removed in a future release.
             name: Give your video a custom name for easy identification.
-            resolution: Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+            resolution: Defaults to 480p. 720p and higher require a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Each started second is billed at the selected resolution. The source video limits output resolution.
             style: Style of the face swap video.
             width: `width` is deprecated and no longer influences the output video's resolution.
 
