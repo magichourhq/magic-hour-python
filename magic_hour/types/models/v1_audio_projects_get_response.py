@@ -32,6 +32,12 @@ class V1AudioProjectsGetResponse(pydantic.BaseModel):
     downloads: typing.List[V1AudioProjectsGetResponseDownloadsItem] = pydantic.Field(
         alias="downloads",
     )
+    duration_seconds: typing.Optional[float] = pydantic.Field(
+        alias="duration_seconds", default=None
+    )
+    """
+    Measured duration in seconds of the completed audio. Omitted when no measurement is available.
+    """
     enabled: bool = pydantic.Field(
         alias="enabled",
     )

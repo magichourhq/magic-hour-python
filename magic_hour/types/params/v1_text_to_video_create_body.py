@@ -172,17 +172,17 @@ class V1TextToVideoCreateBody(typing_extensions.TypedDict):
     Reference media for video generation.
     
     Supported models and reference media:
-    * **`gemini-omni-1.2`**: Supports images, videos. Up to 10 references.
-    * **`happywan`**: Supports images, videos, audio. Up to 10 references.
-    * **`kling-3.0`**: Supports images, videos. Up to 10 references.
-    * **`kling-4.0`**: Supports images, videos. Up to 10 references.
-    * **`minimax-h3`**: Supports images, videos, audio. Up to 10 references. Video references must be 2–15 seconds each and 15 seconds combined, and are used in full. Audio references must be 2–15 seconds each and are used in full.
-    * **`seedance-2.0`**: Supports images, videos, audio. Up to 10 references.
-    * **`seedance-2.0-fast`**: Supports images, videos, audio. Up to 10 references.
-    * **`seedance-2.0-mini`**: Supports images, videos, audio. Up to 10 references.
-    * **`seedance-2.5`**: Supports images, videos, audio. Up to 50 references. Maximum 30 images, 10 videos and 10 audio references. The worker trims video references to 30 seconds combined and audio references to 30 seconds combined. Audio references require an image or video reference.
+    * **`gemini-omni-1.2`**: Supports images, videos. Up to 10 references, including at most 3 videos.
+    * **`happywan`**: Supports images, videos, audio. Up to 10 references, including at most 1 video. Audio references require an image or video reference.
+    * **`kling-3.0`**: Supports images, videos. Up to 7 references, including at most 1 video. With a video reference, up to 4 images.
+    * **`kling-4.0`**: Supports images, videos. Up to 10 references, including at most 1 video.
+    * **`minimax-h3`**: Supports images, videos, audio. Up to 10 references, including at most 9 images, 3 videos, and 3 audio files. Audio references require an image or video reference. Video references must be 2–15 seconds each and 15 seconds combined, and are used in full. Audio references must be 2–15 seconds each and are used in full.
+    * **`seedance-2.0`**: Supports images, videos, audio. Up to 10 references, including at most 3 videos and 3 audio files. Audio references require an image or video reference.
+    * **`seedance-2.0-fast`**: Supports images, videos, audio. Up to 10 references, including at most 3 videos and 3 audio files. Audio references require an image or video reference.
+    * **`seedance-2.0-mini`**: Supports images, videos, audio. Up to 10 references, including at most 3 videos and 3 audio files. Audio references require an image or video reference.
+    * **`seedance-2.5`**: Supports images, videos, audio. Up to 50 references, including at most 30 images, 10 videos, and 10 audio files. Audio references require an image or video reference. The worker trims video references to 30 seconds combined and audio references to 30 seconds combined.
     * **`veo3.1`**: Supports images. Up to 3 references. Requires `end_seconds` of 8.
-    * **`wan-3.0`**: Supports images, videos, audio. Up to 10 references.
+    * **`wan-3.0`**: Supports images, videos, audio. Up to 10 references, including at most 5 videos and 5 audio files. Audio references require an image or video reference.
     """
 
     resolution: typing_extensions.NotRequired[
