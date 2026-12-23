@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "magic_hour"
-version = "0.112.0"
+version = "0.113.0"
 description = "Python SDK for the Magic Hour AI video, image and audio generation API"
 readme = "README.md"
 authors = ["Magic Hour <support@magichour.ai>"]
