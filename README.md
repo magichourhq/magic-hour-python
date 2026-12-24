@@ -108,6 +108,7 @@ Downloads preserve existing files. If a filename is occupied, the SDK adds a num
 ```python
 # Generate function - handles everything automatically
 response = client.v1.ai_image_generator.generate(
+    image_count=1,
     style={"prompt": "A beautiful sunset over mountains"},
     name="Sunset Image",
     wait_for_completion=True,       # Wait for status to be complete/error/canceled
@@ -132,6 +133,7 @@ The `create()` function provides granular control:
 ```python
 # Create function - only starts the process
 create_response = client.v1.ai_image_generator.create(
+    image_count=1,
     style={"prompt": "A beautiful sunset over mountains"},
     name="Sunset Image"
 )
