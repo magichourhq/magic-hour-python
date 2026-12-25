@@ -17,6 +17,7 @@ from magic_hour.core import (
 )
 from magic_hour.helpers.download import download_files_async, download_files_sync
 from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.helpers.retry import retry_async, retry_sync
 from magic_hour.types import models
 
 
@@ -93,7 +94,7 @@ class VideoProjectsClient:
         while status not in ["complete", "error", "canceled"]:
             if time.monotonic() >= deadline:
                 break
-            api_response = self.get(id=id)
+            api_response = retry_sync(lambda: self.get(id=id), deadline)
             status = api_response.status
             time.sleep(min(poll_interval, max(0.0, deadline - time.monotonic())))
 
@@ -335,7 +336,7 @@ class AsyncVideoProjectsClient:
         while status not in ["complete", "error", "canceled"]:
             if time.monotonic() >= deadline:
                 break
-            api_response = await self.get(id=id)
+            api_response = await retry_async(lambda: self.get(id=id), deadline)
             status = api_response.status
             await asyncio.sleep(
                 min(poll_interval, max(0.0, deadline - time.monotonic()))
