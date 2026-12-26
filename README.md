@@ -33,19 +33,22 @@ The cookbook includes:
 
 ## Synchronous Client Usage
 
+[Generate an API key](https://magichour.ai/developer), then save this as `quickstart.py`:
+
 ```python
+from os import getenv
+
 from magic_hour import Client
 
-# generate your API Key at https://magichour.ai/developer
-client = Client(token="my api key")
+client = Client(token=getenv("API_TOKEN"))
 
-response = client.v1.face_swap_photo.generate(
-    assets={
-        "face_swap_mode": "all-faces",
-        "source_file_path": "/path/to/source/image.png",
-        "target_file_path": "/path/to/target/image.png",
-    },
-    name="Face Swap image",
+response = client.v1.text_to_video.generate(
+    name="Text to Video quickstart",
+    model="minimax-h3",
+    resolution="480p",
+    aspect_ratio="16:9",
+    end_seconds=5,
+    style={"prompt": "a dog running through a meadow"},
     wait_for_completion=True,
     download_outputs=True,
     download_directory=".",
@@ -55,28 +58,41 @@ print(f"Status: {response.status}")
 print(f"Downloaded files: {response.downloaded_paths}")
 ```
 
+Run it. The video is saved in the current directory:
+
+```sh
+API_TOKEN="your-api-key" python quickstart.py
+```
+
 ### Asynchronous Client Usage
 
 ```python
+import asyncio
+from os import getenv
+
 from magic_hour import AsyncClient
 
-# generate your API Key at https://magichour.ai/developer
-client = AsyncClient(token="my api key")
 
-response = await client.v1.face_swap_photo.generate(
-    assets={
-        "face_swap_mode": "all-faces",
-        "source_file_path": "/path/to/source/image.png",
-        "target_file_path": "/path/to/target/image.png",
-    },
-    name="Face Swap image",
-    wait_for_completion=True,
-    download_outputs=True,
-    download_directory=".",
-)
-print(f"Project ID: {response.id}")
-print(f"Status: {response.status}")
-print(f"Downloaded files: {response.downloaded_paths}")
+async def main():
+    client = AsyncClient(token=getenv("API_TOKEN"))
+
+    response = await client.v1.text_to_video.generate(
+        name="Text to Video quickstart",
+        model="minimax-h3",
+        resolution="480p",
+        aspect_ratio="16:9",
+        end_seconds=5,
+        style={"prompt": "a dog running through a meadow"},
+        wait_for_completion=True,
+        download_outputs=True,
+        download_directory=".",
+    )
+    print(f"Project ID: {response.id}")
+    print(f"Status: {response.status}")
+    print(f"Downloaded files: {response.downloaded_paths}")
+
+
+asyncio.run(main())
 ```
 
 ## Client Functions
