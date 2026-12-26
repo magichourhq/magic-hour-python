@@ -11,8 +11,8 @@ logger = get_sdk_logger(__name__)
 
 T = TypeVar("T")
 
-# About a minute in total, then the error is raised as usual
-_RETRY_DELAYS = (1.0, 2.0, 4.0, 8.0, 15.0, 30.0)
+# About seven seconds in total, then the error is raised as usual
+_RETRY_DELAYS = (1.0, 2.0, 4.0)
 
 
 def _is_temporary(error: Exception) -> bool:
