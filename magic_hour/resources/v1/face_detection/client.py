@@ -14,6 +14,7 @@ from magic_hour.core import (
 )
 from magic_hour.helpers.download import download_files_async, download_files_sync
 from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.helpers.retry import retry_async, retry_sync
 from magic_hour.resources.v1.files import AsyncFilesClient, FilesClient
 from magic_hour.types import models, params
 
@@ -87,7 +88,7 @@ class FaceDetectionClient:
         poll_interval = float(os.getenv("MAGIC_HOUR_POLL_INTERVAL", "0.5"))
 
         while api_response.status not in ["complete", "error"]:
-            api_response = self.get(id=task_id)
+            api_response = retry_sync(lambda: self.get(id=task_id))
             time.sleep(poll_interval)
 
         if api_response.status != "complete":
@@ -264,7 +265,7 @@ class AsyncFaceDetectionClient:
         poll_interval = float(os.getenv("MAGIC_HOUR_POLL_INTERVAL", "0.5"))
 
         while api_response.status not in ["complete", "error"]:
-            api_response = await self.get(id=task_id)
+            api_response = await retry_async(lambda: self.get(id=task_id))
             await asyncio.sleep(poll_interval)
 
         if api_response.status != "complete":
