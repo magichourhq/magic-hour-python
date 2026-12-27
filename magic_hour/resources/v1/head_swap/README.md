@@ -37,7 +37,7 @@ res = client.v1.head_swap.generate(
         "head_file_path": "/path/to/5678.png",
     },
     name="My Head Swap image",
-    resolution="1k",
+    resolution="640px",
     wait_for_completion=True,
     download_outputs=True,
     download_directory="."
@@ -57,7 +57,7 @@ res = await client.v1.head_swap.generate(
         "head_file_path": "/path/to/5678.png",
     },
     name="My Head Swap image",
-    resolution="1k",
+    resolution="640px",
     wait_for_completion=True,
     download_outputs=True,
     download_directory="."

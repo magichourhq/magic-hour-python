@@ -38,7 +38,7 @@ res = client.v1.face_swap_photo.generate(
         "target_file_path": "/path/to/1234.png",
     },
     name="My Face Swap image",
-    resolution="1k",
+    resolution="640px",
     wait_for_completion=True,
     download_outputs=True,
     download_directory="."
@@ -59,7 +59,7 @@ res = await client.v1.face_swap_photo.generate(
         "target_file_path": "/path/to/1234.png",
     },
     name="My Face Swap image",
-    resolution="1k",
+    resolution="640px",
     wait_for_completion=True,
     download_outputs=True,
     download_directory="."
