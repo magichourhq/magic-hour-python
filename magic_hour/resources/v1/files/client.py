@@ -151,11 +151,16 @@ def _prepare_file_for_upload(
     if file_path is not None:
         with open(file_path, "rb") as f:
             size = os.fstat(f.fileno()).st_size
-            if size > _UPLOAD_CHUNK_SIZE:
+            if size <= _UPLOAD_CHUNK_SIZE:
+                content = f.read(size + 1)
+                if len(content) > size:  # The file grew after fstat. Stream from the start.
+                    f.seek(0)
+                    yield f
+                    return
+            else:
                 logger.debug(f"Streaming {size} bytes to presigned URL...")
                 yield f
                 return
-            content = f.read(size)
     else:
         if file_to_upload is None:
             raise ValueError("file_to_upload is None for file-like object case.")
