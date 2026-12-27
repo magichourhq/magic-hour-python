@@ -37,7 +37,13 @@ def _stage_download(download_path: str, stack: ExitStack) -> Path:
 def _publish_file(staged_path: Path, candidate: str) -> None:
     if os.name == "nt":
         # On Windows, rename fails if the destination already exists.
-        os.rename(staged_path, candidate)
+        try:
+            os.rename(staged_path, candidate)
+        except PermissionError as error:
+            # Network folders can report an existing file as access denied.
+            if os.path.lexists(candidate):
+                raise FileExistsError(candidate) from error
+            raise
         return
 
     try:
