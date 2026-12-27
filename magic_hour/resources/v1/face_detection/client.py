@@ -88,8 +88,8 @@ class FaceDetectionClient:
         poll_interval = float(os.getenv("MAGIC_HOUR_POLL_INTERVAL", "0.5"))
 
         while api_response.status not in ["complete", "error"]:
-            api_response = retry_sync(lambda: self.get(id=task_id))
             time.sleep(poll_interval)
+            api_response = retry_sync(lambda: self.get(id=task_id))
 
         if api_response.status != "complete":
             log = logger.error if api_response.status == "error" else logger.info
@@ -265,8 +265,8 @@ class AsyncFaceDetectionClient:
         poll_interval = float(os.getenv("MAGIC_HOUR_POLL_INTERVAL", "0.5"))
 
         while api_response.status not in ["complete", "error"]:
-            api_response = await retry_async(lambda: self.get(id=task_id))
             await asyncio.sleep(poll_interval)
+            api_response = await retry_async(lambda: self.get(id=task_id))
 
         if api_response.status != "complete":
             log = logger.error if api_response.status == "error" else logger.info
