@@ -22,7 +22,6 @@ from urllib.parse import urlparse
 
 
 logger = get_sdk_logger(__name__)
-# Smaller files are read in one piece, which is faster and cheap on memory.
 _STREAM_UPLOAD_ABOVE = 32 * 1024 * 1024
 _UPLOAD_CHUNK_SIZE = 1024 * 1024
 
@@ -149,13 +148,12 @@ def _prepare_file_for_upload(
     file_path: typing.Union[str, None],
     file_to_upload: typing.Union[typing.BinaryIO, io.IOBase, None],
 ) -> typing.Iterator[typing.Union[bytes, io.BufferedReader]]:
-    """Keep large local files open for the PUT. Restore caller-owned streams before sending."""
     if file_path is not None:
         with open(file_path, "rb") as f:
             size = os.fstat(f.fileno()).st_size
             if size <= _STREAM_UPLOAD_ABOVE:
                 content = f.read(size + 1)
-                if len(content) > size:  # The file grew after fstat. Stream from the start.
+                if len(content) > size:
                     f.seek(0)
                     yield f
                     return
