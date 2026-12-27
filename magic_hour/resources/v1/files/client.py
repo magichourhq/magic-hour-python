@@ -22,7 +22,9 @@ from urllib.parse import urlparse
 
 
 logger = get_sdk_logger(__name__)
-_UPLOAD_CHUNK_SIZE = 256 * 1024
+# Smaller files are read in one piece, which is faster and cheap on memory.
+_STREAM_UPLOAD_ABOVE = 32 * 1024 * 1024
+_UPLOAD_CHUNK_SIZE = 1024 * 1024
 
 
 def is_url(value: str) -> bool:
@@ -151,7 +153,7 @@ def _prepare_file_for_upload(
     if file_path is not None:
         with open(file_path, "rb") as f:
             size = os.fstat(f.fileno()).st_size
-            if size <= _UPLOAD_CHUNK_SIZE:
+            if size <= _STREAM_UPLOAD_ABOVE:
                 content = f.read(size + 1)
                 if len(content) > size:  # The file grew after fstat. Stream from the start.
                     f.seek(0)
