@@ -33,7 +33,7 @@ def test_create_200_success_all_params() -> None:
         },
         max_resolution=123,
         name="My Head Swap image",
-        resolution="1k",
+        resolution="640px",
     )
     try:
         pydantic.TypeAdapter(models.V1HeadSwapCreateResponse).validate_python(response)
@@ -71,7 +71,7 @@ async def test_await_create_200_success_all_params() -> None:
         },
         max_resolution=123,
         name="My Head Swap image",
-        resolution="1k",
+        resolution="640px",
     )
     try:
         pydantic.TypeAdapter(models.V1HeadSwapCreateResponse).validate_python(response)

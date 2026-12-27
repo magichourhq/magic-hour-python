@@ -156,7 +156,7 @@ class FaceSwapPhotoClient:
                 "target_file_path": "api-assets/id/1234.png",
             },
             name="My Face Swap image",
-            resolution="1k",
+            resolution="640px",
         )
         ```
         """
@@ -313,7 +313,7 @@ class AsyncFaceSwapPhotoClient:
                 "target_file_path": "api-assets/id/1234.png",
             },
             name="My Face Swap image",
-            resolution="1k",
+            resolution="640px",
         )
         ```
         """
