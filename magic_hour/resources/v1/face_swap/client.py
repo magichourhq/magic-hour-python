@@ -183,7 +183,7 @@ class FaceSwapClient:
 
         This field is retained only for backward compatibility and will be removed in a future release.
             assets: Provide the assets for face swap. For video, The `video_source` field determines whether `video_file_path` or `youtube_url` field is used
-            end_seconds: End time of your clip (seconds). Must be greater than start_seconds.
+            end_seconds: End time of your clip (seconds). Must be greater than start_seconds and no later than the end of the video.
             start_seconds: Start time of your clip (seconds). Must be ≥ 0.
             request_options: Additional options to customize the HTTP request
 
@@ -400,7 +400,7 @@ class AsyncFaceSwapClient:
 
         This field is retained only for backward compatibility and will be removed in a future release.
             assets: Provide the assets for face swap. For video, The `video_source` field determines whether `video_file_path` or `youtube_url` field is used
-            end_seconds: End time of your clip (seconds). Must be greater than start_seconds.
+            end_seconds: End time of your clip (seconds). Must be greater than start_seconds and no later than the end of the video.
             start_seconds: Start time of your clip (seconds). Must be ≥ 0.
             request_options: Additional options to customize the HTTP request
 

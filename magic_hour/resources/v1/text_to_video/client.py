@@ -304,7 +304,7 @@ class TextToVideoClient:
             orientation: Deprecated. Use `aspect_ratio` instead.
             references: Name references without @ and refer to them as @name in style.prompt. Names must be unique, ignoring case. Maximum 50 references total. Omit for no references.
 
-        Reference media for video generation.
+        Reference media for video generation. If you omit `model` or set it to `default`, the API selects a model that supports references.
 
         Supported models and reference media:
         * **`gemini-omni-1.2`**: Supports images, videos. Up to 10 references, including at most 3 videos.
@@ -690,7 +690,7 @@ class AsyncTextToVideoClient:
             orientation: Deprecated. Use `aspect_ratio` instead.
             references: Name references without @ and refer to them as @name in style.prompt. Names must be unique, ignoring case. Maximum 50 references total. Omit for no references.
 
-        Reference media for video generation.
+        Reference media for video generation. If you omit `model` or set it to `default`, the API selects a model that supports references.
 
         Supported models and reference media:
         * **`gemini-omni-1.2`**: Supports images, videos. Up to 10 references, including at most 3 videos.

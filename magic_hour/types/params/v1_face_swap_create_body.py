@@ -24,7 +24,7 @@ class V1FaceSwapCreateBody(typing_extensions.TypedDict):
 
     end_seconds: typing_extensions.Required[float]
     """
-    End time of your clip (seconds). Must be greater than start_seconds.
+    End time of your clip (seconds). Must be greater than start_seconds and no later than the end of the video.
     """
 
     height: typing_extensions.NotRequired[typing.Optional[int]]

@@ -38,7 +38,7 @@ res = client.v1.face_swap_photo.generate(
         "target_file_path": "/path/to/1234.png",
     },
     name="My Face Swap image",
-    resolution="1k",
+    resolution="640px",
     wait_for_completion=True,
     download_outputs=True,
     download_directory="."
@@ -59,7 +59,7 @@ res = await client.v1.face_swap_photo.generate(
         "target_file_path": "/path/to/1234.png",
     },
     name="My Face Swap image",
-    resolution="1k",
+    resolution="640px",
     wait_for_completion=True,
     download_outputs=True,
     download_directory="."
@@ -84,7 +84,7 @@ Create a face swap photo. Photos start at 10 credits. Cost depends on the select
 | `└─ source_file_path` |    ✗     | This is the image from which the face is extracted. The value is required if `face_swap_mode` is `all-faces`. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files). - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters. - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account. | `"api-assets/id/1234.png"`                                                                                                    |
 | `└─ target_file_path` |    ✓     | This is the image where the face from the source image will be placed. Use one of these [input file options](https://docs.magichour.ai/integration/inputs-and-outputs#input-files). - A direct file URL. The URL path must end in a supported extension. Keep any signed query parameters. - The `file_path` from a [completed upload](https://docs.magichour.ai/integration/inputs-and-outputs#upload-process) or a compatible [saved asset](https://docs.magichour.ai/integration/inputs-and-outputs#reuse-saved-assets) on the same account.                                        | `"api-assets/id/1234.png"`                                                                                                    |
 | `name`                |    ✗     | Give your image a custom name for easy identification.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | `"My Face Swap image"`                                                                                                        |
-| `resolution`          |    ✗     | 1k and higher require a paid account. Omit this field to keep the default resolution limit and flat rate.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | `"1k"`                                                                                                                        |
+| `resolution`          |    ✗     | 1k and higher require a paid account. Omit this field to keep the default resolution limit and flat rate.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | `"640px"`                                                                                                                     |
 
 #### Synchronous Client
 
@@ -100,7 +100,7 @@ res = client.v1.face_swap_photo.create(
         "target_file_path": "api-assets/id/1234.png",
     },
     name="My Face Swap image",
-    resolution="1k",
+    resolution="640px",
 )
 ```
 
@@ -118,7 +118,7 @@ res = await client.v1.face_swap_photo.create(
         "target_file_path": "api-assets/id/1234.png",
     },
     name="My Face Swap image",
-    resolution="1k",
+    resolution="640px",
 )
 ```
 

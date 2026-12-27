@@ -37,6 +37,9 @@ class VideoClient:
         audio: typing.Union[
             typing.Optional[bool], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        has_references: typing.Union[
+            typing.Optional[bool], type_utils.NotGiven
+        ] = type_utils.NOT_GIVEN,
         has_video_reference: typing.Union[
             typing.Optional[bool], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
@@ -64,6 +67,7 @@ class VideoClient:
 
         Args:
             audio: The `audio` of the create request. Used by `image-to-video`, `text-to-video`. Defaults to `false`.
+            has_references: Whether the create request sends `references`. If any is a video, set `has_video_reference` instead, which implies this and prices the video input. Used by `text-to-video`, where it can change the model that `default` selects. Defaults to `false`.
             has_video_reference: Whether any of the create request's `references` is a video. Used by `text-to-video`. Defaults to `false`.
             mode: The `style.mode` of the create request. Used by `character-replace`. Defaults to `replace`.
             model: The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration. For `ai-video-editor`, omit the model or pass `default` to price the plan default. For `character-replace`, omit the model to price `wan-animate`, the create request's default.
@@ -121,6 +125,14 @@ class VideoClient:
                 _query,
                 "audio",
                 to_encodable(item=audio, dump_with=bool),
+                style="form",
+                explode=True,
+            )
+        if not isinstance(has_references, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "has_references",
+                to_encodable(item=has_references, dump_with=bool),
                 style="form",
                 explode=True,
             )
@@ -199,6 +211,9 @@ class AsyncVideoClient:
         audio: typing.Union[
             typing.Optional[bool], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
+        has_references: typing.Union[
+            typing.Optional[bool], type_utils.NotGiven
+        ] = type_utils.NOT_GIVEN,
         has_video_reference: typing.Union[
             typing.Optional[bool], type_utils.NotGiven
         ] = type_utils.NOT_GIVEN,
@@ -226,6 +241,7 @@ class AsyncVideoClient:
 
         Args:
             audio: The `audio` of the create request. Used by `image-to-video`, `text-to-video`. Defaults to `false`.
+            has_references: Whether the create request sends `references`. If any is a video, set `has_video_reference` instead, which implies this and prices the video input. Used by `text-to-video`, where it can change the model that `default` selects. Defaults to `false`.
             has_video_reference: Whether any of the create request's `references` is a video. Used by `text-to-video`. Defaults to `false`.
             mode: The `style.mode` of the create request. Used by `character-replace`. Defaults to `replace`.
             model: The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration. For `ai-video-editor`, omit the model or pass `default` to price the plan default. For `character-replace`, omit the model to price `wan-animate`, the create request's default.
@@ -283,6 +299,14 @@ class AsyncVideoClient:
                 _query,
                 "audio",
                 to_encodable(item=audio, dump_with=bool),
+                style="form",
+                explode=True,
+            )
+        if not isinstance(has_references, type_utils.NotGiven):
+            encode_query_param(
+                _query,
+                "has_references",
+                to_encodable(item=has_references, dump_with=bool),
                 style="form",
                 explode=True,
             )

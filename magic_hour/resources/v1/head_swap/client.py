@@ -152,7 +152,7 @@ class HeadSwapClient:
                 "head_file_path": "api-assets/id/5678.png",
             },
             name="My Head Swap image",
-            resolution="1k",
+            resolution="640px",
         )
         ```
         """
@@ -306,7 +306,7 @@ class AsyncHeadSwapClient:
                 "head_file_path": "api-assets/id/5678.png",
             },
             name="My Head Swap image",
-            resolution="1k",
+            resolution="640px",
         )
         ```
         """
