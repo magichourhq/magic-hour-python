@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. Replace `/path/to/` paths with your local files for `generate`. For `create`, use file paths returned by uploads to the same account.
+
 <!-- CUSTOM DOCS START -->
 
 ### AI Video Editor Generate Workflow <a name="generate"></a>
@@ -48,11 +50,12 @@ res = client.v1.ai_video_editor.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_video_editor.generate(
+request = client.v1.ai_video_editor.generate(
     assets={"video_file_path": "/path/to/1234.mp4"},
     end_seconds=5.0,
     style={"prompt": "Change the car color to blue"},
@@ -64,6 +67,7 @@ res = await client.v1.ai_video_editor.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -118,11 +122,12 @@ res = client.v1.ai_video_editor.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_video_editor.create(
+request = client.v1.ai_video_editor.create(
     assets={"video_file_path": "api-assets/id/1234.mp4"},
     end_seconds=5.0,
     style={"prompt": "Change the car color to blue"},
@@ -131,6 +136,7 @@ res = await client.v1.ai_video_editor.create(
     resolution="480p",
     start_seconds=0.0,
 )
+res = asyncio.run(request)
 ```
 
 #### Response
