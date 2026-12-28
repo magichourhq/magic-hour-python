@@ -5,7 +5,9 @@ import os
 import pathlib
 import typing
 import typing_extensions
+from contextlib import contextmanager
 
+from anyio import to_thread
 from magic_hour.core import AsyncBaseClient, SyncBaseClient
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.resources.v1.files.upload_urls import (
@@ -20,6 +22,8 @@ from urllib.parse import urlparse
 
 
 logger = get_sdk_logger(__name__)
+_STREAM_UPLOAD_ABOVE = 32 * 1024 * 1024
+_UPLOAD_CHUNK_SIZE = 1024 * 1024
 
 
 def is_url(value: str) -> bool:
@@ -139,26 +143,24 @@ def _process_file_input(
     return file_path, file_to_upload, file_type, extension
 
 
+@contextmanager
 def _prepare_file_for_upload(
     file_path: typing.Union[str, None],
     file_to_upload: typing.Union[typing.BinaryIO, io.IOBase, None],
-) -> bytes:
-    """
-    Read file content for upload, handling both file paths and file-like objects.
-
-    Args:
-        file_path: Path to the file (if using file path)
-        file_to_upload: File-like object (if using file-like object)
-
-    Returns:
-        File content as bytes
-
-    Raises:
-        ValueError: If both or neither parameters are provided
-    """
+) -> typing.Iterator[typing.Union[bytes, io.BufferedReader]]:
     if file_path is not None:
         with open(file_path, "rb") as f:
-            return f.read()
+            size = os.fstat(f.fileno()).st_size
+            if size <= _STREAM_UPLOAD_ABOVE:
+                content = f.read(size + 1)
+                if len(content) > size:
+                    f.seek(0)
+                    yield f
+                    return
+            else:
+                logger.debug(f"Streaming {size} bytes to presigned URL...")
+                yield f
+                return
     else:
         if file_to_upload is None:
             raise ValueError("file_to_upload is None for file-like object case.")
@@ -168,7 +170,14 @@ def _prepare_file_for_upload(
         content = file_to_upload.read()
         if pos is not None and hasattr(file_to_upload, "seek"):
             file_to_upload.seek(pos)
-        return content
+
+    logger.debug(f"Uploading {len(content)} bytes to presigned URL...")
+    yield content
+
+
+async def _upload_chunks(source: io.BufferedReader) -> typing.AsyncIterator[bytes]:
+    while chunk := await to_thread.run_sync(source.read, _UPLOAD_CHUNK_SIZE):
+        yield chunk
 
 
 class FilesClient:
@@ -281,12 +290,8 @@ class FilesClient:
         logger.debug(f"Received upload URL, target path: {upload_info.file_path}")
 
         with httpx.Client(timeout=None) as client:
-            content = _prepare_file_for_upload(
-                file_path=file_path, file_to_upload=file_to_upload
-            )
-            logger.debug(f"Uploading {len(content)} bytes to presigned URL...")
-
-            upload_response = client.put(url=upload_info.upload_url, content=content)
+            with _prepare_file_for_upload(file_path, file_to_upload) as content:
+                upload_response = client.put(url=upload_info.upload_url, content=content)
             upload_response.raise_for_status()
 
         logger.debug(f"Upload complete: {upload_info.file_path}")
@@ -393,14 +398,17 @@ class AsyncFilesClient:
         logger.debug(f"Received upload URL, target path: {upload_info.file_path}")
 
         async with httpx.AsyncClient(timeout=None) as client:
-            content = _prepare_file_for_upload(
-                file_path=file_path, file_to_upload=file_to_upload
-            )
-            logger.debug(f"Uploading {len(content)} bytes to presigned URL...")
-
-            upload_response = await client.put(
-                url=upload_info.upload_url, content=content
-            )
+            with _prepare_file_for_upload(file_path, file_to_upload) as content:
+                if isinstance(content, io.BufferedReader):
+                    upload_response = await client.put(
+                        url=upload_info.upload_url,
+                        content=_upload_chunks(content),
+                        headers={"Content-Length": str(os.fstat(content.fileno()).st_size)},
+                    )
+                else:
+                    upload_response = await client.put(
+                        url=upload_info.upload_url, content=content
+                    )
             upload_response.raise_for_status()
 
         logger.debug(f"Upload complete: {upload_info.file_path}")
