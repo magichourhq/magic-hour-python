@@ -73,6 +73,7 @@ class BodySwapClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         person_file_path = assets["person_file_path"]
@@ -207,6 +208,7 @@ class AsyncBodySwapClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         person_file_path = assets["person_file_path"]

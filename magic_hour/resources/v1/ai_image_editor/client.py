@@ -112,6 +112,7 @@ class AiImageEditorClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         if "image_file_path" in assets:
@@ -455,6 +456,7 @@ class AsyncAiImageEditorClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         if "image_file_path" in assets:

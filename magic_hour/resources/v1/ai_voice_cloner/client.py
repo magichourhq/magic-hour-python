@@ -70,6 +70,7 @@ class AiVoiceClonerClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         audio_file_path = assets["audio_file_path"]
@@ -203,6 +204,7 @@ class AsyncAiVoiceClonerClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         audio_file_path = assets["audio_file_path"]

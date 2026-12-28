@@ -70,6 +70,7 @@ class AiClothesChangerClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         garment_file_path = assets["garment_file_path"]
@@ -197,6 +198,7 @@ class AsyncAiClothesChangerClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         garment_file_path = assets["garment_file_path"]

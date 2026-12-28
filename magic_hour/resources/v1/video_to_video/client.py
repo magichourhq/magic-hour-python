@@ -101,6 +101,7 @@ class VideoToVideoClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         # Upload video file if video_source is "file" and video_file_path is provided
@@ -326,6 +327,7 @@ class AsyncVideoToVideoClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         # Upload video file if video_source is "file" and video_file_path is provided

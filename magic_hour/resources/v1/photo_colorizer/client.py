@@ -66,6 +66,7 @@ class PhotoColorizerClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         image_file_path = assets["image_file_path"]
@@ -183,6 +184,7 @@ class AsyncPhotoColorizerClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         image_file_path = assets["image_file_path"]

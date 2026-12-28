@@ -75,6 +75,7 @@ class FaceSwapPhotoClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         # Upload source image file if present
@@ -88,6 +89,9 @@ class FaceSwapPhotoClient:
 
         # Upload face mappings if present
         if "face_mappings" in assets and assets["face_mappings"]:
+            assets["face_mappings"] = [
+                face_mapping.copy() for face_mapping in assets["face_mappings"]
+            ]
             for face_mapping in assets["face_mappings"]:
                 if "new_face" in face_mapping and face_mapping["new_face"]:
                     new_face_file_path = face_mapping["new_face"]
@@ -228,6 +232,7 @@ class AsyncFaceSwapPhotoClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         # Upload source image file if present
@@ -245,6 +250,9 @@ class AsyncFaceSwapPhotoClient:
 
         # Upload face mappings if present
         if "face_mappings" in assets and assets["face_mappings"]:
+            assets["face_mappings"] = [
+                face_mapping.copy() for face_mapping in assets["face_mappings"]
+            ]
             for face_mapping in assets["face_mappings"]:
                 if "new_face" in face_mapping and face_mapping["new_face"]:
                     new_face_file_path = face_mapping["new_face"]

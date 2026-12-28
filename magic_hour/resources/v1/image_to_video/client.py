@@ -126,6 +126,7 @@ class ImageToVideoClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         # Upload image file
@@ -481,6 +482,7 @@ class AsyncImageToVideoClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         # Upload image file

@@ -105,6 +105,7 @@ class AiVideoEditorClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         video_file_path = assets["video_file_path"]
@@ -336,6 +337,7 @@ class AsyncAiVideoEditorClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         video_file_path = assets["video_file_path"]

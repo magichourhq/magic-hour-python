@@ -97,6 +97,7 @@ class LipSyncClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         # Upload audio file (always required)
@@ -309,6 +310,7 @@ class AsyncLipSyncClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         # Upload audio file (always required)

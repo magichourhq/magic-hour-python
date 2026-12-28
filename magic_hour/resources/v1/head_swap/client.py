@@ -79,6 +79,7 @@ class HeadSwapClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = FilesClient(base_client=self._base_client)
 
         body_file_path = assets["body_file_path"]
@@ -233,6 +234,7 @@ class AsyncHeadSwapClient:
         ```
         """
 
+        assets = assets.copy()
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         body_file_path = assets["body_file_path"]
