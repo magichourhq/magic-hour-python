@@ -12,11 +12,13 @@ Turn an uploaded video into a completed video project, so it can be downloaded a
 
 | Parameter            | Required | Description                                                                      | Example                                                      |
 | -------------------- | :------: | -------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `assets`             |    ✓     |                                                                                  | `{"image_file_path": "string", "video_file_path": "string"}` |
-| `└─ image_file_path` |    ✓     | Poster image shown for the video. The file_path returned by the upload urls API. | `"string"`                                                   |
-| `└─ video_file_path` |    ✓     | Video to import. The file_path returned by the upload urls API.                  | `"string"`                                                   |
+| `assets`             |    ✓     |                                                                                  | `{"image_file_path": "api-assets/id/1234.png", "video_file_path": "api-assets/id/1234.mp4"}` |
+| `└─ image_file_path` |    ✓     | Poster image shown for the video. The file_path returned by the upload urls API. | `"api-assets/id/1234.png"`                                                   |
+| `└─ video_file_path` |    ✓     | Video to import. The file_path returned by the upload urls API.                  | `"api-assets/id/1234.mp4"`                                                   |
 | `end_seconds`        |    ✓     | End time of your clip (seconds). Must be greater than start_seconds.             | `5.0`                                                        |
 | `name`               |    ✗     | Give your video a custom name for easy identification.                           | `"My Video Import video"`                                    |
+
+Set `API_TOKEN` to your Magic Hour API key. Place `poster.png` and a video at least five seconds long named `video.mp4` in the current directory. Run one of the examples below. Each uploads both files and imports the video using the two returned paths.
 
 #### Synchronous Client
 
@@ -26,7 +28,10 @@ from os import getenv
 
 client = Client(token=getenv("API_TOKEN"))
 res = client.v1.video_import.create(
-    assets={"image_file_path": "string", "video_file_path": "string"},
+    assets={
+        "image_file_path": client.v1.files.upload_file("poster.png"),
+        "video_file_path": client.v1.files.upload_file("video.mp4"),
+    },
     end_seconds=5.0,
     name="My Video Import video",
 )
@@ -35,15 +40,24 @@ res = client.v1.video_import.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
-client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.video_import.create(
-    assets={"image_file_path": "string", "video_file_path": "string"},
-    end_seconds=5.0,
-    name="My Video Import video",
-)
+
+async def main():
+    client = AsyncClient(token=getenv("API_TOKEN"))
+    return await client.v1.video_import.create(
+        assets={
+            "image_file_path": await client.v1.files.upload_file("poster.png"),
+            "video_file_path": await client.v1.files.upload_file("video.mp4"),
+        },
+        end_seconds=5.0,
+        name="My Video Import video",
+    )
+
+
+res = asyncio.run(main())
 ```
 
 #### Response

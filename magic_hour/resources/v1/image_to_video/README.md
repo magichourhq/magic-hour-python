@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. The examples use a public portrait as the first frame and a street scene as the last frame.
+
 <!-- CUSTOM DOCS START -->
 
 ### Image To Video Generate Workflow <a name="generate"></a>
@@ -33,8 +35,8 @@ from os import getenv
 client = Client(token=getenv("API_TOKEN"))
 res = client.v1.image_to_video.generate(
     assets={
-        "end_image_file_path": "/path/to/1234.png",
-        "image_file_path": "/path/to/1234.png",
+        "end_image_file_path": "https://d28dkohlqf5vwj.cloudfront.net/models/seedream-5-flash/neon-street.jpg",
+        "image_file_path": "https://d28dkohlqf5vwj.cloudfront.net/models/flux-2-klein/street-portrait.jpg",
     },
     end_seconds=5.0,
     audio=True,
@@ -50,14 +52,15 @@ res = client.v1.image_to_video.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.image_to_video.generate(
+request = client.v1.image_to_video.generate(
     assets={
-        "end_image_file_path": "/path/to/1234.png",
-        "image_file_path": "/path/to/1234.png",
+        "end_image_file_path": "https://d28dkohlqf5vwj.cloudfront.net/models/seedream-5-flash/neon-street.jpg",
+        "image_file_path": "https://d28dkohlqf5vwj.cloudfront.net/models/flux-2-klein/street-portrait.jpg",
     },
     end_seconds=5.0,
     audio=True,
@@ -68,6 +71,7 @@ res = await client.v1.image_to_video.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -112,8 +116,8 @@ from os import getenv
 client = Client(token=getenv("API_TOKEN"))
 res = client.v1.image_to_video.create(
     assets={
-        "end_image_file_path": "api-assets/id/1234.png",
-        "image_file_path": "api-assets/id/1234.png",
+        "end_image_file_path": "https://d28dkohlqf5vwj.cloudfront.net/models/seedream-5-flash/neon-street.jpg",
+        "image_file_path": "https://d28dkohlqf5vwj.cloudfront.net/models/flux-2-klein/street-portrait.jpg",
     },
     end_seconds=5.0,
     audio=True,
@@ -126,14 +130,15 @@ res = client.v1.image_to_video.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.image_to_video.create(
+request = client.v1.image_to_video.create(
     assets={
-        "end_image_file_path": "api-assets/id/1234.png",
-        "image_file_path": "api-assets/id/1234.png",
+        "end_image_file_path": "https://d28dkohlqf5vwj.cloudfront.net/models/seedream-5-flash/neon-street.jpg",
+        "image_file_path": "https://d28dkohlqf5vwj.cloudfront.net/models/flux-2-klein/street-portrait.jpg",
     },
     end_seconds=5.0,
     audio=True,
@@ -141,6 +146,7 @@ res = await client.v1.image_to_video.create(
     name="My Image to Video video",
     resolution="480p",
 )
+res = asyncio.run(request)
 ```
 
 #### Response

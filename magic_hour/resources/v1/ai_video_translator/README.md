@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Save a video with at least five seconds of speech as `video.mp4` in the directory where you run the example.
+
 <!-- CUSTOM DOCS START -->
 
 ### Generate video translation <a name="generate"></a>
@@ -10,10 +12,11 @@
 
 ```python
 from magic_hour import Client
+from os import getenv
 
-client = Client(token="YOUR_API_TOKEN")
+client = Client(token=getenv("API_TOKEN"))
 res = client.v1.ai_video_translator.generate(
-    assets={"video_file_path": "/path/to/video.mp4"},
+    assets={"video_file_path": "video.mp4"},
     end_seconds=5.0,
     target_language="Spanish",
     start_seconds=0.0,
@@ -50,7 +53,7 @@ from os import getenv
 
 client = Client(token=getenv("API_TOKEN"))
 res = client.v1.ai_video_translator.create(
-    assets={"video_file_path": "api-assets/id/1234.mp4"},
+    assets={"video_file_path": client.v1.files.upload_file("video.mp4")},
     end_seconds=5.0,
     target_language="Spanish",
     name="My Video Translator video",
@@ -62,18 +65,24 @@ res = client.v1.ai_video_translator.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
-client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_video_translator.create(
-    assets={"video_file_path": "api-assets/id/1234.mp4"},
-    end_seconds=5.0,
-    target_language="Spanish",
-    name="My Video Translator video",
-    resolution="480p",
-    start_seconds=0.0,
-)
+
+async def main():
+    client = AsyncClient(token=getenv("API_TOKEN"))
+    return await client.v1.ai_video_translator.create(
+        assets={"video_file_path": await client.v1.files.upload_file("video.mp4")},
+        end_seconds=5.0,
+        target_language="Spanish",
+        name="My Video Translator video",
+        resolution="480p",
+        start_seconds=0.0,
+    )
+
+
+res = asyncio.run(main())
 ```
 
 #### Response
