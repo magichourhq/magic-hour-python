@@ -1,6 +1,7 @@
 import os
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Union, List
+from typing import BinaryIO, Iterator, List, Union
 from urllib.parse import urlparse
 import httpx
 from magic_hour.types import models
@@ -21,7 +22,8 @@ def _compute_download_path(
     return filename
 
 
-def _save_download(content: bytes, download_path: str) -> str:
+@contextmanager
+def _open_download(download_path: str) -> Iterator[BinaryIO]:
     path = Path(download_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     candidate = download_path
@@ -29,13 +31,16 @@ def _save_download(content: bytes, download_path: str) -> str:
     while True:
         try:
             file = open(candidate, "xb")
+            break
         except FileExistsError:
             suffix += 1
             candidate = str(path.with_name(f"{path.stem}_{suffix}{path.suffix}"))
-            continue
+    try:
         with file:
-            file.write(content)
-        return candidate
+            yield file
+    except BaseException:
+        Path(candidate).unlink(missing_ok=True)
+        raise
 
 
 def download_files_sync(
@@ -49,16 +54,21 @@ def download_files_sync(
     downloaded_paths: List[str] = []
 
     for download in downloads:
-        with httpx.Client() as http_client:
-            download_response = http_client.get(download.url)
+        with (
+            httpx.Client() as http_client,
+            http_client.stream("GET", download.url) as download_response,
+        ):
             download_response.raise_for_status()
 
             download_path = _compute_download_path(
                 download.url, download_directory=download_directory
             )
 
-            download_path = _save_download(download_response.content, download_path)
+            with _open_download(download_path) as file:
+                for chunk in download_response.iter_bytes():
+                    file.write(chunk)
 
+            download_path = file.name
             downloaded_paths.append(download_path)
 
             logger.info(f"Downloaded file saved as: {download_path}")
@@ -77,16 +87,21 @@ async def download_files_async(
     downloaded_paths: List[str] = []
 
     for download in downloads:
-        async with httpx.AsyncClient() as http_client:
-            download_response = await http_client.get(download.url)
+        async with (
+            httpx.AsyncClient() as http_client,
+            http_client.stream("GET", download.url) as download_response,
+        ):
             download_response.raise_for_status()
 
             download_path = _compute_download_path(
                 download.url, download_directory=download_directory
             )
 
-            download_path = _save_download(download_response.content, download_path)
+            with _open_download(download_path) as file:
+                async for chunk in download_response.aiter_bytes():
+                    file.write(chunk)
 
+            download_path = file.name
             downloaded_paths.append(download_path)
 
             logger.info(f"Downloaded file saved as: {download_path}")
