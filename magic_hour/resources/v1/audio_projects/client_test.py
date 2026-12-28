@@ -2,9 +2,10 @@ import asyncio
 import datetime
 import pytest
 import httpx
+from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Generator, Literal, Union, List
+from typing import Any, AsyncIterator, Generator, Iterator, Literal, Union, List
 from unittest.mock import Mock, AsyncMock
 
 from magic_hour.types import models
@@ -146,8 +147,9 @@ def test_check_result_download_outputs(
         def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
             pass
 
-        def get(self, url: str) -> httpx.Response:
-            return mock_response
+        @contextmanager
+        def stream(self, method: str, url: str) -> Iterator[httpx.Response]:
+            yield mock_response
 
     monkeypatch.setattr(httpx, "Client", MockClient)
 
@@ -378,8 +380,9 @@ async def test_async_check_result_download_outputs(
         async def __aexit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
             pass
 
-        async def get(self, url: str) -> httpx.Response:
-            return mock_response
+        @asynccontextmanager
+        async def stream(self, method: str, url: str) -> AsyncIterator[httpx.Response]:
+            yield mock_response
 
     monkeypatch.setattr(httpx, "AsyncClient", MockAsyncClient)
 
