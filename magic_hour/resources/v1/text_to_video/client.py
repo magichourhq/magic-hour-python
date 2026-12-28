@@ -226,6 +226,8 @@ class TextToVideoClient:
 
         Generate a video from a text prompt. A prompt-only request needs `style.prompt` and `end_seconds`. Some models also support media `references`.
 
+        Sign in to [run a sample in the API Playground](https://magichour.ai/developer?tab=playground&tool=text-to-video&ref=docs-api-reference-playground&utm_source=docs&utm_medium=referral&utm_campaign=api-reference) without an API key. Running the sample uses credits.
+
         Use the returned `id` to [check the project](https://docs.magichour.ai/api-reference/video-projects/get-video-details) until its status is `complete`, then get the result from `downloads`.
 
         Credits are charged when the job is queued (`credits_charged` in the response). Failed jobs are refunded.
@@ -255,7 +257,7 @@ class TextToVideoClient:
         * **`wan-2.2`**: Supports 9:16, 16:9, 1:1.
         * **`wan-3.0`**: Supports 16:9, 9:16, 1:1.
 
-            audio: Whether to include audio in the video. Defaults to `false` if not specified.
+            audio: Set to `true` to generate sound. For current model names, audio defaults to `false` even if `style.prompt` includes dialogue.
 
         Audio support varies by model:
         * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio
@@ -612,6 +614,8 @@ class AsyncTextToVideoClient:
 
         Generate a video from a text prompt. A prompt-only request needs `style.prompt` and `end_seconds`. Some models also support media `references`.
 
+        Sign in to [run a sample in the API Playground](https://magichour.ai/developer?tab=playground&tool=text-to-video&ref=docs-api-reference-playground&utm_source=docs&utm_medium=referral&utm_campaign=api-reference) without an API key. Running the sample uses credits.
+
         Use the returned `id` to [check the project](https://docs.magichour.ai/api-reference/video-projects/get-video-details) until its status is `complete`, then get the result from `downloads`.
 
         Credits are charged when the job is queued (`credits_charged` in the response). Failed jobs are refunded.
@@ -641,7 +645,7 @@ class AsyncTextToVideoClient:
         * **`wan-2.2`**: Supports 9:16, 16:9, 1:1.
         * **`wan-3.0`**: Supports 16:9, 9:16, 1:1.
 
-            audio: Whether to include audio in the video. Defaults to `false` if not specified.
+            audio: Set to `true` to generate sound. For current model names, audio defaults to `false` even if `style.prompt` includes dialogue.
 
         Audio support varies by model:
         * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio

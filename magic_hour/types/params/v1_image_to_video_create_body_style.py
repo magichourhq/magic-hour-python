@@ -19,7 +19,7 @@ class V1ImageToVideoCreateBodyStyle(typing_extensions.TypedDict):
 
     prompt: typing_extensions.NotRequired[str]
     """
-    The prompt used for the video. Maximum length depends on the model that runs, in characters:
+    Describe the scene. For dialogue or narration, choose a model that supports audio and set `"audio": true` at the top level. The model determines the character limit.
     
     * **`gemini-omni-1.2`**: 10000 characters.
     * **`happywan`**: 10000 characters.

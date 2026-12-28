@@ -31,7 +31,7 @@ def test_create_200_success_all_params() -> None:
             "image_file_path": "string",
             "image_file_paths": [
                 "api-assets/id/1234.png",
-                "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+                "saved-items/id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
             ],
         },
         style={"model": "Nano Banana", "prompt": "Give me sunglasses"},
@@ -77,7 +77,7 @@ async def test_await_create_200_success_all_params() -> None:
             "image_file_path": "string",
             "image_file_paths": [
                 "api-assets/id/1234.png",
-                "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+                "saved-items/id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
             ],
         },
         style={"model": "Nano Banana", "prompt": "Give me sunglasses"},

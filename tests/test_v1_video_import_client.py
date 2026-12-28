@@ -27,7 +27,10 @@ def test_create_200_success_all_params() -> None:
     # tests calling sync method with example data
     client = Client(token="API_TOKEN", environment=Environment.MOCK_SERVER)
     response = client.v1.video_import.create(
-        assets={"image_file_path": "string", "video_file_path": "string"},
+        assets={
+            "image_file_path": "api-assets/id/1234.png",
+            "video_file_path": "api-assets/id/1234.mp4",
+        },
         end_seconds=5.0,
         name="My Video Import video",
     )
@@ -63,7 +66,10 @@ async def test_await_create_200_success_all_params() -> None:
     # tests calling async method with example data
     client = AsyncClient(token="API_TOKEN", environment=Environment.MOCK_SERVER)
     response = await client.v1.video_import.create(
-        assets={"image_file_path": "string", "video_file_path": "string"},
+        assets={
+            "image_file_path": "api-assets/id/1234.png",
+            "video_file_path": "api-assets/id/1234.mp4",
+        },
         end_seconds=5.0,
         name="My Video Import video",
     )

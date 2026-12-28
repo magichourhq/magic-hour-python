@@ -17,14 +17,24 @@ The response array will match the order of items in the request body.
 
 > Note: `gif` is only supported for face swap API `video_file_path` field.
 
-Once you receive an upload URL, send a `PUT` request to upload the file directly.
+To upload an MP4 with `PUT`, run this in Bash from the folder containing `video.mp4`. At the prompt, paste the full `upload_url` for that video, including its query string, without quotes. The URL authorizes the upload. Keep it private and omit your API key.
 
-Example:
+```bash
+(
+  IFS= read -rsp "Paste upload_url: " upload_url || exit 1
+  printf '\n' >&2
+  status=$(curl --disable --silent --show-error --globoff --proto '=https' \
+    --upload-file video.mp4 --output /dev/null --write-out '%{http_code}' \
+    --url "$upload_url") || exit 1
+  if [[ "$status" != 2?? ]]; then
+    echo "Upload failed (HTTP $status)" >&2
+    exit 1
+  fi
+  echo "Upload complete"
+)
+```
 
-```
-curl -X PUT --data-binary '@/path/to/file/video.mp4' \
-  "https://videos.magichour.ai/api-assets/id/video.mp4?<auth params from the API response>"
-```
+After the upload succeeds, use the `file_path` from the same response item as your project input.
 
 **API Endpoint**: `POST /v1/files/upload-urls`
 

@@ -3,7 +3,7 @@ import pydantic
 
 class V1VideoProjectsGetResponseDownloadsItem(pydantic.BaseModel):
     """
-    The download url and expiration date of the image project
+    The download URL and expiration date of the video project
     """
 
     model_config = pydantic.ConfigDict(

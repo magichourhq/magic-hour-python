@@ -224,16 +224,24 @@ class ImageToVideoClient:
 
         Animate a starting image. Set `assets.image_file_path` to a direct image file URL or the `file_path` from [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls). Set `end_seconds` for the clip length and use `style.prompt` to guide the motion. For models that support an end frame, set `assets.end_image_file_path` to the final image.
 
+        Sign in to [run a sample in the API Playground](https://magichour.ai/developer?tab=playground&tool=image-to-video&ref=docs-api-reference-playground&utm_source=docs&utm_medium=referral&utm_campaign=api-reference) without an API key. Running the sample uses credits.
+
         Use the returned `id` to [check the project](https://docs.magichour.ai/api-reference/video-projects/get-video-details) until its status is `complete`, then get the result from `downloads`.
 
         Credits are charged when the job is queued (`credits_charged` in the response). Failed jobs are refunded.
+
+        ### Plan a 60-second landscape clip
+
+        Start with a 16:9 image and set `model` to `ltx-2.5`, `end_seconds` to `60`, and `resolution` to `1080p`. One job uses 4320 credits and requires Creator-level access.
+
+        The 1080p setting delivers a 1920 × 1080 video for a 16:9 source. LTX-2.5 generates at a lower resolution and upscales during export, so this setting cannot meet a native 1080p requirement.
 
         See [Image-to-Video](https://magichour.ai/products/image-to-video) for examples.
 
         POST /v1/image-to-video
 
         Args:
-            audio: Whether to include audio in the video. Defaults to `false` if not specified.
+            audio: Set to `true` to generate sound. For current model names, audio defaults to `false` even if `style.prompt` includes dialogue.
 
         Audio support varies by model:
         * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio
@@ -579,16 +587,24 @@ class AsyncImageToVideoClient:
 
         Animate a starting image. Set `assets.image_file_path` to a direct image file URL or the `file_path` from [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls). Set `end_seconds` for the clip length and use `style.prompt` to guide the motion. For models that support an end frame, set `assets.end_image_file_path` to the final image.
 
+        Sign in to [run a sample in the API Playground](https://magichour.ai/developer?tab=playground&tool=image-to-video&ref=docs-api-reference-playground&utm_source=docs&utm_medium=referral&utm_campaign=api-reference) without an API key. Running the sample uses credits.
+
         Use the returned `id` to [check the project](https://docs.magichour.ai/api-reference/video-projects/get-video-details) until its status is `complete`, then get the result from `downloads`.
 
         Credits are charged when the job is queued (`credits_charged` in the response). Failed jobs are refunded.
+
+        ### Plan a 60-second landscape clip
+
+        Start with a 16:9 image and set `model` to `ltx-2.5`, `end_seconds` to `60`, and `resolution` to `1080p`. One job uses 4320 credits and requires Creator-level access.
+
+        The 1080p setting delivers a 1920 × 1080 video for a 16:9 source. LTX-2.5 generates at a lower resolution and upscales during export, so this setting cannot meet a native 1080p requirement.
 
         See [Image-to-Video](https://magichour.ai/products/image-to-video) for examples.
 
         POST /v1/image-to-video
 
         Args:
-            audio: Whether to include audio in the video. Defaults to `false` if not specified.
+            audio: Set to `true` to generate sound. For current model names, audio defaults to `false` even if `style.prompt` includes dialogue.
 
         Audio support varies by model:
         * **`gemini-omni-1.2`**: Toggle-able: no additional credits for audio
