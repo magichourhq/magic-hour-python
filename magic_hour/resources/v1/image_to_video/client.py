@@ -134,6 +134,12 @@ class ImageToVideoClient:
         image_file_path = assets["image_file_path"]
         assets["image_file_path"] = file_client.upload_file(file=image_file_path)
 
+        end_image_file_path = assets.get("end_image_file_path")
+        if end_image_file_path:
+            assets["end_image_file_path"] = file_client.upload_file(
+                file=end_image_file_path
+            )
+
         create_response = self.create(
             assets=assets,
             end_seconds=end_seconds,
@@ -489,6 +495,12 @@ class AsyncImageToVideoClient:
         # Upload image file
         image_file_path = assets["image_file_path"]
         assets["image_file_path"] = await file_client.upload_file(file=image_file_path)
+
+        end_image_file_path = assets.get("end_image_file_path")
+        if end_image_file_path:
+            assets["end_image_file_path"] = await file_client.upload_file(
+                file=end_image_file_path
+            )
 
         create_response = await self.create(
             assets=assets,

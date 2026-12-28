@@ -73,6 +73,12 @@ class ImageBackgroundRemoverClient:
         image_file_path = assets["image_file_path"]
         assets["image_file_path"] = file_client.upload_file(file=image_file_path)
 
+        background_image_file_path = assets.get("background_image_file_path")
+        if background_image_file_path:
+            assets["background_image_file_path"] = file_client.upload_file(
+                file=background_image_file_path
+            )
+
         create_response = self.create(
             assets=assets, name=name, request_options=request_options
         )
@@ -193,6 +199,12 @@ class AsyncImageBackgroundRemoverClient:
 
         image_file_path = assets["image_file_path"]
         assets["image_file_path"] = await file_client.upload_file(file=image_file_path)
+
+        background_image_file_path = assets.get("background_image_file_path")
+        if background_image_file_path:
+            assets["background_image_file_path"] = await file_client.upload_file(
+                file=background_image_file_path
+            )
 
         create_response = await self.create(
             assets=assets, name=name, request_options=request_options
