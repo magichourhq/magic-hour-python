@@ -58,10 +58,17 @@ print(f"Status: {response.status}")
 print(f"Downloaded files: {response.downloaded_paths}")
 ```
 
-Run it. The video is saved in the current directory:
+Run this in Bash. It uses your exported `API_TOKEN` or prompts for your key without displaying it. This creates a video, uses credits, and saves the video in the current directory.
 
-```sh
-API_TOKEN="your-api-key" python quickstart.py
+```bash
+(
+  if [ -z "${API_TOKEN:-}" ]; then
+    printf 'Magic Hour API key: ' >&2
+    IFS= read -rs API_TOKEN
+    printf '\n' >&2
+  fi
+  API_TOKEN="${API_TOKEN:?An API key is required}" python quickstart.py
+)
 ```
 
 ### Asynchronous Client Usage
