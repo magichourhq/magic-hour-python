@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script.
+
 ### Create checkout <a name="create"></a>
 
 Create a Stripe Checkout link for the account that owns the API key. Nothing is charged until the checkout is completed in a browser.
@@ -31,13 +33,15 @@ res = client.v1.account.checkout.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.account.checkout.create(
+request = client.v1.account.checkout.create(
     type_="credit_pack", credit_shortfall=150.0, pack_count=3
 )
+res = asyncio.run(request)
 ```
 
 #### Response

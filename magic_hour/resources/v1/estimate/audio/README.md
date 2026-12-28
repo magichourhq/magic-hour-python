@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script.
+
 ### Estimate audio credits <a name="list"></a>
 
 Get the credits an audio create request charges. Pass `tool` and the required field for that tool. For `ai-voice-generator` and `ai-voice-cloner`, pass `character_count` (1 to 10,000). For `ai-music-generator`, pass `duration` in seconds (15 to 300). Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
@@ -29,13 +31,15 @@ res = client.v1.estimate.audio.list(tool="ai-voice-generator", character_count=1
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.estimate.audio.list(
+request = client.v1.estimate.audio.list(
     tool="ai-voice-generator", character_count=120
 )
+res = asyncio.run(request)
 ```
 
 #### Response

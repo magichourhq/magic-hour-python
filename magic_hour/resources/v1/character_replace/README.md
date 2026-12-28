@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. Replace `/path/to/` paths with your local files for `generate`. For `create`, use file paths returned by uploads to the same account.
+
 <!-- CUSTOM DOCS START -->
 
 ### Character Replace Generate Workflow <a name="generate"></a>
@@ -51,11 +53,12 @@ res = client.v1.character_replace.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.character_replace.generate(
+request = client.v1.character_replace.generate(
     assets={
         "image_file_path": "/path/to/5678.png",
         "video_file_path": "/path/to/1234.mp4",
@@ -70,6 +73,7 @@ res = await client.v1.character_replace.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -122,11 +126,12 @@ res = client.v1.character_replace.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.character_replace.create(
+request = client.v1.character_replace.create(
     assets={
         "image_file_path": "api-assets/id/5678.png",
         "video_file_path": "api-assets/id/1234.mp4",
@@ -138,6 +143,7 @@ res = await client.v1.character_replace.create(
     start_seconds=0.0,
     style={"mode": "replace", "selection_mode": "auto"},
 )
+res = asyncio.run(request)
 ```
 
 #### Response

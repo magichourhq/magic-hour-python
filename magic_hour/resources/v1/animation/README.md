@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. Replace `/path/to/` paths with your local files for `generate`. For `create`, use file paths returned by uploads to the same account.
+
 <!-- CUSTOM DOCS START -->
 
 ### Animation Generate Workflow <a name="generate"></a>
@@ -59,11 +61,12 @@ res = client.v1.animation.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.animation.generate(
+request = client.v1.animation.generate(
     assets={
         "audio_file_path": "/path/to/1234.mp3",
         "audio_source": "file",
@@ -86,6 +89,7 @@ res = await client.v1.animation.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -150,11 +154,12 @@ res = client.v1.animation.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.animation.create(
+request = client.v1.animation.create(
     assets={
         "audio_file_path": "api-assets/id/1234.mp3",
         "audio_source": "file",
@@ -174,6 +179,7 @@ res = await client.v1.animation.create(
     width=512,
     name="My Animation video",
 )
+res = asyncio.run(request)
 ```
 
 #### Response

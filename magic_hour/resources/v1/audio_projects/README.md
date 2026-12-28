@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. Replace `cuid-example` with your project ID. Only run `delete` for a project you want to remove.
+
 <!-- CUSTOM DOCS START -->
 
 ### Check results <a name="check-result"></a>
@@ -36,16 +38,18 @@ res = client.v1.audio_projects.check_result(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.audio_projects.check_result(
+request = client.v1.audio_projects.check_result(
   id="cuid-example",
   wait_for_completion=True,
   download_outputs=True,
   download_directory=".",
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -75,11 +79,13 @@ res = client.v1.audio_projects.delete(id="cuid-example")
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.audio_projects.delete(id="cuid-example")
+request = client.v1.audio_projects.delete(id="cuid-example")
+res = asyncio.run(request)
 ```
 
 ### Get audio details <a name="get"></a>
@@ -116,11 +122,13 @@ res = client.v1.audio_projects.get(id="cuid-example")
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.audio_projects.get(id="cuid-example")
+request = client.v1.audio_projects.get(id="cuid-example")
+res = asyncio.run(request)
 ```
 
 #### Response
