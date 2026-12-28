@@ -1,3 +1,4 @@
+import copy
 import typing
 import typing_extensions
 
@@ -112,7 +113,7 @@ class AiImageEditorClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         if "image_file_path" in assets:
@@ -456,7 +457,7 @@ class AsyncAiImageEditorClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         if "image_file_path" in assets:

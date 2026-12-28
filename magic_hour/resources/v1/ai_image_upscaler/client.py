@@ -1,3 +1,4 @@
+import copy
 import typing
 
 from magic_hour.core import (
@@ -75,7 +76,7 @@ class AiImageUpscalerClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         image_file_path = assets["image_file_path"]
@@ -220,7 +221,7 @@ class AsyncAiImageUpscalerClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         image_file_path = assets["image_file_path"]

@@ -1,3 +1,4 @@
+import copy
 import typing
 import typing_extensions
 
@@ -97,7 +98,7 @@ class LipSyncClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         # Upload audio file (always required)
@@ -310,7 +311,7 @@ class AsyncLipSyncClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         # Upload audio file (always required)

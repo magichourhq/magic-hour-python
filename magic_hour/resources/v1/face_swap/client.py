@@ -1,3 +1,4 @@
+import copy
 import typing
 import typing_extensions
 
@@ -92,7 +93,7 @@ class FaceSwapClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         # Upload image file if provided (required for all-faces mode)
@@ -112,7 +113,7 @@ class FaceSwapClient:
         # Upload face mappings if present
         if "face_mappings" in assets and assets["face_mappings"]:
             assets["face_mappings"] = [
-                face_mapping.copy() for face_mapping in assets["face_mappings"]
+                copy.copy(face_mapping) for face_mapping in assets["face_mappings"]
             ]
             for face_mapping in assets["face_mappings"]:
                 if "new_face" in face_mapping and face_mapping["new_face"]:
@@ -309,7 +310,7 @@ class AsyncFaceSwapClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         # Upload image file if provided (required for all-faces mode)
@@ -333,7 +334,7 @@ class AsyncFaceSwapClient:
         # Upload face mappings if present
         if "face_mappings" in assets and assets["face_mappings"]:
             assets["face_mappings"] = [
-                face_mapping.copy() for face_mapping in assets["face_mappings"]
+                copy.copy(face_mapping) for face_mapping in assets["face_mappings"]
             ]
             for face_mapping in assets["face_mappings"]:
                 if "new_face" in face_mapping and face_mapping["new_face"]:

@@ -1,3 +1,4 @@
+import copy
 import typing
 import typing_extensions
 
@@ -88,7 +89,7 @@ class AudioToVideoClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         audio_file_path = assets["audio_file_path"]
@@ -286,7 +287,7 @@ class AsyncAudioToVideoClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         audio_file_path = assets["audio_file_path"]

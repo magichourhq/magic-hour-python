@@ -1,3 +1,4 @@
+import copy
 import typing
 import typing_extensions
 
@@ -79,7 +80,7 @@ class HeadSwapClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         body_file_path = assets["body_file_path"]
@@ -234,7 +235,7 @@ class AsyncHeadSwapClient:
         ```
         """
 
-        assets = assets.copy()
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         body_file_path = assets["body_file_path"]
