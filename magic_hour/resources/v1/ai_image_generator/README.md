@@ -70,6 +70,8 @@ res = await client.v1.ai_image_generator.generate(
 
 Create an AI image with advanced model selection and quality controls.
 
+Sign in to [run a sample in the API Playground](https://magichour.ai/developer?tab=playground&tool=ai-image-generator&ref=docs-api-reference-playground&utm_source=docs&utm_medium=referral&utm_campaign=api-reference) without an API key. Running the sample uses credits.
+
 **API Endpoint**: `POST /v1/ai-image-generator`
 
 #### Parameters

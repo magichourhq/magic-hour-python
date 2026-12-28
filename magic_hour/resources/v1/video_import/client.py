@@ -48,7 +48,10 @@ class VideoImportClient:
         Examples:
         ```py
         client.v1.video_import.create(
-            assets={"image_file_path": "string", "video_file_path": "string"},
+            assets={
+                "image_file_path": "api-assets/id/1234.png",
+                "video_file_path": "api-assets/id/1234.mp4",
+            },
             end_seconds=5.0,
             name="My Video Import video",
         )
@@ -105,7 +108,10 @@ class AsyncVideoImportClient:
         Examples:
         ```py
         await client.v1.video_import.create(
-            assets={"image_file_path": "string", "video_file_path": "string"},
+            assets={
+                "image_file_path": "api-assets/id/1234.png",
+                "video_file_path": "api-assets/id/1234.mp4",
+            },
             end_seconds=5.0,
             name="My Video Import video",
         )

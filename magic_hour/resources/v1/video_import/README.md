@@ -10,13 +10,13 @@ Turn an uploaded video into a completed video project, so it can be downloaded a
 
 #### Parameters
 
-| Parameter            | Required | Description                                                                      | Example                                                      |
-| -------------------- | :------: | -------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Parameter            | Required | Description                                                                      | Example                                                                                      |
+| -------------------- | :------: | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `assets`             |    ✓     |                                                                                  | `{"image_file_path": "api-assets/id/1234.png", "video_file_path": "api-assets/id/1234.mp4"}` |
-| `└─ image_file_path` |    ✓     | Poster image shown for the video. The file_path returned by the upload urls API. | `"api-assets/id/1234.png"`                                                   |
-| `└─ video_file_path` |    ✓     | Video to import. The file_path returned by the upload urls API.                  | `"api-assets/id/1234.mp4"`                                                   |
-| `end_seconds`        |    ✓     | End time of your clip (seconds). Must be greater than start_seconds.             | `5.0`                                                        |
-| `name`               |    ✗     | Give your video a custom name for easy identification.                           | `"My Video Import video"`                                    |
+| `└─ image_file_path` |    ✓     | Poster image shown for the video. The file_path returned by the upload urls API. | `"api-assets/id/1234.png"`                                                                   |
+| `└─ video_file_path` |    ✓     | Video to import. The file_path returned by the upload urls API.                  | `"api-assets/id/1234.mp4"`                                                                   |
+| `end_seconds`        |    ✓     | End time of your clip (seconds). Must be greater than start_seconds.             | `5.0`                                                                                        |
+| `name`               |    ✗     | Give your video a custom name for easy identification.                           | `"My Video Import video"`                                                                    |
 
 Set `API_TOKEN` to your Magic Hour API key. Place `poster.png` and a video at least five seconds long named `video.mp4` in the current directory. Run one of the examples below. Each uploads both files and imports the video using the two returned paths.
 

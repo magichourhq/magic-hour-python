@@ -89,9 +89,9 @@ class ImageProjectsClient:
         while status not in ["complete", "error", "canceled"]:
             if time.monotonic() >= deadline:
                 break
+            time.sleep(min(poll_interval, max(0.0, deadline - time.monotonic())))
             api_response = retry_sync(lambda: self.get(id=id), deadline)
             status = api_response.status
-            time.sleep(min(poll_interval, max(0.0, deadline - time.monotonic())))
 
         if api_response.status != "complete":
             log = logger.error if api_response.status == "error" else logger.info
@@ -248,11 +248,11 @@ class AsyncImageProjectsClient:
         while status not in ["complete", "error", "canceled"]:
             if time.monotonic() >= deadline:
                 break
-            api_response = await retry_async(lambda: self.get(id=id), deadline)
-            status = api_response.status
             await asyncio.sleep(
                 min(poll_interval, max(0.0, deadline - time.monotonic()))
             )
+            api_response = await retry_async(lambda: self.get(id=id), deadline)
+            status = api_response.status
 
         if api_response.status != "complete":
             log = logger.error if api_response.status == "error" else logger.info
