@@ -5,9 +5,9 @@ import os
 import pathlib
 import typing
 import typing_extensions
-from contextlib import contextmanager
 
 from anyio import to_thread
+from contextlib import contextmanager
 from magic_hour.core import AsyncBaseClient, SyncBaseClient
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.resources.v1.files.upload_urls import (
@@ -291,7 +291,9 @@ class FilesClient:
 
         with httpx.Client(timeout=None) as client:
             with _prepare_file_for_upload(file_path, file_to_upload) as content:
-                upload_response = client.put(url=upload_info.upload_url, content=content)
+                upload_response = client.put(
+                    url=upload_info.upload_url, content=content
+                )
             upload_response.raise_for_status()
 
         logger.debug(f"Upload complete: {upload_info.file_path}")
@@ -403,7 +405,9 @@ class AsyncFilesClient:
                     upload_response = await client.put(
                         url=upload_info.upload_url,
                         content=_upload_chunks(content),
-                        headers={"Content-Length": str(os.fstat(content.fileno()).st_size)},
+                        headers={
+                            "Content-Length": str(os.fstat(content.fileno()).st_size)
+                        },
                     )
                 else:
                     upload_response = await client.put(
