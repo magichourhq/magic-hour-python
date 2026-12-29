@@ -138,7 +138,7 @@ def test_check_result_download_outputs(
     # Mock the httpx.Client class
     class MockClient:
         def __init__(self):
-            pass
+            self.cookies = httpx.Cookies()
 
         def __enter__(self) -> "MockClient":
             return self
@@ -373,7 +373,7 @@ async def test_async_check_result_download_outputs(
     # Mock the httpx.AsyncClient class
     class MockAsyncClient:
         def __init__(self):
-            pass
+            self.cookies = httpx.Cookies()
 
         async def __aenter__(self) -> "MockAsyncClient":
             return self
