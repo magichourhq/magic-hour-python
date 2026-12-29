@@ -211,6 +211,8 @@ class AiImageEditorClient:
 
         Edit images with AI.
 
+        Sign in to [run a sample in the API Playground](https://magichour.ai/developer?tab=playground&tool=ai-image-editor&ref=docs-api-reference-playground&utm_source=docs&utm_medium=referral&utm_campaign=api-reference) without an API key. Running the sample uses credits.
+
         POST /v1/ai-image-editor
 
         Args:
@@ -336,7 +338,7 @@ class AiImageEditorClient:
             assets={
                 "image_file_paths": [
                     "api-assets/id/1234.png",
-                    "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+                    "saved-items/id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
                 ]
             },
             style={"prompt": "Give me sunglasses"},
@@ -561,6 +563,8 @@ class AsyncAiImageEditorClient:
 
         Edit images with AI.
 
+        Sign in to [run a sample in the API Playground](https://magichour.ai/developer?tab=playground&tool=ai-image-editor&ref=docs-api-reference-playground&utm_source=docs&utm_medium=referral&utm_campaign=api-reference) without an API key. Running the sample uses credits.
+
         POST /v1/ai-image-editor
 
         Args:
@@ -686,7 +690,7 @@ class AsyncAiImageEditorClient:
             assets={
                 "image_file_paths": [
                     "api-assets/id/1234.png",
-                    "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+                    "saved-items/id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
                 ]
             },
             style={"prompt": "Give me sunglasses"},
