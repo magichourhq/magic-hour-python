@@ -10,6 +10,7 @@ from magic_hour.core import (
     type_utils,
 )
 from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
     VideoProjectsClient,
@@ -128,6 +129,17 @@ class TextToVideoClient:
         )
         ```
         """
+
+        file_client = FilesClient(base_client=self._base_client)
+
+        if references:
+            references = [
+                {
+                    **reference,
+                    "file_path": file_client.upload_file(file=reference["file_path"]),
+                }
+                for reference in references
+            ]
 
         create_response = self.create(
             end_seconds=end_seconds,
@@ -516,6 +528,19 @@ class AsyncTextToVideoClient:
         )
         ```
         """
+
+        file_client = AsyncFilesClient(base_client=self._base_client)
+
+        if references:
+            references = [
+                {
+                    **reference,
+                    "file_path": await file_client.upload_file(
+                        file=reference["file_path"]
+                    ),
+                }
+                for reference in references
+            ]
 
         create_response = await self.create(
             end_seconds=end_seconds,
