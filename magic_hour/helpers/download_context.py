@@ -1,4 +1,4 @@
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from typing import Iterator
 
 
@@ -8,5 +8,7 @@ def preserve_download_project_id(project_id: str) -> Iterator[None]:
     try:
         yield
     except Exception as error:
-        error.__dict__["project_id"] = project_id
+        # A custom exception may reject metadata. Preserve the original failure.
+        with suppress(Exception):
+            error.__dict__["project_id"] = project_id
         raise
