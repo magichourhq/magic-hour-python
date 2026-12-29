@@ -1,4 +1,5 @@
 import pydantic
+import typing
 
 
 class V1EstimateVideoListResponse(pydantic.BaseModel):
@@ -16,4 +17,12 @@ class V1EstimateVideoListResponse(pydantic.BaseModel):
     )
     """
     Credits a create request with these fields charges.
+    """
+    model: typing.Optional[str] = pydantic.Field(alias="model", default=None)
+    """
+    Model used for `estimated_credits`. Only returned for `image-to-video` and `text-to-video`.
+    """
+    resolution: typing.Optional[str] = pydantic.Field(alias="resolution", default=None)
+    """
+    Resolution used for `estimated_credits`. Only returned for `image-to-video` and `text-to-video`.
     """

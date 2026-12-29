@@ -215,7 +215,7 @@ class AiImageEditorClient:
             model: The AI model to use for image editing. Each model has different capabilities and costs.
 
         **Models:**
-        - `default` - Use the model we recommend, which will change over time. This is recommended unless you need a specific model. This is the default behavior.
+        - `default` - Use the model we recommend, which will change over time. This is recommended unless you need a specific model. This is the default behavior. Paid requests with more than 3 input images or a saved item use `nano-banana`.
         - `flux-2-klein` - from 5 credits/image
           - Supported resolutions: 640px, 1k, 2k
           - Available for tiers: free, creator, pro, business
@@ -562,7 +562,7 @@ class AsyncAiImageEditorClient:
             model: The AI model to use for image editing. Each model has different capabilities and costs.
 
         **Models:**
-        - `default` - Use the model we recommend, which will change over time. This is recommended unless you need a specific model. This is the default behavior.
+        - `default` - Use the model we recommend, which will change over time. This is recommended unless you need a specific model. This is the default behavior. Paid requests with more than 3 input images or a saved item use `nano-banana`.
         - `flux-2-klein` - from 5 credits/image
           - Supported resolutions: 640px, 1k, 2k
           - Available for tiers: free, creator, pro, business
