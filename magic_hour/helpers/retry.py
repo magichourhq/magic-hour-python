@@ -19,7 +19,7 @@ def _is_temporary(error: Exception) -> bool:
     if isinstance(error, ApiError):
         return error.status_code in (429, 500, 502, 503, 504)
     return isinstance(error, httpx.TransportError) and not isinstance(
-        error, httpx.UnsupportedProtocol
+        error, (httpx.UnsupportedProtocol, httpx.LocalProtocolError)
     )
 
 
@@ -27,10 +27,9 @@ def _next_delay(error: Exception, delays: Iterator[float], deadline: float) -> f
     """Seconds to wait before trying again. Raises the error when it should not be retried."""
     delay = next(delays, None)
     remaining = deadline - time.monotonic()
-    if delay is None or remaining <= 0 or not _is_temporary(error):
+    if delay is None or delay >= remaining or not _is_temporary(error):
         raise error
-    delay = min(delay, remaining)
-    logger.warning(f"Request failed ({error!r}), trying again in {delay} seconds")
+    logger.warning("Request failed, trying again in %s seconds", delay)
     return delay
 
 
@@ -45,7 +44,9 @@ def retry_sync(read: Callable[[], T], deadline: float = float("inf")) -> T:
             return read()
         except Exception as error:
             delay = _next_delay(error, delays, deadline)
-        time.sleep(delay)
+            time.sleep(delay)
+            if time.monotonic() >= deadline:
+                raise
 
 
 async def retry_async(
@@ -58,4 +59,6 @@ async def retry_async(
             return await read()
         except Exception as error:
             delay = _next_delay(error, delays, deadline)
-        await asyncio.sleep(delay)
+            await asyncio.sleep(delay)
+            if time.monotonic() >= deadline:
+                raise
