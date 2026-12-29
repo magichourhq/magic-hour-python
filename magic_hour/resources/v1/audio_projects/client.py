@@ -75,13 +75,14 @@ class AudioProjectsClient:
             else float("inf")
         )
 
-        api_response = self.get(id=id)
         if not wait_for_completion:
+            api_response = self.get(id=id)
             response = V1AudioProjectsGetResponseWithDownloads(
                 **api_response.model_dump()
             )
             return response
 
+        api_response = retry_sync(lambda: self.get(id=id), deadline)
         poll_interval = float(os.getenv("MAGIC_HOUR_POLL_INTERVAL", "0.5"))
 
         status = api_response.status
@@ -234,13 +235,14 @@ class AsyncAudioProjectsClient:
             else float("inf")
         )
 
-        api_response = await self.get(id=id)
         if not wait_for_completion:
+            api_response = await self.get(id=id)
             response = V1AudioProjectsGetResponseWithDownloads(
                 **api_response.model_dump()
             )
             return response
 
+        api_response = await retry_async(lambda: self.get(id=id), deadline)
         poll_interval = float(os.getenv("MAGIC_HOUR_POLL_INTERVAL", "0.5"))
 
         status = api_response.status
