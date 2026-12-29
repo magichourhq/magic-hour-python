@@ -121,6 +121,8 @@ The `generate()` function provides a complete end-to-end solution:
 
 Downloads preserve existing files. If a filename is occupied, the SDK adds a numeric suffix, such as `output_1.png`. Use `downloaded_paths` for the saved filenames. Downloading a completed project again saves another copy.
 
+If a download fails after a project completes, the SDK raises the original exception with the completed ID in `getattr(error, "project_id", None)`. Use that ID with `client.v1.image_projects.get(id=project_id)`, `audio_projects.get`, `video_projects.get`, or `face_detection.get` to retrieve output URLs without generating again. For face detection, `project_id` contains the task ID.
+
 ```python
 # Generate function - handles everything automatically
 response = client.v1.ai_image_generator.generate(
