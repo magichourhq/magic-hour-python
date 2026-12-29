@@ -114,6 +114,9 @@ class AiImageEditorClient:
         """
 
         assets = copy.copy(assets)
+        if "image_file_paths" in assets:
+            assets["image_file_paths"] = copy.copy(assets["image_file_paths"])
+
         file_client = FilesClient(base_client=self._base_client)
 
         if "image_file_path" in assets:
@@ -121,11 +124,12 @@ class AiImageEditorClient:
             assets["image_file_path"] = file_client.upload_file(file=image_file_path)
 
         if "image_file_paths" in assets:
-            for image_file_path in assets["image_file_paths"]:
-                assets["image_file_paths"] = [
-                    file_client.upload_file(file=image_file_path)
-                    for image_file_path in assets["image_file_paths"]
-                ]
+            uploaded_images = [
+                file_client.upload_file(file=image_file_path)
+                for image_file_path in assets["image_file_paths"]
+            ]
+            if uploaded_images:
+                assets["image_file_paths"] = uploaded_images
 
         create_response = self.create(
             assets=assets,
@@ -458,6 +462,9 @@ class AsyncAiImageEditorClient:
         """
 
         assets = copy.copy(assets)
+        if "image_file_paths" in assets:
+            assets["image_file_paths"] = copy.copy(assets["image_file_paths"])
+
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         if "image_file_path" in assets:
@@ -467,11 +474,12 @@ class AsyncAiImageEditorClient:
             )
 
         if "image_file_paths" in assets:
-            for image_file_path in assets["image_file_paths"]:
-                assets["image_file_paths"] = [
-                    await file_client.upload_file(file=image_file_path)
-                    for image_file_path in assets["image_file_paths"]
-                ]
+            uploaded_images = [
+                await file_client.upload_file(file=image_file_path)
+                for image_file_path in assets["image_file_paths"]
+            ]
+            if uploaded_images:
+                assets["image_file_paths"] = uploaded_images
 
         create_response = await self.create(
             assets=assets,
