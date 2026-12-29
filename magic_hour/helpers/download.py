@@ -38,6 +38,8 @@ def _open_download(download_path: str) -> Iterator[BinaryIO]:
     try:
         with file:
             yield file
+            if file.tell() == 0:
+                raise OSError("Download produced an empty file")
     except BaseException:
         Path(candidate).unlink(missing_ok=True)
         raise
