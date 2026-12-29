@@ -53,25 +53,27 @@ def download_files_sync(
 ) -> List[str]:
     downloaded_paths: List[str] = []
 
-    for download in downloads:
-        with (
-            httpx.Client() as http_client,
-            http_client.stream("GET", download.url) as download_response,
-        ):
-            download_response.raise_for_status()
+    if not downloads:
+        return downloaded_paths
 
-            download_path = _compute_download_path(
-                download.url, download_directory=download_directory
-            )
+    with httpx.Client() as http_client:
+        for download in downloads:
+            http_client.cookies.clear()
+            with http_client.stream("GET", download.url) as download_response:
+                download_response.raise_for_status()
 
-            with _open_download(download_path) as file:
-                for chunk in download_response.iter_bytes():
-                    file.write(chunk)
+                download_path = _compute_download_path(
+                    download.url, download_directory=download_directory
+                )
 
-            download_path = file.name
-            downloaded_paths.append(download_path)
+                with _open_download(download_path) as file:
+                    for chunk in download_response.iter_bytes():
+                        file.write(chunk)
 
-            logger.info(f"Downloaded file saved as: {download_path}")
+                download_path = file.name
+                downloaded_paths.append(download_path)
+
+                logger.info(f"Downloaded file saved as: {download_path}")
 
     return downloaded_paths
 
@@ -86,24 +88,26 @@ async def download_files_async(
 ) -> List[str]:
     downloaded_paths: List[str] = []
 
-    for download in downloads:
-        async with (
-            httpx.AsyncClient() as http_client,
-            http_client.stream("GET", download.url) as download_response,
-        ):
-            download_response.raise_for_status()
+    if not downloads:
+        return downloaded_paths
 
-            download_path = _compute_download_path(
-                download.url, download_directory=download_directory
-            )
+    async with httpx.AsyncClient() as http_client:
+        for download in downloads:
+            http_client.cookies.clear()
+            async with http_client.stream("GET", download.url) as download_response:
+                download_response.raise_for_status()
 
-            with _open_download(download_path) as file:
-                async for chunk in download_response.aiter_bytes():
-                    file.write(chunk)
+                download_path = _compute_download_path(
+                    download.url, download_directory=download_directory
+                )
 
-            download_path = file.name
-            downloaded_paths.append(download_path)
+                with _open_download(download_path) as file:
+                    async for chunk in download_response.aiter_bytes():
+                        file.write(chunk)
 
-            logger.info(f"Downloaded file saved as: {download_path}")
+                download_path = file.name
+                downloaded_paths.append(download_path)
+
+                logger.info(f"Downloaded file saved as: {download_path}")
 
     return downloaded_paths
