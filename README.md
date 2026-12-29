@@ -14,9 +14,15 @@ If you have any questions, please reach out to us via [discord](https://discord.
 
 ## Install
 
+On macOS and Linux, create and activate a virtual environment from your project directory. On Debian or Ubuntu, install `python3-venv` if Python can't create the environment.
+
 ```sh
-pip install magic_hour
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install magic_hour
 ```
+
+On Windows, [create and activate a virtual environment](https://docs.python.org/3/tutorial/venv.html#creating-virtual-environments) and run the same install command. If you already have an active virtual environment, run the install command there.
 
 ## Cookbook
 
