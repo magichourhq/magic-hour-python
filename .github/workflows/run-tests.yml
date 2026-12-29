@@ -80,6 +80,13 @@ jobs:
         run: |
           source .venv/bin/activate
           mypy $(poetry version | cut -d' ' -f1)
+      #------------------------------
+      #  -----  check generate() uploads -----
+      #------------------------------
+      - name: check generate() uploads every file input
+        run: |
+          source .venv/bin/activate
+          python codemod/check_generate_uploads.py
 
   check-generate-create-sync:
     runs-on: blacksmith-2vcpu-ubuntu-2404
