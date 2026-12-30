@@ -88,7 +88,6 @@ def _get_file_type_and_extension(file_path: str):
         elif mime.startswith("image/"):
             file_type = "image"
 
-    # Some platform MIME registries omit JFIF, which the upload API accepts.
     if file_type is None and ext == "jfif":
         file_type = "image"
 
