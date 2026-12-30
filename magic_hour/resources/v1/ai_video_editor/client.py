@@ -112,6 +112,15 @@ class AiVideoEditorClient:
         video_file_path = assets["video_file_path"]
         assets["video_file_path"] = file_client.upload_file(file=video_file_path)
 
+        if references:
+            references = [
+                {
+                    **reference,
+                    "file_path": file_client.upload_file(file=reference["file_path"]),
+                }
+                for reference in references
+            ]
+
         create_response = self.create(
             assets=assets,
             end_seconds=end_seconds,
@@ -343,6 +352,17 @@ class AsyncAiVideoEditorClient:
 
         video_file_path = assets["video_file_path"]
         assets["video_file_path"] = await file_client.upload_file(file=video_file_path)
+
+        if references:
+            references = [
+                {
+                    **reference,
+                    "file_path": await file_client.upload_file(
+                        file=reference["file_path"]
+                    ),
+                }
+                for reference in references
+            ]
 
         create_response = await self.create(
             assets=assets,

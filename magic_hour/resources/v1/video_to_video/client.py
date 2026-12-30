@@ -1,4 +1,5 @@
 import copy
+import os
 import typing
 import typing_extensions
 
@@ -113,6 +114,12 @@ class VideoToVideoClient:
         ):
             video_file_path = assets["video_file_path"]
             assets["video_file_path"] = file_client.upload_file(file=video_file_path)
+
+        # An image output path such as "<project id>/output.png" is also valid here
+        if os.path.isfile(assets.get("initial_image_path", "")):
+            assets["initial_image_path"] = file_client.upload_file(
+                file=assets["initial_image_path"]
+            )
 
         create_response = self.create(
             assets=assets,
@@ -340,6 +347,12 @@ class AsyncVideoToVideoClient:
             video_file_path = assets["video_file_path"]
             assets["video_file_path"] = await file_client.upload_file(
                 file=video_file_path
+            )
+
+        # An image output path such as "<project id>/output.png" is also valid here
+        if os.path.isfile(assets.get("initial_image_path", "")):
+            assets["initial_image_path"] = await file_client.upload_file(
+                file=assets["initial_image_path"]
             )
 
         create_response = await self.create(

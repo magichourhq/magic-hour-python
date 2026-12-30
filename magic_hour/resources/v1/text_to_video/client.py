@@ -10,6 +10,7 @@ from magic_hour.core import (
     type_utils,
 )
 from magic_hour.helpers.logger import get_sdk_logger
+from magic_hour.resources.v1.files.client import AsyncFilesClient, FilesClient
 from magic_hour.resources.v1.video_projects.client import (
     AsyncVideoProjectsClient,
     VideoProjectsClient,
@@ -128,6 +129,17 @@ class TextToVideoClient:
         )
         ```
         """
+
+        file_client = FilesClient(base_client=self._base_client)
+
+        if references:
+            references = [
+                {
+                    **reference,
+                    "file_path": file_client.upload_file(file=reference["file_path"]),
+                }
+                for reference in references
+            ]
 
         create_response = self.create(
             end_seconds=end_seconds,
@@ -320,8 +332,7 @@ class TextToVideoClient:
         * **`seedance-2.5`**: Supports images, videos, audio. Up to 50 references, including at most 30 images, 10 videos, and 10 audio files. Audio references require an image or video reference. The worker trims video references to 30 seconds combined and audio references to 30 seconds combined.
         * **`veo3.1`**: Supports images. Up to 3 references. Requires `end_seconds` of 8.
         * **`wan-3.0`**: Supports images, videos, audio. Up to 10 references, including at most 5 videos and 5 audio files. Audio references require an image or video reference.
-            resolution: If you omit the resolution and legacy quality settings, the API uses `720p` for models that support it and the lowest supported resolution for other models. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
-        If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
+            resolution: If you omit the resolution and legacy quality settings, the API uses `720p` for models that support it and the lowest supported resolution for other models. On Free before a qualifying credit pack purchase or successful Auto Reload, the API uses `480p` instead. Estimates and `insufficient_credits` responses include the priced `model` and `resolution`. Send both in the create request to keep that price after buying credits.
 
         * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
         * **`happywan`**: Supports 480p, 720p, 1080p.
@@ -517,6 +528,19 @@ class AsyncTextToVideoClient:
         ```
         """
 
+        file_client = AsyncFilesClient(base_client=self._base_client)
+
+        if references:
+            references = [
+                {
+                    **reference,
+                    "file_path": await file_client.upload_file(
+                        file=reference["file_path"]
+                    ),
+                }
+                for reference in references
+            ]
+
         create_response = await self.create(
             end_seconds=end_seconds,
             orientation=orientation,
@@ -708,8 +732,7 @@ class AsyncTextToVideoClient:
         * **`seedance-2.5`**: Supports images, videos, audio. Up to 50 references, including at most 30 images, 10 videos, and 10 audio files. Audio references require an image or video reference. The worker trims video references to 30 seconds combined and audio references to 30 seconds combined.
         * **`veo3.1`**: Supports images. Up to 3 references. Requires `end_seconds` of 8.
         * **`wan-3.0`**: Supports images, videos, audio. Up to 10 references, including at most 5 videos and 5 audio files. Audio references require an image or video reference.
-            resolution: If you omit the resolution and legacy quality settings, the API uses `720p` for models that support it and the lowest supported resolution for other models. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
-        If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
+            resolution: If you omit the resolution and legacy quality settings, the API uses `720p` for models that support it and the lowest supported resolution for other models. On Free before a qualifying credit pack purchase or successful Auto Reload, the API uses `480p` instead. Estimates and `insufficient_credits` responses include the priced `model` and `resolution`. Send both in the create request to keep that price after buying credits.
 
         * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
         * **`happywan`**: Supports 480p, 720p, 1080p.
