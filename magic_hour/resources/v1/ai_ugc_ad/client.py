@@ -135,8 +135,8 @@ class AiUgcAdClient:
 
         Args:
             additional_properties: typing.Dict[str, typing.Any]
-            model: Defaults to kling-3.0 on paid plans and ltx-2.5 on free plans.
-            resolution: Defaults to 720p on paid plans and 480p on free plans. Unsupported model/resolution combinations and resolutions unavailable for your plan are rejected.
+            model: Defaults to kling-3.0 with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is ltx-2.5.
+            resolution: Defaults to 720p with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is 480p. The API rejects resolutions unavailable for your model or account.
             assets: V1AiUgcAdCreateBodyAssets
             end_seconds: Video duration in seconds. Supported values by model:
         * kling-3.0: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 seconds.
@@ -302,8 +302,8 @@ class AsyncAiUgcAdClient:
 
         Args:
             additional_properties: typing.Dict[str, typing.Any]
-            model: Defaults to kling-3.0 on paid plans and ltx-2.5 on free plans.
-            resolution: Defaults to 720p on paid plans and 480p on free plans. Unsupported model/resolution combinations and resolutions unavailable for your plan are rejected.
+            model: Defaults to kling-3.0 with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is ltx-2.5.
+            resolution: Defaults to 720p with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is 480p. The API rejects resolutions unavailable for your model or account.
             assets: V1AiUgcAdCreateBodyAssets
             end_seconds: Video duration in seconds. Supported values by model:
         * kling-3.0: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 seconds.

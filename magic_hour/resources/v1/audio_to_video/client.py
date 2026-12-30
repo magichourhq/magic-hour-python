@@ -169,7 +169,7 @@ class AudioToVideoClient:
 
         Args:
             name: Give your video a custom name for easy identification.
-            resolution: Output video resolution. Defaults to `720p` on paid tiers and `480p` on free tiers.
+            resolution: Defaults to `720p` with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is `480p`.
             start_seconds: Start time of your clip (seconds). Must be ≥ 0.
             style: Attributes used to dictate the style of the output
             assets: Provide the audio file and an optional reference image.
@@ -368,7 +368,7 @@ class AsyncAudioToVideoClient:
 
         Args:
             name: Give your video a custom name for easy identification.
-            resolution: Output video resolution. Defaults to `720p` on paid tiers and `480p` on free tiers.
+            resolution: Defaults to `720p` with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is `480p`.
             start_seconds: Start time of your clip (seconds). Must be ≥ 0.
             style: Attributes used to dictate the style of the output
             assets: Provide the audio file and an optional reference image.

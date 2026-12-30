@@ -72,6 +72,10 @@ res = await client.v1.ai_voice_generator.generate(
 
 Generate speech from text. Each character costs 0.1 credits. The cost is rounded up to the nearest whole number.
 
+`style.prompt` (1 to 10000 characters) and `style.voice_name` (`voices[].id` from `GET /v1/voices`) are required.
+
+POST returns `id` and `credits_charged`. Call `GET /v1/audio-projects/{id}` with your bearer token. When `status` is `complete`, use `downloads[].url` before `downloads[].expires_at`.
+
 **API Endpoint**: `POST /v1/ai-voice-generator`
 
 #### Parameters

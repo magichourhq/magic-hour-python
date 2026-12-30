@@ -36,7 +36,7 @@ class V1AudioToVideoCreateBody(typing_extensions.TypedDict):
         typing_extensions.Literal["1080p", "480p", "720p"]
     ]
     """
-    Output video resolution. Defaults to `720p` on paid tiers and `480p` on free tiers.
+    Defaults to `720p` with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is `480p`.
     """
 
     start_seconds: typing_extensions.NotRequired[float]
