@@ -88,12 +88,15 @@ def _get_file_type_and_extension(file_path: str):
         elif mime.startswith("image/"):
             file_type = "image"
 
+    if file_type is None and ext == "jfif":
+        file_type = "image"
+
     if not file_type:
         raise ValueError(
             f"Could not determine file type for {file_path}. "
             "Supported types: video (mp4, m4v, mov, webm), "
             "audio (mp3, mpeg, wav, aac, aiff, flac), "
-            "image (png, jpg, jpeg, webp, avif, jp2, tiff, bmp)"
+            "image (png, jpg, jpeg, jfif, webp, avif, jp2, tiff, bmp)"
         )
 
     return file_type, ext
@@ -189,7 +192,7 @@ class FilesClient:
     calls using the returned file path.
 
     Supported file types:
-    - **Images**: PNG, JPG, JPEG, WebP, AVIF, JP2, TIFF, BMP
+    - **Images**: PNG, JPG, JPEG, JFIF, WebP, AVIF, JP2, TIFF, BMP
     - **Videos**: MP4, M4V, MOV, WebM
     - **Audio**: MP3, MPEG, WAV, AAC, AIFF, FLAC
     """
@@ -310,7 +313,7 @@ class AsyncFilesClient:
     with async frameworks like FastAPI or aiohttp.
 
     Supported file types:
-    - **Images**: PNG, JPG, JPEG, WebP, AVIF, JP2, TIFF, BMP
+    - **Images**: PNG, JPG, JPEG, JFIF, WebP, AVIF, JP2, TIFF, BMP
     - **Videos**: MP4, M4V, MOV, WebM
     - **Audio**: MP3, MPEG, WAV, AAC, AIFF, FLAC
     """
