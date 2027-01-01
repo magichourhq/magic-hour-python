@@ -156,7 +156,10 @@ class AiImageGeneratorClient:
                     "flux-schnell",
                     "gpt-image-2",
                     "gpt-image-2.5-flare",
+                    "gpt-image-2.6-sunburst",
                     "krea-2",
+                    "mai-image-2.7",
+                    "mai-image-2.7-flash",
                     "nano-banana",
                     "nano-banana-2",
                     "nano-banana-2-lite",
@@ -226,10 +229,22 @@ class AiImageGeneratorClient:
           - Supported resolutions: 640px, 1k, 2k, 4k
           - Available for tiers: creator, pro, business
           - Image count allowed: 1, 2, 3, 4
+        - `gpt-image-2.6-sunburst` - from 100 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Image count allowed: 1, 2, 3, 4
         - `krea-2` - from 10 credits/image
           - Supported resolutions: 640px, 1k
           - Available for tiers: free, creator, pro, business
           - Image count allowed: 1
+        - `mai-image-2.7` - from 75 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Image count allowed: 1, 2, 3, 4
+        - `mai-image-2.7-flash` - from 25 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Image count allowed: 1, 2, 3, 4
         - `nano-banana` - from 50 credits/image
           - Supported resolutions: 640px, 1k
           - Available for tiers: creator, pro, business
@@ -301,7 +316,10 @@ class AiImageGeneratorClient:
         - `flux-schnell` - 640px, 1k, 2k
         - `gpt-image-2` - 640px, 1k, 2k, 4k
         - `gpt-image-2.5-flare` - 640px, 1k, 2k, 4k
+        - `gpt-image-2.6-sunburst` - 1k
         - `krea-2` - 640px, 1k
+        - `mai-image-2.7` - 1k
+        - `mai-image-2.7-flash` - 1k
         - `nano-banana` - 640px, 1k
         - `nano-banana-2` - 640px, 1k, 2k, 4k
         - `nano-banana-2-lite` - 640px, 1k
@@ -496,7 +514,10 @@ class AsyncAiImageGeneratorClient:
                     "flux-schnell",
                     "gpt-image-2",
                     "gpt-image-2.5-flare",
+                    "gpt-image-2.6-sunburst",
                     "krea-2",
+                    "mai-image-2.7",
+                    "mai-image-2.7-flash",
                     "nano-banana",
                     "nano-banana-2",
                     "nano-banana-2-lite",
@@ -566,10 +587,22 @@ class AsyncAiImageGeneratorClient:
           - Supported resolutions: 640px, 1k, 2k, 4k
           - Available for tiers: creator, pro, business
           - Image count allowed: 1, 2, 3, 4
+        - `gpt-image-2.6-sunburst` - from 100 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Image count allowed: 1, 2, 3, 4
         - `krea-2` - from 10 credits/image
           - Supported resolutions: 640px, 1k
           - Available for tiers: free, creator, pro, business
           - Image count allowed: 1
+        - `mai-image-2.7` - from 75 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Image count allowed: 1, 2, 3, 4
+        - `mai-image-2.7-flash` - from 25 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Image count allowed: 1, 2, 3, 4
         - `nano-banana` - from 50 credits/image
           - Supported resolutions: 640px, 1k
           - Available for tiers: creator, pro, business
@@ -641,7 +674,10 @@ class AsyncAiImageGeneratorClient:
         - `flux-schnell` - 640px, 1k, 2k
         - `gpt-image-2` - 640px, 1k, 2k, 4k
         - `gpt-image-2.5-flare` - 640px, 1k, 2k, 4k
+        - `gpt-image-2.6-sunburst` - 1k
         - `krea-2` - 640px, 1k
+        - `mai-image-2.7` - 1k
+        - `mai-image-2.7-flash` - 1k
         - `nano-banana` - 640px, 1k
         - `nano-banana-2` - 640px, 1k, 2k, 4k
         - `nano-banana-2-lite` - 640px, 1k
