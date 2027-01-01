@@ -14,9 +14,15 @@ If you have any questions, please reach out to us via [discord](https://discord.
 
 ## Install
 
+On macOS and Linux, create and activate a virtual environment from your project directory. On Debian or Ubuntu, install `python3-venv` if Python can't create the environment.
+
 ```sh
-pip install magic_hour
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install magic_hour
 ```
+
+On Windows, [create and activate a virtual environment](https://docs.python.org/3/tutorial/venv.html#creating-virtual-environments) and run the same install command. If you already have an active virtual environment, run the install command there.
 
 ## Cookbook
 
@@ -58,10 +64,17 @@ print(f"Status: {response.status}")
 print(f"Downloaded files: {response.downloaded_paths}")
 ```
 
-Run it. The video is saved in the current directory:
+Run this in Bash. It uses your exported `API_TOKEN` or prompts for your key without displaying it. This creates a video, uses credits, and saves the video in the current directory.
 
-```sh
-API_TOKEN="your-api-key" python quickstart.py
+```bash
+(
+  if [ -z "${API_TOKEN:-}" ]; then
+    printf 'Magic Hour API key: ' >&2
+    IFS= read -rs API_TOKEN
+    printf '\n' >&2
+  fi
+  API_TOKEN="${API_TOKEN:?An API key is required}" python quickstart.py
+)
 ```
 
 ### Asynchronous Client Usage
@@ -121,7 +134,15 @@ The `generate()` function provides a complete end-to-end solution:
 
 Downloads preserve existing files. If a filename is occupied, the SDK adds a numeric suffix, such as `output_1.png`. Use `downloaded_paths` for the saved filenames. Downloading a completed project again saves another copy.
 
+Run each example in its own file with `API_TOKEN` set. Each call to `generate()` or `create()` starts a project unless you reuse an idempotency key.
+
 ```python
+from os import environ
+
+from magic_hour import Client
+
+client = Client(token=environ["API_TOKEN"])
+
 # Generate function - handles everything automatically
 response = client.v1.ai_image_generator.generate(
     image_count=1,
@@ -147,6 +168,12 @@ The `create()` function provides granular control:
 - Requires manual status checking and file downloading
 
 ```python
+from os import environ
+
+from magic_hour import Client
+
+client = Client(token=environ["API_TOKEN"])
+
 # Create function - only starts the process
 create_response = client.v1.ai_image_generator.create(
     image_count=1,
@@ -165,9 +192,8 @@ result = client.v1.image_projects.check_result(
     wait_for_completion=True,
     download_outputs=False,
 )
-# 2. Download files using the download URLs
-download_urls = result.downloads
-# download the files using your preferred way
+for file in result.downloads or []:
+    print(f"Download URL: {file.url}")
 ```
 
 ### Choosing Between Which Function to use
@@ -214,22 +240,36 @@ if result.status in ("queued", "rendering"):
 
 Project create endpoints accept an `Idempotency-Key` header, so you can safely retry a request without creating or paying for a second project. Repeating a key within 24 hours returns the original project. Keys are shared across your account, so use a new key, such as a UUID, for each project.
 
+Set `IDEMPOTENCY_KEY` to a unique value for this project. Keep the same value if you need to retry this request. Choose one of the two examples below.
+
 ```python
-client.v1.ai_image_generator.create(
+from os import environ
+
+from magic_hour import Client
+
+client = Client(token=environ["API_TOKEN"])
+project = client.v1.ai_image_generator.create(
     image_count=1,
     style={"prompt": "Cool image"},
-    request_options={"additional_headers": {"Idempotency-Key": "5f3c1b9e-8a41-4a0e-9d3e-2f6a1c7b9e10"}},
+    request_options={"additional_headers": {"Idempotency-Key": environ["IDEMPOTENCY_KEY"]}},
 )
+print(f"Project ID: {project.id}")
 ```
 
 With `generate()`:
 
 ```python
-client.v1.ai_image_generator.generate(
+from os import environ
+
+from magic_hour import Client
+
+client = Client(token=environ["API_TOKEN"])
+project = client.v1.ai_image_generator.generate(
     image_count=1,
     style={"prompt": "Cool image"},
-    request_options={"additional_headers": {"Idempotency-Key": "5f3c1b9e-8a41-4a0e-9d3e-2f6a1c7b9e10"}},
+    request_options={"additional_headers": {"Idempotency-Key": environ["IDEMPOTENCY_KEY"]}},
 )
+print(f"Project ID: {project.id}")
 ```
 
 ## Webhooks
@@ -242,7 +282,9 @@ The webhook secret is read from the `MAGIC_HOUR_WEBHOOK_SECRET` environment vari
 
 It raises `webhooks.WebhookVerificationError` if the signature or timestamp check fails, `ValueError` if there is no webhook secret, and `pydantic.ValidationError` if the body is not a `video.*`, `image.*` or `audio.*` event known to this SDK version.
 
-The signature covers the raw request body, so read the body as bytes or text instead of parsed JSON:
+The signature covers the raw request body. Read it as bytes or text before parsing JSON.
+
+Install `fastapi` and `uvicorn` alongside `magic-hour`. Save the example as `webhook_server.py` and run `python -m uvicorn webhook_server:app` with `MAGIC_HOUR_WEBHOOK_SECRET` set. The local endpoint logs only the completed project's ID to keep signed download links out of your logs.
 
 ```python
 from fastapi import FastAPI, HTTPException, Request
@@ -259,7 +301,7 @@ async def webhook(request: Request):
         raise HTTPException(status_code=400)
 
     if event.type == "video.completed":
-        print(event.payload.id, event.payload.downloads)
+        print(event.payload.id)
     return {"success": True}
 ```
 
