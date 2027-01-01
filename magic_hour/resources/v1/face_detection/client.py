@@ -13,6 +13,7 @@ from magic_hour.core import (
     type_utils,
 )
 from magic_hour.helpers.download import download_files_async, download_files_sync
+from magic_hour.helpers.download_context import preserve_download_project_id
 from magic_hour.helpers.logger import get_sdk_logger
 from magic_hour.helpers.retry import retry_async, retry_sync
 from magic_hour.resources.v1.files import AsyncFilesClient, FilesClient
@@ -106,10 +107,11 @@ class FaceDetectionClient:
             )
             for face in api_response.faces
         ]
-        downloaded_paths = download_files_sync(
-            downloads=face_downloads,
-            download_directory=download_directory,
-        )
+        with preserve_download_project_id(task_id):
+            downloaded_paths = download_files_sync(
+                downloads=face_downloads,
+                download_directory=download_directory,
+            )
 
         return V1FaceDetectionGetResponseWithDownloads(
             **api_response.model_dump(), downloaded_paths=downloaded_paths
@@ -283,10 +285,11 @@ class AsyncFaceDetectionClient:
             )
             for face in api_response.faces
         ]
-        downloaded_paths = await download_files_async(
-            downloads=face_downloads,
-            download_directory=download_directory,
-        )
+        with preserve_download_project_id(task_id):
+            downloaded_paths = await download_files_async(
+                downloads=face_downloads,
+                download_directory=download_directory,
+            )
 
         return V1FaceDetectionGetResponseWithDownloads(
             **api_response.model_dump(), downloaded_paths=downloaded_paths
