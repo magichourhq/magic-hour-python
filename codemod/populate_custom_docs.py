@@ -8,6 +8,7 @@ and rewrites it into all README files that have generate methods and custom docs
 
 import re
 from pathlib import Path
+from textwrap import dedent, indent
 from typing import List
 
 
@@ -108,8 +109,11 @@ class CustomDocsPopulator:
             sync_generate_call, generate_params
         )
 
-        async_generate_call = create_async_params.replace(
-            f"client.v1.{resource_name}.create(", f"client.v1.{resource_name}.generate("
+        async_args = dedent(create_async_params).split(
+            f"client.v1.{resource_name}.create(", 1
+        )[1]
+        async_generate_call = (
+            f"return await client.v1.{resource_name}.generate({async_args}"
         )
         async_generate_call = self._append_generate_parameters(
             async_generate_call, generate_params
@@ -166,11 +170,17 @@ client = Client(token=getenv("API_TOKEN"))
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
-client = AsyncClient(token=getenv("API_TOKEN"))
-{async_generate_call}
+
+async def main():
+    client = AsyncClient(token=getenv("API_TOKEN"))
+{indent(async_generate_call, "    ")}
+
+
+res = asyncio.run(main())
 ```"""
 
         # Return the customized content - replacement will be handled by the caller

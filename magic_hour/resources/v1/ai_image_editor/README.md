@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. The examples use a public portrait. To use your own images, pass URLs or file paths from the same account in `image_file_paths`.
+
 <!-- CUSTOM DOCS START -->
 
 ### Ai Image Editor Generate Workflow <a name="generate"></a>
@@ -34,8 +36,7 @@ client = Client(token=getenv("API_TOKEN"))
 res = client.v1.ai_image_editor.generate(
     assets={
         "image_file_paths": [
-            "api-assets/id/1234.png",
-            "saved-items/id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+            "https://d28dkohlqf5vwj.cloudfront.net/models/flux-2-klein/street-portrait.jpg"
         ]
     },
     style={"prompt": "Give me sunglasses"},
@@ -53,15 +54,15 @@ res = client.v1.ai_image_editor.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_image_editor.generate(
+request = client.v1.ai_image_editor.generate(
     assets={
         "image_file_paths": [
-            "api-assets/id/1234.png",
-            "saved-items/id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+            "https://d28dkohlqf5vwj.cloudfront.net/models/flux-2-klein/street-portrait.jpg"
         ]
     },
     style={"prompt": "Give me sunglasses"},
@@ -74,6 +75,7 @@ res = await client.v1.ai_image_editor.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -112,8 +114,7 @@ client = Client(token=getenv("API_TOKEN"))
 res = client.v1.ai_image_editor.create(
     assets={
         "image_file_paths": [
-            "api-assets/id/1234.png",
-            "saved-items/id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+            "https://d28dkohlqf5vwj.cloudfront.net/models/flux-2-klein/street-portrait.jpg"
         ]
     },
     style={"prompt": "Give me sunglasses"},
@@ -128,15 +129,15 @@ res = client.v1.ai_image_editor.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_image_editor.create(
+request = client.v1.ai_image_editor.create(
     assets={
         "image_file_paths": [
-            "api-assets/id/1234.png",
-            "saved-items/id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg",
+            "https://d28dkohlqf5vwj.cloudfront.net/models/flux-2-klein/street-portrait.jpg"
         ]
     },
     style={"prompt": "Give me sunglasses"},
@@ -146,6 +147,7 @@ res = await client.v1.ai_image_editor.create(
     name="My AI Image Editor image",
     resolution="640px",
 )
+res = asyncio.run(request)
 ```
 
 #### Response

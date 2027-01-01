@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. For `generate`, use local images of a top and a person at the two paths shown. For `create`, use the file paths returned when you upload the outfit and person images to the same account.
+
 <!-- CUSTOM DOCS START -->
 
 ### AI Clothes Changer Generate Workflow <a name="generate"></a>
@@ -47,21 +49,27 @@ res = client.v1.ai_clothes_changer.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
-client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_clothes_changer.generate(
-    assets={
-        "garment_file_path": "/path/to/outfit.png",
-        "garment_type": "upper_body",
-        "person_file_path": "/path/to/model.png",
-    },
-    name="Clothes Changer image",
-    wait_for_completion=True,
-    download_outputs=True,
-    download_directory=".",
-)
+
+async def main():
+    client = AsyncClient(token=getenv("API_TOKEN"))
+    return await client.v1.ai_clothes_changer.generate(
+        assets={
+            "garment_file_path": "/path/to/outfit.png",
+            "garment_type": "upper_body",
+            "person_file_path": "/path/to/model.png",
+        },
+        name="Clothes Changer image",
+        wait_for_completion=True,
+        download_outputs=True,
+        download_directory=".",
+    )
+
+
+res = asyncio.run(main())
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -102,11 +110,12 @@ res = client.v1.ai_clothes_changer.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_clothes_changer.create(
+request = client.v1.ai_clothes_changer.create(
     assets={
         "garment_file_path": "api-assets/id/outfit.png",
         "garment_type": "entire_outfit",
@@ -114,6 +123,7 @@ res = await client.v1.ai_clothes_changer.create(
     },
     name="My Clothes Changer image",
 )
+res = asyncio.run(request)
 ```
 
 #### Response
