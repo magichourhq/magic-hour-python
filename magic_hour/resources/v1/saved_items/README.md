@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script.
+
 ### List saved items <a name="list"></a>
 
 Returns active saved items owned by the authenticated account, newest first. Each item includes every saved asset with a durable file_path for reuse in compatible generation APIs and a temporary signed URL for previewing or downloading. Filter by type to find characters, references, voices, moodboards, or brand kits. To fetch the next page, pass the response's next_cursor as cursor.
@@ -29,11 +31,13 @@ res = client.v1.saved_items.list(limit=20, type_="character")
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.saved_items.list(limit=20, type_="character")
+request = client.v1.saved_items.list(limit=20, type_="character")
+res = asyncio.run(request)
 ```
 
 #### Response

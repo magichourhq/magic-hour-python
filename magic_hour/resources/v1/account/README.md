@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script.
+
 ### Get account details <a name="list"></a>
 
 Get the current credit balance and subscription details of the account that owns the API key.
@@ -21,11 +23,13 @@ res = client.v1.account.list()
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.account.list()
+request = client.v1.account.list()
+res = asyncio.run(request)
 ```
 
 #### Response

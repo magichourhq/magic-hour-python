@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. Replace `/path/to/` paths with your local files for `generate`. For `create`, use file paths returned by uploads to the same account.
+
 <!-- CUSTOM DOCS START -->
 
 ### Body Swap Generate Workflow <a name="generate"></a>
@@ -47,11 +49,12 @@ res = client.v1.body_swap.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.body_swap.generate(
+request = client.v1.body_swap.generate(
     assets={
         "person_file_path": "/path/to/1234.png",
         "scene_file_path": "/path/to/5678.png",
@@ -62,6 +65,7 @@ res = await client.v1.body_swap.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -102,11 +106,12 @@ res = client.v1.body_swap.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.body_swap.create(
+request = client.v1.body_swap.create(
     assets={
         "person_file_path": "api-assets/id/1234.png",
         "scene_file_path": "api-assets/id/5678.png",
@@ -114,6 +119,7 @@ res = await client.v1.body_swap.create(
     resolution="640px",
     name="My Body Swap image",
 )
+res = asyncio.run(request)
 ```
 
 #### Response

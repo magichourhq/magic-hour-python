@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script.
+
 ### Estimate image credits <a name="list"></a>
 
 Get the credits an image create request charges. Pass `tool` and match the settings you plan to use for creation. For `body-swap`, `resolution` is required. For `ai-image-upscaler`, `scale_factor` is required. Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
@@ -34,13 +36,15 @@ res = client.v1.estimate.image.list(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.estimate.image.list(
+request = client.v1.estimate.image.list(
     tool="ai-image-editor", image_count=4, model="nano-banana-2.1", resolution="2k"
 )
+res = asyncio.run(request)
 ```
 
 #### Response

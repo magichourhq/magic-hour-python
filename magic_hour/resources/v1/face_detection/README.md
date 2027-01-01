@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. Replace `/path/to/` paths with your local files for `generate`. For `create`, use file paths returned by uploads to the same account. Replace `uuid-example` with the ID returned by face detection.
+
 <!-- CUSTOM DOCS START -->
 
 ### Face Detection Generate Workflow <a name="generate"></a>
@@ -42,16 +44,18 @@ res = client.v1.face_detection.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.face_detection.generate(
+request = client.v1.face_detection.generate(
     assets={"target_file_path": "/path/to/1234.png"}, confidence_score=0.5,
     wait_for_completion=True,
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -85,11 +89,13 @@ res = client.v1.face_detection.get(id="uuid-example")
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.face_detection.get(id="uuid-example")
+request = client.v1.face_detection.get(id="uuid-example")
+res = asyncio.run(request)
 ```
 
 #### Response
@@ -137,13 +143,15 @@ res = client.v1.face_detection.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.face_detection.create(
+request = client.v1.face_detection.create(
     assets={"target_file_path": "api-assets/id/1234.png"}, confidence_score=0.5
 )
+res = asyncio.run(request)
 ```
 
 #### Response
