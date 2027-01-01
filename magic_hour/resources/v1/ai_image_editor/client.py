@@ -49,7 +49,10 @@ class AiImageEditorClient:
                     "flux-3-klein",
                     "gpt-image-2",
                     "gpt-image-2.5-flare",
+                    "gpt-image-2.6-sunburst",
                     "krea-2",
+                    "mai-image-2.7",
+                    "mai-image-2.7-flash",
                     "nano-banana",
                     "nano-banana-2",
                     "nano-banana-2-lite",
@@ -172,7 +175,10 @@ class AiImageEditorClient:
                     "flux-3-klein",
                     "gpt-image-2",
                     "gpt-image-2.5-flare",
+                    "gpt-image-2.6-sunburst",
                     "krea-2",
+                    "mai-image-2.7",
+                    "mai-image-2.7-flash",
                     "nano-banana",
                     "nano-banana-2",
                     "nano-banana-2-lite",
@@ -210,7 +216,7 @@ class AiImageEditorClient:
         POST /v1/ai-image-editor
 
         Args:
-            aspect_ratio: The aspect ratio of the output image(s). If not specified, defaults to `auto`. Ignored for `krea-2` and `flux-2-klein` when an input image is provided; the output keeps the source image's aspect ratio.
+            aspect_ratio: The aspect ratio of the output image(s). If not specified, defaults to `auto`. Ignored for `flux-2-klein`, `krea-2`, `mai-image-2.7`, and `mai-image-2.7-flash` when an input image is provided; the output keeps the source image's aspect ratio.
             image_count: Number of images to generate. Maximum varies by model. Defaults to 1 if not specified.
             model: The AI model to use for image editing. Each model has different capabilities and costs.
 
@@ -232,10 +238,22 @@ class AiImageEditorClient:
           - Supported resolutions: 640px, 1k, 2k, 4k
           - Available for tiers: creator, pro, business
           - Max additional input images: 9
+        - `gpt-image-2.6-sunburst` - from 100 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Max additional input images: 4
         - `krea-2` - from 10 credits/image
           - Supported resolutions: 640px, 1k
           - Available for tiers: free, creator, pro, business
           - Max additional input images: 1
+        - `mai-image-2.7` - from 75 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Max additional input images: 4
+        - `mai-image-2.7-flash` - from 25 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Max additional input images: 4
         - `nano-banana` - from 50 credits/image
           - Supported resolutions: 640px, 1k
           - Available for tiers: creator, pro, business
@@ -300,7 +318,10 @@ class AiImageEditorClient:
         - `flux-3-klein` - 640px, 1k, 2k
         - `gpt-image-2` - 640px, 1k, 2k, 4k
         - `gpt-image-2.5-flare` - 640px, 1k, 2k, 4k
+        - `gpt-image-2.6-sunburst` - 1k
         - `krea-2` - 640px, 1k
+        - `mai-image-2.7` - 1k
+        - `mai-image-2.7-flash` - 1k
         - `nano-banana` - 640px, 1k
         - `nano-banana-2` - 640px, 1k, 2k, 4k
         - `nano-banana-2-lite` - 640px, 1k
@@ -397,7 +418,10 @@ class AsyncAiImageEditorClient:
                     "flux-3-klein",
                     "gpt-image-2",
                     "gpt-image-2.5-flare",
+                    "gpt-image-2.6-sunburst",
                     "krea-2",
+                    "mai-image-2.7",
+                    "mai-image-2.7-flash",
                     "nano-banana",
                     "nano-banana-2",
                     "nano-banana-2-lite",
@@ -519,7 +543,10 @@ class AsyncAiImageEditorClient:
                     "flux-3-klein",
                     "gpt-image-2",
                     "gpt-image-2.5-flare",
+                    "gpt-image-2.6-sunburst",
                     "krea-2",
+                    "mai-image-2.7",
+                    "mai-image-2.7-flash",
                     "nano-banana",
                     "nano-banana-2",
                     "nano-banana-2-lite",
@@ -557,7 +584,7 @@ class AsyncAiImageEditorClient:
         POST /v1/ai-image-editor
 
         Args:
-            aspect_ratio: The aspect ratio of the output image(s). If not specified, defaults to `auto`. Ignored for `krea-2` and `flux-2-klein` when an input image is provided; the output keeps the source image's aspect ratio.
+            aspect_ratio: The aspect ratio of the output image(s). If not specified, defaults to `auto`. Ignored for `flux-2-klein`, `krea-2`, `mai-image-2.7`, and `mai-image-2.7-flash` when an input image is provided; the output keeps the source image's aspect ratio.
             image_count: Number of images to generate. Maximum varies by model. Defaults to 1 if not specified.
             model: The AI model to use for image editing. Each model has different capabilities and costs.
 
@@ -579,10 +606,22 @@ class AsyncAiImageEditorClient:
           - Supported resolutions: 640px, 1k, 2k, 4k
           - Available for tiers: creator, pro, business
           - Max additional input images: 9
+        - `gpt-image-2.6-sunburst` - from 100 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Max additional input images: 4
         - `krea-2` - from 10 credits/image
           - Supported resolutions: 640px, 1k
           - Available for tiers: free, creator, pro, business
           - Max additional input images: 1
+        - `mai-image-2.7` - from 75 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Max additional input images: 4
+        - `mai-image-2.7-flash` - from 25 credits/image
+          - Supported resolutions: 1k
+          - Available for tiers: creator, pro, business
+          - Max additional input images: 4
         - `nano-banana` - from 50 credits/image
           - Supported resolutions: 640px, 1k
           - Available for tiers: creator, pro, business
@@ -647,7 +686,10 @@ class AsyncAiImageEditorClient:
         - `flux-3-klein` - 640px, 1k, 2k
         - `gpt-image-2` - 640px, 1k, 2k, 4k
         - `gpt-image-2.5-flare` - 640px, 1k, 2k, 4k
+        - `gpt-image-2.6-sunburst` - 1k
         - `krea-2` - 640px, 1k
+        - `mai-image-2.7` - 1k
+        - `mai-image-2.7-flash` - 1k
         - `nano-banana` - 640px, 1k
         - `nano-banana-2` - 640px, 1k, 2k, 4k
         - `nano-banana-2-lite` - 640px, 1k
