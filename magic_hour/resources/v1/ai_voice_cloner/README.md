@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. For `create`, use file paths returned by uploads to the same account.
+
 ### AI Voice Cloner <a name="create"></a>
 
 Clone a voice from an audio sample and generate speech.
@@ -44,11 +46,12 @@ res = client.v1.ai_voice_cloner.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_voice_cloner.create(
+request = client.v1.ai_voice_cloner.create(
     assets={"audio_file_path": "api-assets/id/1234.mp3"},
     style={
         "language": "spanish",
@@ -57,6 +60,7 @@ res = await client.v1.ai_voice_cloner.create(
     },
     name="My Voice Cloner audio",
 )
+res = asyncio.run(request)
 ```
 
 #### Response

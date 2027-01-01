@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script.
+
 <!-- CUSTOM DOCS START -->
 
 ### Text To Video Generate Workflow <a name="generate"></a>
@@ -48,11 +50,12 @@ res = client.v1.text_to_video.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.text_to_video.generate(
+request = client.v1.text_to_video.generate(
     end_seconds=5.0,
     style={"prompt": "a dog running"},
     aspect_ratio="16:9",
@@ -64,6 +67,7 @@ res = await client.v1.text_to_video.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -119,11 +123,12 @@ res = client.v1.text_to_video.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.text_to_video.create(
+request = client.v1.text_to_video.create(
     end_seconds=5.0,
     style={"prompt": "a dog running"},
     aspect_ratio="16:9",
@@ -132,6 +137,7 @@ res = await client.v1.text_to_video.create(
     name="My Text to Video video",
     resolution="480p",
 )
+res = asyncio.run(request)
 ```
 
 #### Response

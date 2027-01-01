@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. For `create`, use file paths returned by uploads to the same account.
+
 ### AI Video Upscaler <a name="create"></a>
 
 **What this API does**
@@ -62,17 +64,19 @@ res = client.v1.ai_video_upscaler.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_video_upscaler.create(
+request = client.v1.ai_video_upscaler.create(
     assets={"video_file_path": "api-assets/id/1234.mp4"},
     end_seconds=5.0,
     resolution="1080p",
     name="My Video Upscaler video",
     start_seconds=0.0,
 )
+res = asyncio.run(request)
 ```
 
 #### Response

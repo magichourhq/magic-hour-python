@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script.
+
 <!-- CUSTOM DOCS START -->
 
 ### Ai Meme Generator Generate Workflow <a name="generate"></a>
@@ -47,11 +49,12 @@ res = client.v1.ai_meme_generator.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_meme_generator.generate(
+request = client.v1.ai_meme_generator.generate(
     style={
         "search_web": False,
         "template": "Drake Hotline Bling",
@@ -62,6 +65,7 @@ res = await client.v1.ai_meme_generator.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -102,11 +106,12 @@ res = client.v1.ai_meme_generator.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_meme_generator.create(
+request = client.v1.ai_meme_generator.create(
     style={
         "search_web": False,
         "template": "Drake Hotline Bling",
@@ -114,6 +119,7 @@ res = await client.v1.ai_meme_generator.create(
     },
     name="My Funny Meme",
 )
+res = asyncio.run(request)
 ```
 
 #### Response

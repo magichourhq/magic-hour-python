@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. Replace `/path/to/` paths with your local files for `generate`. For `create`, use file paths returned by uploads to the same account.
+
 <!-- CUSTOM DOCS START -->
 
 ### Video To Video Generate Workflow <a name="generate"></a>
@@ -56,11 +58,12 @@ res = client.v1.video_to_video.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.video_to_video.generate(
+request = client.v1.video_to_video.generate(
     assets={"video_file_path": "/path/to/1234.mp4", "video_source": "file"},
     end_seconds=5.0,
     start_seconds=0.0,
@@ -80,6 +83,7 @@ res = await client.v1.video_to_video.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -174,11 +178,12 @@ res = client.v1.video_to_video.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.video_to_video.create(
+request = client.v1.video_to_video.create(
     assets={"video_file_path": "api-assets/id/1234.mp4", "video_source": "file"},
     end_seconds=5.0,
     start_seconds=0.0,
@@ -195,6 +200,7 @@ res = await client.v1.video_to_video.create(
     name="My Video to Video video",
     width=1024,
 )
+res = asyncio.run(request)
 ```
 
 #### Response

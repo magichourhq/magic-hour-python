@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script.
+
 <!-- CUSTOM DOCS START -->
 
 ### Ai Voice Generator Generate Workflow <a name="generate"></a>
@@ -48,11 +50,12 @@ res = client.v1.ai_voice_generator.generate(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_voice_generator.generate(
+request = client.v1.ai_voice_generator.generate(
     style={
         "language": "spanish",
         "prompt": "Hello, how are you?",
@@ -64,6 +67,7 @@ res = await client.v1.ai_voice_generator.generate(
     download_outputs=True,
     download_directory="."
 )
+res = asyncio.run(request)
 ```
 
 <!-- CUSTOM DOCS END -->
@@ -110,11 +114,12 @@ res = client.v1.ai_voice_generator.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_voice_generator.create(
+request = client.v1.ai_voice_generator.create(
     style={
         "language": "spanish",
         "prompt": "Hello, how are you?",
@@ -123,6 +128,7 @@ res = await client.v1.ai_voice_generator.create(
     },
     name="My Voice Generator audio",
 )
+res = asyncio.run(request)
 ```
 
 #### Response

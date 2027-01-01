@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script.
+
 ### AI Music Generator <a name="create"></a>
 
 Generate music from a description, with optional custom lyrics or instrumental-only output. Costs 1 credits per requested second. Returns a project ID; poll GET /v1/audio-projects/{id} for status and downloads.
@@ -41,11 +43,12 @@ res = client.v1.ai_music_generator.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_music_generator.create(
+request = client.v1.ai_music_generator.create(
     duration=120,
     style={
         "instrumental": False,
@@ -54,6 +57,7 @@ res = await client.v1.ai_music_generator.create(
     },
     name="My Music Generator audio",
 )
+res = asyncio.run(request)
 ```
 
 #### Response

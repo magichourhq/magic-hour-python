@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+Set `API_TOKEN` to your Magic Hour API key. Run each example as a separate Python script. For `create`, use file paths returned by uploads to the same account.
+
 ### AI UGC Ad Generator <a name="create"></a>
 
 Create a spoken presenter or ad video from a prepared image, approved script and end_seconds. Supply the image in assets.image_file_path. Synthesized dialogue is included; separate speech generation and lip sync are unnecessary for the same operation. Reuse an approved image directly; use Image Editor only for a requested visual change or a source problem that prevents the shot. For a supplied portrait and an existing recording whose performance must be preserved, use AI Talking Photo instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for model, script, duration, resolution and plan constraints. Review presenter/product likeness, spoken claims and the complete final word; exact voice matching is not promised.
@@ -39,17 +41,19 @@ res = client.v1.ai_ugc_ad.create(
 #### Asynchronous Client
 
 ```python
+import asyncio
 from magic_hour import AsyncClient
 from os import getenv
 
 client = AsyncClient(token=getenv("API_TOKEN"))
-res = await client.v1.ai_ugc_ad.create(
+request = client.v1.ai_ugc_ad.create(
     assets={"image_file_path": "api-assets/id/image.jpg"},
     end_seconds=4.0,
     script="Meet your new everyday essential.",
     model="ltx-2.5",
     resolution="480p",
 )
+res = asyncio.run(request)
 ```
 
 #### Response
