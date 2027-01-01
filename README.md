@@ -33,7 +33,7 @@ The cookbook includes:
 
 ## Synchronous Client Usage
 
-[Generate an API key](https://magichour.ai/developer), then save this as `quickstart.py`:
+[Generate an API key](https://magichour.ai/developer?tab=api-keys&example=v1.text_to_video.create), then save this as `quickstart.py`:
 
 ```python
 from os import getenv
