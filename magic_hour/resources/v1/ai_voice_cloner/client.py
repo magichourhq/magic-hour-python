@@ -1,3 +1,4 @@
+import copy
 import typing
 
 from magic_hour.core import (
@@ -70,6 +71,7 @@ class AiVoiceClonerClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         audio_file_path = assets["audio_file_path"]
@@ -203,6 +205,7 @@ class AsyncAiVoiceClonerClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         audio_file_path = assets["audio_file_path"]

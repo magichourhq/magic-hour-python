@@ -1,3 +1,4 @@
+import copy
 import typing
 
 from magic_hour.core import (
@@ -85,6 +86,7 @@ class AiFaceEditorClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         image_file_path = assets["image_file_path"]
@@ -240,6 +242,7 @@ class AsyncAiFaceEditorClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         image_file_path = assets["image_file_path"]

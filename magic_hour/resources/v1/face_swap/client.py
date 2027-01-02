@@ -1,3 +1,4 @@
+import copy
 import typing
 import typing_extensions
 
@@ -91,6 +92,15 @@ class FaceSwapClient:
         )
         ```
         """
+
+        assets = copy.copy(assets)
+        if "face_mappings" in assets:
+            face_mappings = assets["face_mappings"]
+            assets["face_mappings"] = (
+                [copy.copy(face_mapping) for face_mapping in face_mappings]
+                if face_mappings
+                else copy.copy(face_mappings)
+            )
 
         file_client = FilesClient(base_client=self._base_client)
 
@@ -304,6 +314,15 @@ class AsyncFaceSwapClient:
         )
         ```
         """
+
+        assets = copy.copy(assets)
+        if "face_mappings" in assets:
+            face_mappings = assets["face_mappings"]
+            assets["face_mappings"] = (
+                [copy.copy(face_mapping) for face_mapping in face_mappings]
+                if face_mappings
+                else copy.copy(face_mappings)
+            )
 
         file_client = AsyncFilesClient(base_client=self._base_client)
 

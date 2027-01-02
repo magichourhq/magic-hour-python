@@ -1,3 +1,4 @@
+import copy
 import typing
 import typing_extensions
 
@@ -105,6 +106,7 @@ class AiVideoEditorClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         video_file_path = assets["video_file_path"]
@@ -345,6 +347,7 @@ class AsyncAiVideoEditorClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         video_file_path = assets["video_file_path"]

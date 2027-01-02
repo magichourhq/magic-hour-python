@@ -1,3 +1,4 @@
+import copy
 import typing
 
 from magic_hour.core import (
@@ -90,6 +91,7 @@ class AnimationClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         # Upload image file if provided
@@ -283,6 +285,7 @@ class AsyncAnimationClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         # Upload image file if provided

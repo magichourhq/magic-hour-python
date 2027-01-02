@@ -1,3 +1,4 @@
+import copy
 import typing
 
 from magic_hour.core import (
@@ -66,6 +67,7 @@ class PhotoColorizerClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         image_file_path = assets["image_file_path"]
@@ -183,6 +185,7 @@ class AsyncPhotoColorizerClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         image_file_path = assets["image_file_path"]

@@ -1,3 +1,4 @@
+import copy
 import typing
 
 from magic_hour.core import (
@@ -85,6 +86,7 @@ class AutoSubtitleGeneratorClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
 
         video_file_path = assets["video_file_path"]
@@ -251,6 +253,7 @@ class AsyncAutoSubtitleGeneratorClient:
         ```
         """
 
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
 
         video_file_path = assets["video_file_path"]

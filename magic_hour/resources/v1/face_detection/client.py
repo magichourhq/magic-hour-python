@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import os
 import pydantic
 import time
@@ -69,6 +70,7 @@ class FaceDetectionClient:
                 downloaded face image paths included
         """
         # Handle file upload if needed
+        assets = copy.copy(assets)
         file_client = FilesClient(base_client=self._base_client)
         target_file_path = assets["target_file_path"]
         assets["target_file_path"] = file_client.upload_file(file=target_file_path)
@@ -244,6 +246,7 @@ class AsyncFaceDetectionClient:
                 downloaded face image paths included
         """
         # Handle file upload if needed
+        assets = copy.copy(assets)
         file_client = AsyncFilesClient(base_client=self._base_client)
         target_file_path = assets["target_file_path"]
         assets["target_file_path"] = await file_client.upload_file(
