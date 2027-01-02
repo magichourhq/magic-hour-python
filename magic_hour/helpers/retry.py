@@ -27,9 +27,11 @@ def _next_delay(error: Exception, delays: Iterator[float], deadline: float) -> f
     """Seconds to wait before trying again. Raises the error when it should not be retried."""
     delay = next(delays, None)
     remaining = deadline - time.monotonic()
-    if delay is None or delay >= remaining or not _is_temporary(error):
+    if delay is None or remaining <= 0 or not _is_temporary(error):
         raise error
-    logger.warning("Request failed, trying again in %s seconds", delay)
+    delay = min(delay, remaining)
+    reason = error.status_code if isinstance(error, ApiError) else type(error).__name__
+    logger.warning("Request failed (%s), trying again in %s seconds", reason, delay)
     return delay
 
 
@@ -45,8 +47,6 @@ def retry_sync(read: Callable[[], T], deadline: float = float("inf")) -> T:
         except Exception as error:
             delay = _next_delay(error, delays, deadline)
             time.sleep(delay)
-            if time.monotonic() >= deadline:
-                raise
 
 
 async def retry_async(
@@ -60,5 +60,3 @@ async def retry_async(
         except Exception as error:
             delay = _next_delay(error, delays, deadline)
             await asyncio.sleep(delay)
-            if time.monotonic() >= deadline:
-                raise
